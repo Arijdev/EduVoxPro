@@ -400,8 +400,9 @@ export async function POST(req: Request) {
       });
 
     if (uploadError) {
+      console.error("Storage upload error:", uploadError);
       return NextResponse.json(
-        { error: "Failed to upload resume to secure storage. Please try again." },
+        { error: "Failed to upload resume to secure storage.", detail: uploadError.message },
         { status: 502, headers: SECURITY_HEADERS }
       );
     }
@@ -429,10 +430,11 @@ export async function POST(req: Request) {
       .single();
 
     if (dbError) {
+      console.error("Database insert error:", dbError);
       // Clean up orphaned storage object on DB failure
       await supabase.storage.from("career-resumes").remove([safeStoragePath]);
       return NextResponse.json(
-        { error: "Unable to save your application right now. Please try again shortly." },
+        { error: "Unable to save your application right now.", detail: dbError.message },
         { status: 500, headers: SECURITY_HEADERS }
       );
     }
@@ -453,9 +455,10 @@ export async function POST(req: Request) {
       },
       { status: 201, headers: SECURITY_HEADERS }
     );
-  } catch {
+  } catch (err) {
+    console.error("Career application error:", err);
     return NextResponse.json(
-      { error: "An unexpected error occurred while processing your application." },
+      { error: "An unexpected error occurred while processing your application.", detail: err instanceof Error ? err.message : String(err) },
       { status: 500, headers: SECURITY_HEADERS }
     );
   }
