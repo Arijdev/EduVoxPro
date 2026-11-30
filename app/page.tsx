@@ -205,9 +205,9 @@ export default function HomePage() {
                         </div>
 
                         <div className="flex flex-col items-center gap-2 pt-1">
-                          <h3 className="text-[32px] font-semibold tracking-[0.16em] uppercase text-[#0F172A] leading-tight">
-                            Certificate of Mastery
-                          </h3>
+<div className="text-[32px] font-semibold tracking-[0.16em] uppercase text-[#0F172A] leading-tight">
+  Certificate of Mastery
+</div>
                           <p className="text-[12px] uppercase tracking-[0.14em] text-[#64748B] leading-tight">
                             This is to certify that
                           </p>
@@ -246,7 +246,7 @@ export default function HomePage() {
                             Arij Chowdhury
                           </div>
                           <div className="text-[9px] text-[#64748B] leading-snug">Founder &amp; Program Director</div>
-                          <div className="text-[8px] text-[#94A3B8] leading-snug">EduVoxPro</div>
+                          <div className="text-[8px] text-[#64748B] leading-snug">EduVoxPro</div>
                         </div>
 
                         <div className="flex flex-col items-center justify-end gap-1.5 pb-1">

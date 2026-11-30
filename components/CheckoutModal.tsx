@@ -35,11 +35,12 @@ export const CheckoutModal: React.FC = () => {
 
   useEffect(() => setIsMounted(true), []);
 
-  const shouldShow = isMounted && !!activeCheckoutTrack && !!user;
+const shouldShow = isMounted && !!activeCheckoutTrack && !!user;
   const track = activeCheckoutTrack;
   const currentUser = user;
 
   useEffect(() => {
+    if (!shouldShow) return;
     const script = document.createElement("script");
     script.src = "https://checkout.razorpay.com/v1/checkout.js";
     script.async = true;
@@ -50,7 +51,7 @@ export const CheckoutModal: React.FC = () => {
       document.body.removeChild(script);
       setRazorpayLoaded(false);
     };
-  }, []);
+  }, [shouldShow]);
 
   const orderPayload = {
     trackId: track?.id || "",

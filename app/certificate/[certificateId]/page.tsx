@@ -360,7 +360,7 @@ export default function CertificatePage() {
                     <div className="text-[9px] text-[#64748B] leading-snug">
                       Founder &amp; Program Director
                     </div>
-                    <div className="text-[8px] text-[#94A3B8] leading-snug">EduVoxPro</div>
+                    <div className="text-[8px] text-[#64748B] leading-snug">EduVoxPro</div>
                   </div>
 
                   <div className="flex flex-col items-center justify-end gap-1.5 pb-1">

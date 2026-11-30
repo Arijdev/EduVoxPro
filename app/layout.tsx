@@ -13,12 +13,14 @@ const inter = Inter({
   subsets: ["latin"],
   variable: "--font-sans",
   display: "swap",
+  preload: true,
 });
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
   variable: "--font-mono",
   display: "swap",
+  preload: true,
 });
 
 export const metadata: Metadata = {
@@ -67,6 +69,13 @@ export const metadata: Metadata = {
     },
   },
   category: "education",
+  other: {
+    "link:preconnect:razorpay-api": `<link rel="preconnect" href="https://api.razorpay.com" crossorigin>`,
+    "link:preconnect:razorpay-checkout": `<link rel="preconnect" href="https://checkout.razorpay.com" crossorigin>`,
+    "link:preconnect:cloudflare-insights": `<link rel="preconnect" href="https://cloudflareinsights.com" crossorigin>`,
+    "link:preconnect:static-cloudflare": `<link rel="preconnect" href="https://static.cloudflareinsights.com" crossorigin>`,
+    "link:preconnect:vercel-insights": `<link rel="preconnect" href="https://vitals.vercel-insights.com" crossorigin>`,
+  },
 };
 
 const organizationJsonLd = {
