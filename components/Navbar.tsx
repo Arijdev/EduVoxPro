@@ -13,6 +13,7 @@ import {
   X,
   Info,
   Mail,
+  Briefcase,
 } from "lucide-react";
 import { useApp } from "@/context/AppContext";
 
@@ -69,6 +70,9 @@ export const Navbar: React.FC = () => {
           </Link>
           <Link href="/about" className={linkClass(isActive("/about"))}>
             <Info className="w-4 h-4" /> About
+          </Link>
+          <Link href="/careers" className={linkClass(isActive("/careers"))}>
+            <Briefcase className="w-4 h-4" /> Careers
           </Link>
           <Link href="/contact" className={linkClass(isActive("/contact"))}>
             <Mail className="w-4 h-4" /> Contact
@@ -134,6 +138,7 @@ export const Navbar: React.FC = () => {
           {user && <Link href="/dashboard" onClick={() => setMobileMenuOpen(false)} className="block px-3 py-2 text-sm text-ink hover:bg-surface-alt">Dashboard</Link>}
           <Link href="/courses" onClick={() => setMobileMenuOpen(false)} className="block px-3 py-2 text-sm text-ink hover:bg-surface-alt">Courses</Link>
           <Link href="/about" onClick={() => setMobileMenuOpen(false)} className="block px-3 py-2 text-sm text-ink hover:bg-surface-alt">About</Link>
+          <Link href="/careers" onClick={() => setMobileMenuOpen(false)} className="block px-3 py-2 text-sm text-ink hover:bg-surface-alt">Careers</Link>
           <Link href="/contact" onClick={() => setMobileMenuOpen(false)} className="block px-3 py-2 text-sm text-ink hover:bg-surface-alt">Contact</Link>
           {user ? (
             <div className="pt-3 mt-2 border-t border-border flex items-center justify-between">

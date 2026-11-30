@@ -12,11 +12,21 @@ import {
 import { SupabaseUser, supabase } from "@/lib/supabase";
 import { generateVerificationId } from "@/lib/utils";
 
+export interface CareerApplicationSummary {
+  id: string;
+  roleId: string;
+  roleTitle: string;
+  status: string;
+  resumeFilename: string;
+  createdAt: string;
+}
+
 interface AppContextType {
   user: SupabaseUser | null;
   enrollments: Enrollment[];
   progress: Record<string, UserProgress>;
   certificates: Certificate[];
+  careerApplications: CareerApplicationSummary[];
   isAuthModalOpen: boolean;
   authModalMode: "login" | "signup";
   activeCheckoutTrack: Track | null;
@@ -46,6 +56,7 @@ interface AppContextType {
   // Certificates
   getCertificateById: (certId: string) => Certificate | undefined;
   getCertificateByTrackId: (trackId: string) => Certificate | undefined;
+  addCareerApplication: (app: CareerApplicationSummary) => void;
   refreshUserData: () => Promise<void>;
 }
 
@@ -56,6 +67,7 @@ const STORAGE_KEYS = {
   ENROLLMENTS: "EduVox_enrollments",
   PROGRESS: "EduVox_progress",
   CERTIFICATES: "EduVox_certificates",
+  CAREER_APPLICATIONS: "EduVox_career_applications",
 };
 
 export const AppContextProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
@@ -63,6 +75,7 @@ export const AppContextProvider: React.FC<{ children: React.ReactNode }> = ({ ch
   const [enrollments, setEnrollments] = useState<Enrollment[]>([]);
   const [progress, setProgress] = useState<Record<string, UserProgress>>({});
   const [certificates, setCertificates] = useState<Certificate[]>([]);
+  const [careerApplications, setCareerApplications] = useState<CareerApplicationSummary[]>([]);
 
   // UI state modals
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
@@ -81,6 +94,8 @@ export const AppContextProvider: React.FC<{ children: React.ReactNode }> = ({ ch
 
       const storedCertificates = localStorage.getItem(STORAGE_KEYS.CERTIFICATES);
       if (storedCertificates) setCertificates(JSON.parse(storedCertificates));
+      const storedApps = localStorage.getItem(STORAGE_KEYS.CAREER_APPLICATIONS);
+      if (storedApps) setCareerApplications(JSON.parse(storedApps));
     } catch (err) {
       console.warn("Could not access localStorage:", err);
     }
@@ -135,7 +150,7 @@ export const AppContextProvider: React.FC<{ children: React.ReactNode }> = ({ ch
       }
     });
 
-    return () => {
+  return () => {
       subscription?.unsubscribe();
     };
   }, []);
@@ -213,6 +228,46 @@ export const AppContextProvider: React.FC<{ children: React.ReactNode }> = ({ ch
         saveCertificates(resolvedCertificates);
       } else if (errCert) {
         console.error("[Supabase] Failed to load certificates:", errCert.message);
+      }
+
+      // Fetch career applications for the signed-in user
+      try {
+        const {
+          data: { session },
+        } = await supabase.auth.getSession();
+        if (session?.access_token) {
+          const res = await fetch("/api/careers", {
+            headers: { Authorization: `Bearer ${session.access_token}` },
+          });
+          if (res.ok) {
+            const payload = await res.json();
+            if (Array.isArray(payload.applications)) {
+              setCareerApplications((prev) => {
+                const byId = new Map<string, CareerApplicationSummary>();
+                for (const item of payload.applications as CareerApplicationSummary[]) {
+                  byId.set(item.id, item);
+                }
+                for (const localItem of prev) {
+                  if (!byId.has(localItem.id)) {
+                    byId.set(localItem.id, localItem);
+                  }
+                }
+                const merged = Array.from(byId.values()).sort(
+                  (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+                );
+                try {
+                  localStorage.setItem(
+                    STORAGE_KEYS.CAREER_APPLICATIONS,
+                    JSON.stringify(merged)
+                  );
+                } catch {}
+                return merged;
+              });
+            }
+          }
+        }
+      } catch {
+        // Keep local career applications cache if offline
       }
 
       const { data: dbProgress, error: errProg } = await supabase
@@ -464,6 +519,8 @@ export const AppContextProvider: React.FC<{ children: React.ReactNode }> = ({ ch
     setEnrollments([]);
     setProgress({});
     setCertificates([]);
+    setCareerApplications([]);
+    localStorage.removeItem(STORAGE_KEYS.CAREER_APPLICATIONS);
     localStorage.removeItem(STORAGE_KEYS.ENROLLMENTS);
     localStorage.removeItem(STORAGE_KEYS.PROGRESS);
     // Certificates are public credentials. Keep the local cache so a failed
@@ -723,6 +780,16 @@ export const AppContextProvider: React.FC<{ children: React.ReactNode }> = ({ ch
     await syncUserDataFromSupabase(user.id, user.fullName);
   };
 
+  const addCareerApplication = (app: CareerApplicationSummary) => {
+    setCareerApplications((prev) => {
+      const next = [app, ...prev.filter((item) => item.id !== app.id)];
+      try {
+        localStorage.setItem(STORAGE_KEYS.CAREER_APPLICATIONS, JSON.stringify(next));
+      } catch {}
+      return next;
+    });
+  };
+
   return (
     <AppContext.Provider
       value={{
@@ -730,6 +797,7 @@ export const AppContextProvider: React.FC<{ children: React.ReactNode }> = ({ ch
         enrollments,
         progress,
         certificates,
+        careerApplications,
         isAuthModalOpen,
         authModalMode,
         activeCheckoutTrack,
@@ -750,6 +818,7 @@ export const AppContextProvider: React.FC<{ children: React.ReactNode }> = ({ ch
         recordQuizAttempt,
         getCertificateById,
         getCertificateByTrackId,
+        addCareerApplication,
         refreshUserData,
       }}
     >

@@ -1,0 +1,540 @@
+"use client";
+
+import React, { useRef, useState } from "react";
+import Link from "next/link";
+import { Turnstile, type TurnstileInstance } from "@marsidev/react-turnstile";
+import {
+  Send,
+  Upload,
+  FileText,
+  CheckCircle2,
+  AlertCircle,
+  ShieldCheck,
+  X,
+} from "lucide-react";
+import type { CareerRole } from "@/data/careers";
+import { useApp } from "@/context/AppContext";
+import { supabase } from "@/lib/supabase";
+
+const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
+const MAX_FILE_BYTES = 5 * 1024 * 1024; // 5 MB
+const CLIENT_COOLDOWN_MS = 30_000;
+
+interface CareerApplicationFormProps {
+  role: CareerRole;
+}
+
+function sanitizeClientText(value: string, max: number): string {
+  return value
+    .replace(/[\u0000-\u001F\u007F]/g, " ")
+    .replace(/[<>]/g, "")
+    .trim()
+    .slice(0, max);
+}
+
+function isValidEmail(email: string): boolean {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+}
+
+function formatBytes(bytes: number): string {
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+}
+
+export const CareerApplicationForm: React.FC<CareerApplicationFormProps> = ({
+  role,
+}) => {
+  const { user, openAuthModal, addCareerApplication } = useApp();
+  const [fullName, setFullName] = useState(user?.fullName ?? "");
+  const [email, setEmail] = useState(user?.email ?? "");
+  const [phone, setPhone] = useState("");
+  const [portfolioUrl, setPortfolioUrl] = useState("");
+  const [experienceYears, setExperienceYears] = useState("2");
+  const [coverLetter, setCoverLetter] = useState("");
+  const [resumeFile, setResumeFile] = useState<File | null>(null);
+  const [honeypot, setHoneypot] = useState("");
+  const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
+
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [submittedRef, setSubmittedRef] = useState<string | null>(null);
+
+  const lastSubmitAt = useRef<number>(0);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const turnstileRef = useRef<TurnstileInstance>(null);
+
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setError(null);
+    const file = e.target.files?.[0] ?? null;
+    if (!file) {
+      setResumeFile(null);
+      return;
+    }
+
+    const ext = file.name.split(".").pop()?.toLowerCase() ?? "";
+    if (!["pdf", "doc", "docx"].includes(ext)) {
+      setError("Only PDF, DOC, and DOCX resume files are accepted.");
+      e.target.value = "";
+      setResumeFile(null);
+      return;
+    }
+
+    if (file.size <= 0 || file.size > MAX_FILE_BYTES) {
+      setError("Resume file size must be under 5 MB.");
+      e.target.value = "";
+      setResumeFile(null);
+      return;
+    }
+
+    setResumeFile(file);
+  };
+
+  const clearFile = () => {
+    setResumeFile(null);
+    if (fileInputRef.current) {
+      fileInputRef.current.value = "";
+    }
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError(null);
+
+    // Honeypot trap
+    if (honeypot.trim().length > 0) {
+      setSubmittedRef("REF-OK");
+      return;
+    }
+
+    // Client-side rate-limit cooldown
+    const now = Date.now();
+    if (now - lastSubmitAt.current < CLIENT_COOLDOWN_MS) {
+      setError("Please wait 30 seconds before submitting another application.");
+      return;
+    }
+
+    const cleanName = sanitizeClientText(fullName, 100);
+    const cleanEmail = sanitizeClientText(email, 120).toLowerCase();
+    const cleanPhone = sanitizeClientText(phone, 24);
+    const cleanPortfolio = sanitizeClientText(portfolioUrl, 300);
+    const cleanCover = coverLetter.replace(/[<>]/g, "").trim().slice(0, 3000);
+    const expNum = Number.parseInt(experienceYears || "0", 10);
+
+    if (cleanName.length < 2) {
+      setError("Please enter your full name (at least 2 characters).");
+      return;
+    }
+    if (!isValidEmail(cleanEmail)) {
+      setError("Please enter a valid email address.");
+      return;
+    }
+    if (cleanPhone && !/^[+\d\s().-]{7,20}$/.test(cleanPhone)) {
+      setError("Please enter a valid phone number.");
+      return;
+    }
+    if (cleanPortfolio) {
+      try {
+        const parsed = new URL(cleanPortfolio);
+        if (parsed.protocol !== "https:" && parsed.protocol !== "http:") {
+          setError("Portfolio / LinkedIn URL must start with https:// or http://.");
+          return;
+        }
+      } catch {
+        setError("Please enter a valid URL for your portfolio or LinkedIn.");
+        return;
+      }
+    }
+    if (Number.isNaN(expNum) || expNum < 0 || expNum > 60) {
+      setError("Please enter valid years of experience (0–60).");
+      return;
+    }
+    if (cleanCover.length < 20) {
+      setError("Please write at least 20 characters explaining your fit for this role.");
+      return;
+    }
+    if (!resumeFile) {
+      setError("Please attach your resume (PDF, DOC, or DOCX, max 5 MB).");
+      return;
+    }
+    if (!TURNSTILE_SITE_KEY) {
+      setError("Cloudflare Turnstile is not configured. Set NEXT_PUBLIC_TURNSTILE_SITE_KEY.");
+      return;
+    }
+    if (!turnstileToken) {
+      setError("Please complete the Cloudflare security verification before submitting.");
+      return;
+    }
+
+    setSubmitting(true);
+    try {
+      const {
+        data: { session },
+      } = await supabase.auth.getSession();
+      if (!session?.access_token) {
+        openAuthModal("login");
+        throw new Error("Please sign in to submit your application.");
+      }
+
+      const payload = new FormData();
+      payload.append("roleId", role.id);
+      payload.append("fullName", cleanName);
+      payload.append("email", cleanEmail);
+      payload.append("phone", cleanPhone);
+      payload.append("portfolioUrl", cleanPortfolio);
+      payload.append("experienceYears", String(expNum));
+      payload.append("coverLetter", cleanCover);
+      payload.append("resume", resumeFile);
+      payload.append("turnstileToken", turnstileToken);
+      payload.append("website", honeypot);
+
+      const res = await fetch("/api/careers", {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${session.access_token}`,
+        },
+        body: payload,
+      });
+
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(data.error || "Unable to submit application. Please try again.");
+      }
+
+      lastSubmitAt.current = Date.now();
+      if (data.application) {
+        addCareerApplication(data.application);
+      } else {
+        addCareerApplication({
+          id: data.applicationId || `app_${Date.now()}`,
+          roleId: role.id,
+          roleTitle: role.title,
+          status: "submitted",
+          resumeFilename: resumeFile.name,
+          createdAt: new Date().toISOString(),
+        });
+      }
+      setSubmittedRef(data.applicationId || "RECEIVED");
+      setFullName("");
+      setEmail("");
+      setPhone("");
+      setPortfolioUrl("");
+      setExperienceYears("2");
+      setCoverLetter("");
+      clearFile();
+      setTurnstileToken(null);
+      turnstileRef.current?.reset();
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Unexpected error while submitting your application."
+      );
+      setTurnstileToken(null);
+      turnstileRef.current?.reset();
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  if (submittedRef) {
+    return (
+      <div className="border border-success/30 bg-success-soft p-6 space-y-3">
+        <div className="flex items-start gap-3">
+          <CheckCircle2 className="w-5 h-5 text-success shrink-0 mt-0.5" />
+          <div className="space-y-1">
+            <h4 className="text-sm font-semibold text-ink">
+              Application received for {role.title}
+            </h4>
+            <p className="text-xs text-ink-muted leading-relaxed">
+              Your details and resume have been securely transmitted to our Supabase hiring pipeline.
+              Our engineering hiring team reviews every submission within 3–5 business days.
+            </p>
+            <p className="text-[11px] font-mono text-success pt-1">
+              Reference ID: {submittedRef}
+            </p>
+          </div>
+        </div>
+        <div className="flex flex-wrap items-center gap-4 pt-1">
+          <Link
+            href="/dashboard"
+            className="text-xs font-semibold text-accent underline hover:text-accent-hover transition-colors"
+          >
+            View application in Dashboard
+          </Link>
+          <button
+            type="button"
+            onClick={() => setSubmittedRef(null)}
+            className="text-xs font-medium text-ink underline hover:text-accent transition-colors"
+          >
+            Submit another application for this role
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <form
+      onSubmit={handleSubmit}
+      className="border border-border bg-surface-alt p-5 sm:p-6 space-y-4"
+      noValidate
+    >
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-border">
+        <div>
+          <h4 className="text-sm font-semibold text-ink">
+            Apply for {role.title}
+          </h4>
+          <p className="text-xs text-ink-muted">
+            Direct encrypted upload to EduVoxPro Supabase backend
+          </p>
+        </div>
+        <span className="inline-flex items-center gap-1.5 text-[11px] font-mono text-success bg-success-soft border border-success/30 px-2.5 py-1 self-start sm:self-auto">
+          <ShieldCheck className="w-3.5 h-3.5" />
+          Cloudflare Protected
+        </span>
+      </div>
+
+      {/* Honeypot field — hidden from human users */}
+      <div className="hidden" aria-hidden="true">
+        <label htmlFor={`website-${role.id}`}>Website</label>
+        <input
+          id={`website-${role.id}`}
+          name="website"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          value={honeypot}
+          onChange={(e) => setHoneypot(e.target.value)}
+        />
+      </div>
+
+      {error && (
+        <div
+          role="alert"
+          className="flex items-start gap-2.5 p-3 border border-red-300 bg-red-50 text-red-800 text-xs"
+        >
+          <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+          <span>{error}</span>
+        </div>
+      )}
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label
+            htmlFor={`fullName-${role.id}`}
+            className="block text-xs font-medium text-ink mb-1.5"
+          >
+            Full Name <span className="text-red-600">*</span>
+          </label>
+          <input
+            id={`fullName-${role.id}`}
+            type="text"
+            required
+            maxLength={100}
+            value={fullName}
+            onChange={(e) => setFullName(e.target.value)}
+            placeholder="Aarav Sharma"
+            disabled={submitting}
+            className="w-full px-3 py-2 bg-surface border border-border text-sm text-ink placeholder:text-ink-subtle focus:outline-none focus:border-accent"
+          />
+        </div>
+
+        <div>
+          <label
+            htmlFor={`email-${role.id}`}
+            className="block text-xs font-medium text-ink mb-1.5"
+          >
+            Email Address <span className="text-red-600">*</span>
+          </label>
+          <input
+            id={`email-${role.id}`}
+            type="email"
+            required
+            maxLength={120}
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder="aarav@example.com"
+            disabled={submitting}
+            className="w-full px-3 py-2 bg-surface border border-border text-sm text-ink placeholder:text-ink-subtle focus:outline-none focus:border-accent"
+          />
+        </div>
+
+        <div>
+          <label
+            htmlFor={`phone-${role.id}`}
+            className="block text-xs font-medium text-ink mb-1.5"
+          >
+            Phone Number
+          </label>
+          <input
+            id={`phone-${role.id}`}
+            type="tel"
+            maxLength={24}
+            value={phone}
+            onChange={(e) => setPhone(e.target.value)}
+            placeholder="+91 98765 43210"
+            disabled={submitting}
+            className="w-full px-3 py-2 bg-surface border border-border text-sm text-ink placeholder:text-ink-subtle focus:outline-none focus:border-accent"
+          />
+        </div>
+
+        <div>
+          <label
+            htmlFor={`experience-${role.id}`}
+            className="block text-xs font-medium text-ink mb-1.5"
+          >
+            Years of Experience <span className="text-red-600">*</span>
+          </label>
+          <input
+            id={`experience-${role.id}`}
+            type="number"
+            min={0}
+            max={60}
+            required
+            value={experienceYears}
+            onChange={(e) => setExperienceYears(e.target.value)}
+            disabled={submitting}
+            className="w-full px-3 py-2 bg-surface border border-border text-sm text-ink focus:outline-none focus:border-accent"
+          />
+        </div>
+      </div>
+
+      <div>
+        <label
+          htmlFor={`portfolio-${role.id}`}
+          className="block text-xs font-medium text-ink mb-1.5"
+        >
+          GitHub / Portfolio / LinkedIn URL
+        </label>
+        <input
+          id={`portfolio-${role.id}`}
+          type="url"
+          maxLength={300}
+          value={portfolioUrl}
+          onChange={(e) => setPortfolioUrl(e.target.value)}
+          placeholder="https://github.com/username"
+          disabled={submitting}
+          className="w-full px-3 py-2 bg-surface border border-border text-sm text-ink placeholder:text-ink-subtle focus:outline-none focus:border-accent"
+        />
+      </div>
+
+      <div>
+        <label
+          htmlFor={`cover-${role.id}`}
+          className="block text-xs font-medium text-ink mb-1.5"
+        >
+          Why EduVoxPro & Relevant Work <span className="text-red-600">*</span>
+        </label>
+        <textarea
+          id={`cover-${role.id}`}
+          required
+          rows={4}
+          maxLength={3000}
+          value={coverLetter}
+          onChange={(e) => setCoverLetter(e.target.value)}
+          placeholder={`Share 2–3 projects or systems you've shipped that relate to ${role.title}...`}
+          disabled={submitting}
+          className="w-full px-3 py-2 bg-surface border border-border text-sm text-ink placeholder:text-ink-subtle focus:outline-none focus:border-accent resize-y"
+        />
+      </div>
+
+      <div>
+        <label
+          htmlFor={`resume-${role.id}`}
+          className="block text-xs font-medium text-ink mb-1.5"
+        >
+          Resume / CV (PDF, DOC, DOCX — max 5 MB){" "}
+          <span className="text-red-600">*</span>
+        </label>
+
+        {resumeFile ? (
+          <div className="flex items-center justify-between gap-3 px-3 py-2.5 bg-surface border border-border-strong">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <FileText className="w-4 h-4 text-accent shrink-0" />
+              <div className="min-w-0">
+                <p className="text-xs font-medium text-ink truncate">
+                  {resumeFile.name}
+                </p>
+                <p className="text-[11px] font-mono text-ink-subtle">
+                  {formatBytes(resumeFile.size)}
+                </p>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={clearFile}
+              disabled={submitting}
+              aria-label="Remove selected resume"
+              className="p-1 text-ink-muted hover:text-ink border border-border hover:border-border-strong"
+            >
+              <X className="w-3.5 h-3.5" />
+            </button>
+          </div>
+        ) : (
+          <label
+            htmlFor={`resume-${role.id}`}
+            className="flex items-center justify-center gap-2.5 px-4 py-4 bg-surface border border-dashed border-border-strong hover:border-accent cursor-pointer transition-colors text-xs text-ink-muted"
+          >
+            <Upload className="w-4 h-4 text-accent" />
+            <span>
+              Click to upload resume (<span className="font-mono">.pdf, .doc, .docx</span>)
+            </span>
+          </label>
+        )}
+
+        <input
+          ref={fileInputRef}
+          id={`resume-${role.id}`}
+          type="file"
+          accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+          onChange={handleFileChange}
+          disabled={submitting}
+          className="sr-only"
+        />
+      </div>
+
+      {/* Cloudflare Turnstile */}
+      {TURNSTILE_SITE_KEY ? (
+        <div className="pt-1 overflow-x-auto">
+          <Turnstile
+            ref={turnstileRef}
+            siteKey={TURNSTILE_SITE_KEY}
+            options={{ action: "career_apply", theme: "light" }}
+            onSuccess={(token) => setTurnstileToken(token)}
+            onExpire={() => setTurnstileToken(null)}
+            onError={() => setTurnstileToken(null)}
+          />
+        </div>
+      ) : (
+        <div className="p-2.5 bg-amber-50 border border-amber-200 text-amber-800 text-xs">
+          Cloudflare Turnstile is not configured. Set{" "}
+          <code className="font-mono">NEXT_PUBLIC_TURNSTILE_SITE_KEY</code> to enable submissions.
+        </div>
+      )}
+
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
+        <p className="text-[11px] text-ink-subtle leading-relaxed">
+          Protected by Cloudflare Turnstile, strict input validation, and IP rate limiting.
+        </p>
+        <button
+          type="submit"
+          disabled={submitting}
+          className="px-5 py-2.5 bg-accent hover:bg-accent-hover text-accent-contrast font-semibold text-sm inline-flex items-center justify-center gap-2 border border-accent transition-colors disabled:opacity-50 disabled:cursor-not-allowed shrink-0"
+        >
+          {submitting ? (
+            <>
+              <span className="w-3.5 h-3.5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+              <span>Submitting...</span>
+            </>
+          ) : (
+            <>
+              <Send className="w-4 h-4" />
+              <span>Submit Application</span>
+            </>
+          )}
+        </button>
+      </div>
+    </form>
+  );
+};

@@ -341,6 +341,40 @@ export const TRACKS: Track[] = [
       gradient: "from-amber-500/10 via-yellow-500/5 to-transparent",
     },
   },
+  // 8. PAID TRACK: Cloud DevOps & Kubernetes Engineer Certification (₹79 - 10 Modules)
+  {
+    id: "track-devops-kubernetes",
+    slug: "cloud-devops-kubernetes-engineer",
+    title: "Cloud DevOps & Kubernetes Engineer Certification",
+    roleBadge: "Cloud DevOps & SRE Specialist",
+    difficulty: "Intermediate",
+    estimatedHours: 50,
+    priceINR: 79,
+    isFree: false,
+    tagline: "Master Docker containerization, Kubernetes orchestration, CI/CD with GitHub Actions, Terraform IaC, and Cloud Observability.",
+    description: "An end-to-end, industry-standard Cloud DevOps curriculum. Master Linux systems engineering, multi-stage Docker containerization, GitHub Actions automated CI/CD pipelines, Infrastructure as Code with Terraform, production Kubernetes (Pods, Deployments, Services, Ingress, Helm, StatefulSets), Prometheus & Grafana observability, Trivy security scanning, and GitOps with ArgoCD.",
+    skillsCovered: [
+      "Linux Systems Engineering, Shell Scripting & Networking Protocols",
+      "Containerization with Docker & Multi-Stage Builds",
+      "Continuous Integration & Continuous Deployment (CI/CD) with GitHub Actions",
+      "Infrastructure as Code (IaC) with HashiCorp Terraform",
+      "Kubernetes Orchestration: Pods, Services, Deployments & Namespaces",
+      "Kubernetes Advanced: Ingress Controllers, ConfigMaps, Secrets & Helm Charts",
+      "Stateful Workloads, StorageClasses & Persistent Volumes",
+      "Cloud Native Observability (Prometheus, Grafana & Metrics)",
+      "Container Security Scanning (Trivy) & GitOps with ArgoCD",
+      "Cloud High Availability, Disaster Recovery & SRE Best Practices"
+    ],
+    modulesCount: 10,
+    targetAudience: "Software developers, systems administrators, cloud engineers, and technical leads transitioning into modern DevOps, SRE, and Cloud Platform roles.",
+    prerequisites: ["Basic command line familiarity", "Understanding of client-server networking (HTTP/TCP)", "Basic programming literacy in any language"],
+    colorTheme: {
+      accent: "#2563EB",
+      badgeBg: "bg-blue-50",
+      badgeBorder: "border-blue-200 text-blue-800",
+      gradient: "from-blue-500/10 via-indigo-500/5 to-transparent",
+    },
+  },
 ];
 
 // Helper to generate consistent module objects
@@ -9913,6 +9947,1613 @@ addopts = "--cov=src --cov-report=term-missing"`,
         }
       ]
     )
+ 
+  ],
+// =========================================================================
+  // 8. PAID TRACK: Cloud DevOps & Kubernetes Engineer Certification (10 Modules)
+  // =========================================================================
+  "cloud-devops-kubernetes-engineer": [
+    // Module 1: Linux Systems Engineering, Shell Scripting & Cloud Networking
+    createModule(
+      "track-devops-kubernetes",
+      1,
+      "Linux Systems Engineering, Shell Scripting & Cloud Networking",
+      "Master the Linux OS architecture, systemd service management, process scheduling, defensive Bash scripting, and TCP/IP network troubleshooting.",
+      50,
+      [
+        {
+          type: "text",
+          heading: "Linux OS Internals, Process Trees & Systemd Lifecycle",
+          body: "Every production cloud workload — whether running inside AWS ECS, Google Cloud GKE, or an on-premise Kubernetes node — runs on top of the Linux kernel. To excel in DevOps, you must understand how the Linux kernel abstracts hardware resources into user-space processes.\n\nWhen Linux boots, PID 1 is initialized as **systemd**, the root parent process for all system services and daemons. In Linux, processes communicate with the kernel through **POSIX signals**: `SIGTERM` (Signal 15) requests a graceful shutdown, giving applications time to flush in-memory buffers and close open database connections, whereas `SIGKILL` (Signal 9) terminates the process immediately at the kernel level without cleanup.\n\nModern system administrators and SREs use systemd unit files (`/etc/systemd/system/*.service`) to define declarative startup configurations, automated restart policies (`Restart=always`), environment files, and resource limits before containerizing workloads."
+        },
+        {
+          type: "callout",
+          calloutType: "pro-tip",
+          title: "Defensive Bash: Always Run with 'set -euo pipefail'",
+          message: "Standard Bash scripts fail silently when undefined variables are accessed or commands in a pipeline error out. By adding 'set -euo pipefail' at the top of every script, -e ensures immediate termination on any command error, -u treats unset variables as fatal errors, and -o pipefail preserves pipeline exit codes, preventing silent corrupted cloud deployments."
+        },
+        {
+          type: "code",
+          language: "bash",
+          filename: "system_audit_and_health.sh",
+          explanation: "A production-grade, idempotent Linux system audit and health monitoring script featuring strict error handling, ANSI-formatted logging, automated socket listening checks, disk threshold triggers, and structured exit statuses.",
+          code: `#!/usr/bin/env bash
+# ==============================================================================
+# EduVoxPro DevOps Suite — Linux Host & Cloud SRE Health Audit
+# Enforces strict defensive bash execution rules
+# ==============================================================================
+set -euo pipefail
+IFS=$'\n\t'
+
+readonly LOG_FILE="/var/log/eduvox_sre_audit.log"
+readonly DISK_THRESHOLD_PERCENT=85
+readonly REQUIRED_PORTS=(80 443 6443)
+
+log() {
+  local level="$1"
+  shift
+  local message="$*"
+  local timestamp
+  timestamp="$(date -u +"%Y-%m-%dT%H:%M:%SZ")"
+  echo "[\${timestamp}] [\${level}] \${message}" | tee -a "\${LOG_FILE}" >&2
+}
+
+check_disk_usage() {
+  log "INFO" "Auditing root filesystem storage utilization..."
+  local current_usage
+  current_usage="$(df -h / | awk 'NR==2 {print $5}' | tr -d '%')"
+
+  if [[ "\${current_usage}" -ge "\${DISK_THRESHOLD_PERCENT}" ]]; then
+    log "WARN" "High disk utilization detected: \${current_usage}% (Threshold: \${DISK_THRESHOLD_PERCENT}%)"
+    return 1
+  fi
+  log "INFO" "Storage utilization nominal at \${current_usage}%."
+}
+
+check_listening_sockets() {
+  log "INFO" "Verifying core Kubernetes and web listener sockets via 'ss'..."
+  for port in "\${REQUIRED_PORTS[@]}"; do
+    if ss -tlpn | grep -q ":\${port} "; then
+      log "INFO" "Port \${port} is ACTIVE and accepting incoming TCP sockets."
+    else
+      log "WARN" "Port \${port} is currently INACTIVE or unallocated."
+    fi
+  done
+}
+
+main() {
+  log "INFO" "Starting SRE Linux Host Diagnostics (Kernel $(uname -r))..."
+  check_disk_usage || true
+  check_listening_sockets
+  log "INFO" "Host audit cycle completed successfully."
+}
+
+main "$@"`
+        },
+        {
+          type: "diagram",
+          caption: "Linux Operating System Hierarchy: Kernel Space, POSIX System Calls, systemd PID 1, and User-Space Daemon Processes",
+          svgVariant: "microservices"
+        },
+        {
+          type: "text",
+          heading: "Cloud Networking & TCP/IP Troubleshooting Essentials",
+          body: "Troubleshooting distributed cloud infrastructure requires fluency in low-level networking tools. Key network diagnostics commands every DevOps engineer must master include:\n\n1. **`ss -tulpn`**: Inspects currently bound TCP/UDP listening sockets and identifies which process ID owns each socket.\n2. **`curl -v -w '@curl-format.txt'`**: Emits detailed connection timing breakdown (DNS lookup time, TCP handshake latency, TLS negotiation time, and Time to First Byte - TTFB).\n3. **`dig +trace` & `nslookup`**: Diagnoses DNS delegation hierarchy, authoritative nameservers, and CNAME resolution loops.\n4. **`ip route` & `iptables -L -n -v`**: Evaluates kernel routing tables, packet forwarding rules, and network interface gateway bindings used by Docker and Kubernetes CNI plugins."
+        },
+        {
+          type: "keytakeaways",
+          items: [
+            "Linux kernel PID 1 (systemd) governs process trees, service lifecycle, and daemon supervision.",
+            "Always initialize automation scripts with 'set -euo pipefail' to avoid silent failure cascades.",
+            "Graceful pod/container shutdown relies on handling SIGTERM (15) cleanly before kernel SIGKILL (9).",
+            "Modern networking diagnostics use 'ss' over legacy 'netstat' and 'ip' over deprecated 'ifconfig'.",
+            "DNS latency, TCP three-way handshake delay, and TLS overhead can be pinpointed using granular curl timing metrics."
+          ]
+        }
+      ],
+      [
+        {
+          id: "q-devops-1-1",
+          prompt: "What is the primary role of systemd (PID 1) in a modern Linux operating system?",
+          options: [
+            "It is the initial root user-space process responsible for initializing the system, mounting filesystems, and supervising daemons and service lifecycles.",
+            "It is the low-level kernel module that translates x86 CPU instructions into assembly code.",
+            "It is a network firewall tool that intercepts and rejects unencrypted HTTP packets.",
+            "It is a package manager used exclusively to compile C++ source code."
+          ],
+          correctIndex: 0,
+          explanation: "systemd is the init system that runs as PID 1, bootstrapping the entire user-space environment and managing process lifecycles."
+        },
+        {
+          id: "q-devops-1-2",
+          prompt: "Why is 'set -euo pipefail' considered a mandatory best practice in defensive Bash automation?",
+          options: [
+            "It exits on command errors (-e), catches unbound variables (-u), and captures failure exit codes within chained pipe commands (-o pipefail).",
+            "It accelerates script execution speed by enabling GPU hardware acceleration.",
+            "It automatically encrypts the shell script using AES-256 before running.",
+            "It converts the Bash script into compiled C binaries at runtime."
+          ],
+          correctIndex: 0,
+          explanation: "-e halts execution on error, -u triggers fatal errors for undeclared variables, and -o pipefail preserves the exit status of the pipeline."
+        },
+        {
+          id: "q-devops-1-3",
+          prompt: "What is the functional difference between sending SIGTERM (15) versus SIGKILL (9) to a running process?",
+          options: [
+            "SIGTERM allows the application to gracefully catch the signal, finish active requests, and release locks; SIGKILL cannot be caught and terminates the process immediately.",
+            "SIGTERM instantly crashes the machine, while SIGKILL sends a notification to systemd.",
+            "SIGTERM suspends the process into swap memory, while SIGKILL pauses it temporarily.",
+            "SIGTERM and SIGKILL are completely identical aliases for the exact same kernel instruction."
+          ],
+          correctIndex: 0,
+          explanation: "SIGTERM (15) can be trapped by applications for graceful shutdown. SIGKILL (9) bypasses the process handler and is executed forcefully by the kernel."
+        },
+        {
+          id: "q-devops-1-4",
+          prompt: "Which modern Linux diagnostic command replaces deprecated 'netstat' for inspecting TCP listening sockets and process mappings?",
+          options: [
+            "ss (Socket Statistics) with flags like -tulpn.",
+            "iptables -F --flush-all.",
+            "ping -c 4 localhost.",
+            "traceroute -n 8.8.8.8."
+          ],
+          correctIndex: 0,
+          explanation: "'ss' (socket statistics) queries the kernel directly via netlink and is dramatically faster and more accurate than legacy netstat."
+        },
+        {
+          id: "q-devops-1-5",
+          prompt: "When diagnosing intermittent DNS resolution failures across cloud instances, which command queries the root nameserver delegation hierarchy step-by-step?",
+          options: [
+            "dig +trace <domain>",
+            "ping -f <domain>",
+            "hostname -I",
+            "cat /etc/hosts"
+          ],
+          correctIndex: 0,
+          explanation: "The 'dig +trace' command traces the full iterative DNS resolution query from the root (.) servers down to authoritative TLD nameservers."
+        }
+      ]
+    ),
+
+    // Module 2: Containerization Fundamentals & Production Dockerfile Optimization
+    createModule(
+      "track-devops-kubernetes",
+      2,
+      "Containerization Fundamentals & Production Dockerfile Optimization",
+      "Demystify Linux namespaces and cgroups, eliminate container vulnerabilities, optimize layer caching, and build secure multi-stage Docker images.",
+      55,
+      [
+        {
+          type: "text",
+          heading: "Linux Isolation Primitives: Namespaces, Cgroups & Union Filesystems",
+          body: "Containers are not lightweight virtual machines; they are standard Linux processes running with kernel-level isolation boundaries. Containerization relies on three foundational Linux kernel primitives:\n\n1. **Namespaces**: Provide isolation of global system resources. PID namespaces hide other processes on the host, NET namespaces provide dedicated loopback and virtual network interfaces (`veth`), MNT namespaces provide independent filesystem mount points, and IPC namespaces isolate inter-process communication queues.\n2. **Control Groups (cgroups v1/v2)**: Meter, throttle, and enforce hard limits on hardware resource consumption — such as limiting a container to 512MB RAM and 1.5 CPU cores to prevent 'noisy neighbor' resource starvation.\n3. **OverlayFS (Union Filesystem)**: Stacks read-only image layers on top of each other with a thin, ephemeral read-write container layer at the very top, enabling lightning-fast container startup and minimal disk duplication."
+        },
+        {
+          type: "callout",
+          calloutType: "architecture",
+          title: "Production Rule: Never Run Containers as Root",
+          message: "By default, Docker executes processes inside containers as UID 0 (root). If a vulnerability allows a container breakout, the attacker inherits full root privileges over the host Linux kernel. Always define a dedicated non-root system user and group (e.g. UID/GID 10001) in your Dockerfile before the entrypoint."
+        },
+        {
+          type: "code",
+          language: "dockerfile",
+          filename: "Dockerfile.production",
+          explanation: "An enterprise-grade, multi-stage production Dockerfile featuring build caching optimization, a non-root unprivileged runtime user, zero development dependencies, and security vulnerability minimization using Alpine Linux.",
+          code: `# ==============================================================================
+# STAGE 1: Dependency Builder & Compiler
+# ==============================================================================
+FROM node:20-alpine AS builder
+
+WORKDIR /app
+
+# Cache package manifests separately to optimize Docker layer caching
+COPY package*.json ./
+
+RUN npm ci --prefer-offline --no-audit
+
+COPY tsconfig.json ./
+COPY src/ ./src/
+
+RUN npm run build && npm prune --production
+
+# ==============================================================================
+# STAGE 2: Minimal Distroless / Hardened Production Runtime
+# ==============================================================================
+FROM node:20-alpine AS runtime
+
+LABEL maintainer="EduVoxPro Engineering <ops@eduvoxpro.com>"
+LABEL security.hardened="true"
+
+ENV NODE_ENV=production
+ENV PORT=8080
+
+WORKDIR /app
+
+# Create unprivileged system group and user
+RUN addgroup -g 10001 -S appgroup && \
+    adduser -u 10001 -S appuser -G appgroup
+
+# Copy compiled artifacts and production node_modules from builder stage
+COPY --from=builder --chown=appuser:appgroup /app/dist ./dist
+COPY --from=builder --chown=appuser:appgroup /app/node_modules ./node_modules
+COPY --from=builder --chown=appuser:appgroup /app/package.json ./package.json
+
+# Switch context away from root to unprivileged appuser
+USER 10001:10001
+
+EXPOSE 8080
+
+HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
+  CMD wget --no-verbose --tries=1 --spider http://localhost:8080/health || exit 1
+
+ENTRYPOINT ["node", "dist/server.js"]`
+        },
+        {
+          type: "diagram",
+          caption: "Multi-Stage Docker Architecture: Separating Heavy Build Toolchains from Hardened, Minimal Runtime Images",
+          svgVariant: "microservices"
+        },
+        {
+          type: "text",
+          heading: "Layer Caching Strategies & Attack Surface Reduction",
+          body: "When authoring Dockerfiles, the order of instructions directly dictates build performance and cache invalidation. Docker evaluates layers sequentially: whenever an instruction changes (e.g., copying source code), that layer and all subsequent layers must be rebuilt from scratch.\n\nTo maximize cache reuse across team CI/CD pipelines:\n- Copy dependency manifests (`package.json`, `go.mod`, `requirements.txt`) **before** copying application source code.\n- Chain package manager commands (`apt-get update && apt-get install -y ... && rm -rf /var/lib/apt/lists/*`) in a single `RUN` instruction to prevent orphaned package cache layers from bloating final images.\n- Use `.dockerignore` to strictly exclude local `.git` directories, test fixtures, `.env` secrets, and temporary build caches from being shipped into images."
+        },
+        {
+          type: "keytakeaways",
+          items: [
+            "Containers are isolated host processes governed by Linux Namespaces (isolation) and cgroups (resource limits).",
+            "Multi-stage Docker builds dramatically shrink production image sizes by leaving compilers and dev tools behind.",
+            "Order Dockerfile directives from least frequently changed (dependencies) to most frequently changed (source code).",
+            "Always drop root privileges by configuring a dedicated unprivileged user (UID >= 10000).",
+            "Employ .dockerignore to ensure credentials, git metadata, and local development files never enter container layers."
+          ]
+        }
+      ],
+      [
+        {
+          id: "q-devops-2-1",
+          prompt: "Which Linux kernel feature is specifically responsible for restricting and throttling CPU and memory allocations for a container?",
+          options: [
+            "Control Groups (cgroups)",
+            "PID Namespaces",
+            "UnionFS (Overlay2)",
+            "Chroot Jail"
+          ],
+          correctIndex: 0,
+          explanation: "cgroups (control groups) limit and meter hardware resource consumption (RAM, CPU, I/O bandwidth) for process collections."
+        },
+        {
+          id: "q-devops-2-2",
+          prompt: "What is the primary architectural advantage of using multi-stage Docker builds?",
+          options: [
+            "They allow you to compile binaries in an early stage and copy only the runtime artifacts into a slim final image without build tools and compilers.",
+            "They execute Docker builds on multiple cloud servers simultaneously across different regions.",
+            "They eliminate the need for writing unit tests.",
+            "They automatically convert x86 Docker images to ARM64 architecture without emulation."
+          ],
+          correctIndex: 0,
+          explanation: "Multi-stage builds leave behind heavy SDKs, source code, and build caches, yielding minimal, secure production runtime images."
+        },
+        {
+          id: "q-devops-2-3",
+          prompt: "Why should you never run a containerized production application as the root user (UID 0)?",
+          options: [
+            "If a container escape vulnerability is exploited, the attacker immediately gains root access over the host Linux operating system.",
+            "The Linux kernel automatically throttles root processes to 10% CPU usage.",
+            "Root containers cannot communicate over TCP/IP networks.",
+            "Docker Hub rejects images that contain the word 'root'."
+          ],
+          correctIndex: 0,
+          explanation: "Running as non-root enforces defense-in-depth: if the container runtime is breached, the attacker remains confined to an unprivileged account."
+        },
+        {
+          id: "q-devops-2-4",
+          prompt: "Why should 'COPY package*.json ./' and 'npm ci' precede 'COPY src/ ./' in a Node.js Dockerfile?",
+          options: [
+            "To leverage Docker's layer cache: npm dependencies are only re-downloaded when package manifests change, not on every source code edit.",
+            "Because Node.js cannot compile TypeScript without package.json being physically located at root.",
+            "To comply with POSIX filesystem specifications.",
+            "Because Docker forbids copying source code before JSON files."
+          ],
+          correctIndex: 0,
+          explanation: "Docker caches each layer; by putting package manifests first, code changes do not invalidate the heavy dependency install layer."
+        },
+        {
+          id: "q-devops-2-5",
+          prompt: "What is the security hazard of leaving the .git directory inside a production container image?",
+          options: [
+            "Anyone with image read access can inspect the entire repository history, including accidentally committed API keys, secrets, and private branches.",
+            "The .git directory causes the Linux kernel to run out of inotify file watchers.",
+            "Git commits interfere with Docker's OverlayFS storage driver.",
+            "It forces the container to run git pull on every container start."
+          ],
+          correctIndex: 0,
+          explanation: "The .git directory contains the complete commit history; exposing it in published images leaks sensitive historical commits and secrets."
+        }
+      ]
+    ),
+
+    // Module 3: Automated CI/CD Pipelines with GitHub Actions
+    createModule(
+      "track-devops-kubernetes",
+      3,
+      "Automated CI/CD Pipelines with GitHub Actions",
+      "Build resilient, automated Continuous Integration and Continuous Deployment pipelines using GitHub Actions, OIDC cloud auth, matrix testing, and Docker Buildx caching.",
+      50,
+      [
+        {
+          type: "text",
+          heading: "Modern CI/CD Engineering: From Git Push to Production Verification",
+          body: "Continuous Integration (CI) is the engineering practice of frequently merging code changes into a central repository, where automated test suites, static linters, and security scanners validate each commit before merging. Continuous Deployment (CD) automates the release pipeline, packaging validated code into deployable container artifacts and deploying them safely into target environments.\n\nGitHub Actions provides a cloud-native event-driven workflow engine. Workflows are declared as YAML configurations located under `.github/workflows/`. Key pipeline concepts include:\n- **Triggers (`on:`)**: Initiate workflows upon specific Git events (`push`, `pull_request`, or `release`).\n- **Jobs & Runners**: Jobs execute in parallel by default on isolated Ubuntu or self-hosted runners, communicating artifacts across dependency graphs using `needs: [job_name]`.\n- **OpenID Connect (OIDC)**: Eliminates long-lived static AWS/GCP cloud credentials by trading short-lived cryptographic tokens directly between GitHub Actions and your cloud provider."
+        },
+        {
+          type: "callout",
+          calloutType: "warning",
+          title: "Never Store Static Cloud Keys in GitHub Secrets",
+          message: "Long-lived IAM access keys stored in CI secrets are a top source of cloud account compromises. Always configure OpenID Connect (OIDC) identity federation so GitHub Actions requests short-lived 15-minute IAM session tokens directly from AWS STS or GCP Workload Identity."
+        },
+        {
+          type: "code",
+          language: "yaml",
+          filename: ".github/workflows/production-pipeline.yml",
+          explanation: "A complete enterprise CI/CD pipeline featuring parallel test matrices, automated Docker buildx multi-platform caching via GitHub Container Registry (GHCR), and atomic staging rollouts.",
+          code: `name: Production CI/CD Pipeline
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+  packages: write
+  id-token: write
+
+env:
+  REGISTRY: ghcr.io
+  IMAGE_NAME: \${{ github.repository }}
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [18.x, 20.x]
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js \${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: \${{ matrix.node-version }}
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run code linters & format check
+        run: npm run lint
+
+      - name: Execute automated unit & integration tests
+        run: npm test -- --coverage --ci
+
+  build-and-publish:
+    needs: [lint-and-test]
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Authenticate with GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: \${{ env.REGISTRY }}
+          username: \${{ github.actor }}
+          password: \${{ secrets.GITHUB_TOKEN }}
+
+      - name: Extract Docker metadata & tags
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: \${{ env.REGISTRY }}/\${{ env.IMAGE_NAME }}
+          tags: |
+            type=sha,format=long
+            type=raw,value=latest
+
+      - name: Build & Push Hardened Multi-Arch Image
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          file: ./Dockerfile.production
+          push: true
+          tags: \${{ steps.meta.outputs.tags }}
+          labels: \${{ steps.meta.outputs.labels }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max`
+        },
+        {
+          type: "diagram",
+          caption: "Automated CI/CD Lifecycle: Git Event Trigger, Matrix Testing, Container Registry Push & OIDC Cloud Federation",
+          svgVariant: "agent-loop"
+        },
+        {
+          type: "text",
+          heading: "Pipeline Efficiency: Cache Backends & Artifact Passing",
+          body: "A high-performing DevOps pipeline must complete in under 5 minutes to maintain developer velocity. Two vital optimizations make this possible:\n\n1. **`actions/cache` & `type=gha` Buildx Caching**: Rather than pulling layers over the public internet, Docker Buildx directly pushes intermediate cache layers into GitHub's internal cache store, cutting rebuild times by up to 80%.\n2. **Artifact Passing vs Ephemeral Storage**: Jobs run in clean isolated virtual environments. When an earlier job generates compilation outputs (like Webpack or Next.js static builds), use `actions/upload-artifact` and `actions/download-artifact` to transfer binaries cleanly without rebuilding."
+        },
+        {
+          type: "keytakeaways",
+          items: [
+            "CI catches bugs and security flaws prior to merge; CD safely automates container artifact delivery.",
+            "Use job dependency graphs ('needs:') to guarantee container builds only trigger after all unit tests pass.",
+            "OIDC eliminates high-risk static cloud credentials by exchanging short-lived signed JWTs.",
+            "Docker Buildx with 'type=gha' cache backend speeds up multi-stage container builds drastically.",
+            "Matrix builds ensure cross-version compatibility across multiple runtime and architecture environments."
+          ]
+        }
+      ],
+      [
+        {
+          id: "q-devops-3-1",
+          prompt: "What is the primary role of the 'needs' directive in a multi-job GitHub Actions workflow?",
+          options: [
+            "It defines job execution dependencies, ensuring a downstream job only runs after specified upstream jobs succeed.",
+            "It installs Linux apt dependencies on the host runner.",
+            "It specifies which environment variables are required before running.",
+            "It configures required Slack notification webhooks."
+          ],
+          correctIndex: 0,
+          explanation: "'needs:' establishes directed acyclic graph (DAG) dependencies between jobs, preventing deployment until test jobs pass."
+        },
+        {
+          id: "q-devops-3-2",
+          prompt: "Why is OpenID Connect (OIDC) preferred over long-lived IAM Access Keys for authenticating CI/CD with AWS or GCP?",
+          options: [
+            "OIDC exchanges short-lived, cryptographically signed tokens on-demand, eliminating static credentials that can be leaked or stolen.",
+            "OIDC makes cloud network traffic completely unmetered and free.",
+            "OIDC automatically writes the Terraform code for your deployment.",
+            "OIDC is the only protocol supported by Docker CLI."
+          ],
+          correctIndex: 0,
+          explanation: "OIDC removes static secrets from CI repositories by dynamically exchanging temporary, role-scoped identity tokens."
+        },
+        {
+          id: "q-devops-3-3",
+          prompt: "What does the 'cache-from: type=gha' parameter configure in a Docker Buildx GitHub Action step?",
+          options: [
+            "It instructs Buildx to restore intermediate layer caches directly from GitHub Actions native cache storage.",
+            "It downloads pre-built images from Docker Hub public registry.",
+            "It caches npm dependencies inside the Linux kernel swap space.",
+            "It backs up the Git repository to Google Drive."
+          ],
+          correctIndex: 0,
+          explanation: "'type=gha' uses GitHub Actions native cache service to cache Docker build layers, accelerating subsequent CI builds."
+        },
+        {
+          id: "q-devops-3-4",
+          prompt: "In GitHub Actions, which context variable exposes the unique commit SHA hash of the git commit that triggered the workflow?",
+          options: [
+            "${{ github.sha }}",
+            "${{ runner.os }}",
+            "${{ env.COMMIT_ID }}",
+            "${{ secrets.GIT_HASH }}"
+          ],
+          correctIndex: 0,
+          explanation: "${{ github.sha }} contains the exact 40-character commit SHA, ideal for immutable, traceable container image tagging."
+        },
+        {
+          id: "q-devops-3-5",
+          prompt: "Why should you tag production container images with immutable Git SHAs rather than relying solely on the 'latest' tag?",
+          options: [
+            "Because 'latest' is mutable and can overwrite previous versions, making auditability, rolling updates, and rollbacks unpredictable.",
+            "Because Kubernetes rejects any container image with the tag 'latest'.",
+            "Because immutable SHA tags reduce cloud storage billing by 50%.",
+            "Because 'latest' tags cannot be cached by Docker."
+          ],
+          correctIndex: 0,
+          explanation: "'latest' is mutable and non-deterministic. Pinning images to Git commit SHAs enables instant rollback and exact auditability."
+        }
+      ]
+    ),
+
+    // Module 4: Infrastructure as Code (IaC) with HashiCorp Terraform
+    createModule(
+      "track-devops-kubernetes",
+      4,
+      "Infrastructure as Code (IaC) with HashiCorp Terraform",
+      "Adopt declarative infrastructure provisioning, master state locking, design reusable Terraform modules, and secure cloud environments with HashiCorp Terraform.",
+      55,
+      [
+        {
+          type: "text",
+          heading: "Declarative Cloud Orchestration & The Terraform State Engine",
+          body: "Historically, cloud infrastructure was provisioned manually through web consoles (often called 'ClickOps') or through imperative bash scripts calling cloud CLIs. Both methods suffer from configuration drift, lack of auditability, and zero repeatability.\n\n**Infrastructure as Code (IaC)** with HashiCorp Terraform solves this through a declarative paradigm: you specify *what* the target architecture should look like using HashiCorp Configuration Language (HCL), and Terraform calculates the delta between current reality and your desired state.\n\nThe **Terraform State File (`terraform.tfstate`)** acts as the single source of truth mapping your code definitions to real-world cloud resource IDs. In team production environments, state must be stored in a **Remote Backend** (such as AWS S3 or Google Cloud Storage) coupled with distributed locking (via DynamoDB or cloud native lock tables) to prevent concurrent writes from corrupting cloud state."
+        },
+        {
+          type: "callout",
+          calloutType: "warning",
+          title: "Never Store Sensitive State in Git",
+          message: "The terraform.tfstate file frequently contains sensitive unencrypted data, including database passwords, TLS certificates, and IAM credentials returned by cloud APIs. Never commit .tfstate files to Git; always configure an encrypted remote backend with access logging."
+        },
+        {
+          type: "code",
+          language: "hcl",
+          filename: "main.tf",
+          explanation: "A robust Terraform configuration defining a remote S3 backend with DynamoDB state locking, a production VPC, multi-AZ public and private subnets, and an internet gateway.",
+          code: `# ==============================================================================
+# EduVoxPro Cloud Infrastructure — Core Network & State Architecture
+# ==============================================================================
+terraform {
+  required_version = ">= 1.5.0"
+
+  required_providers {
+    aws = {
+      source  = "hashicorp/aws"
+      version = "~> 5.0"
+    }
+  }
+
+  backend "s3" {
+    bucket         = "eduvoxpro-terraform-state-prod"
+    key            = "prod/vpc/terraform.tfstate"
+    region         = "ap-south-1"
+    encrypt        = true
+    dynamodb_table = "eduvoxpro-terraform-locks"
+  }
+}
+
+provider "aws" {
+  region = var.aws_region
+
+  default_tags {
+    tags = {
+      Environment = var.environment
+      ManagedBy   = "Terraform"
+      Project     = "EduVoxPro"
+    }
+  }
+}
+
+# ------------------------------------------------------------------------------
+# Core VPC & Subnet Networking
+# ------------------------------------------------------------------------------
+resource "aws_vpc" "main" {
+  cidr_block           = var.vpc_cidr
+  enable_dns_hostnames = true
+  enable_dns_support   = true
+
+  tags = {
+    Name = "\${var.environment}-primary-vpc"
+  }
+}
+
+resource "aws_subnet" "public" {
+  count                   = length(var.availability_zones)
+  vpc_id                  = aws_vpc.main.id
+  cidr_block              = cidrsubnet(var.vpc_cidr, 4, count.index)
+  availability_zone       = var.availability_zones[count.index]
+  map_public_ip_on_launch = true
+
+  tags = {
+    Name                     = "\${var.environment}-public-subnet-\${count.index + 1}"
+    "kubernetes.io/role/elb" = "1"
+  }
+}
+
+resource "aws_internet_gateway" "gw" {
+  vpc_id = aws_vpc.main.id
+
+  tags = {
+    Name = "\${var.environment}-igw"
+  }
+}
+
+resource "aws_route_table" "public" {
+  vpc_id = aws_vpc.main.id
+
+  route {
+    cidr_block = "0.0.0.0/0"
+    gateway_id = aws_internet_gateway.gw.id
+  }
+
+  tags = {
+    Name = "\${var.environment}-public-rt"
+  }
+}`
+        },
+        {
+          type: "diagram",
+          caption: "Terraform Core Workflow: Code Authoring (HCL), State Locking (DynamoDB/S3), Execution Plan & Cloud API Reconciliation",
+          svgVariant: "microservices"
+        },
+        {
+          type: "text",
+          heading: "The Terraform Execution Lifecycle: Init, Plan, Apply & Destroy",
+          body: "Terraform enforces a predictable 4-phase execution lifecycle:\n\n1. **`terraform init`**: Downloads required cloud provider plugins and initializes remote backend connections.\n2. **`terraform plan`**: Performs a dry-run comparison between your `.tf` source code and the remote state, printing an execution plan showing exactly what will be created (`+`), modified (`~`), or destroyed (`-`).\n3. **`terraform apply`**: Acquires the distributed state lock, issues atomic cloud API calls, and records new resource IDs back into remote state.\n4. **`terraform destroy`**: Safely de-provisions managed cloud resources in reverse dependency order."
+        },
+        {
+          type: "keytakeaways",
+          items: [
+            "Terraform delivers declarative cloud infrastructure management, eliminating manual configuration drift.",
+            "The state file maps code declarations to cloud resource IDs and must be protected in an encrypted remote backend.",
+            "State locking (via DynamoDB or cloud locking tables) prevents simultaneous destructive writes from teammates or CI pipelines.",
+            "'terraform plan' provides a transparent, verifiable dry-run preview before making any production changes.",
+            "HCL variables, outputs, and modules create reusable, composable architecture blueprints across environments."
+          ]
+        }
+      ],
+      [
+        {
+          id: "q-devops-4-1",
+          prompt: "What is the critical purpose of configuring a DynamoDB table alongside an S3 remote backend in Terraform?",
+          options: [
+            "It provides distributed state locking to prevent two engineers or CI jobs from modifying the state file simultaneously.",
+            "It converts Terraform HCL code into SQL queries for database storage.",
+            "It automatically optimizes cloud compute instances for lowest cost.",
+            "It speeds up file upload speeds to AWS S3 by 10x."
+          ],
+          correctIndex: 0,
+          explanation: "DynamoDB holds the lock state; whenever an apply runs, it locks the state, preventing race conditions and file corruption."
+        },
+        {
+          id: "q-devops-4-2",
+          prompt: "Which Terraform command performs a speculative dry run and details exactly which cloud resources will be created, modified, or destroyed?",
+          options: [
+            "terraform plan",
+            "terraform init",
+            "terraform validate",
+            "terraform refresh"
+          ],
+          correctIndex: 0,
+          explanation: "'terraform plan' reads current state, inspects cloud reality, and outputs an exact diff of proposed modifications."
+        },
+        {
+          id: "q-devops-4-3",
+          prompt: "What does the symbol '~' indicate when reviewing a 'terraform plan' execution output?",
+          options: [
+            "An existing resource will be updated in-place without destruction.",
+            "A resource will be permanently destroyed.",
+            "A brand new resource will be created.",
+            "The resource configuration contains a syntax error."
+          ],
+          correctIndex: 0,
+          explanation: "In Terraform plan output: '+' indicates creation, '-' indicates deletion, and '~' indicates in-place modification."
+        },
+        {
+          id: "q-devops-4-4",
+          prompt: "Why should you never commit the 'terraform.tfstate' file into a public or shared Git repository?",
+          options: [
+            "The state file often contains unencrypted sensitive secrets (database passwords, tokens, private keys) returned by cloud APIs.",
+            "Git cannot store files that end with the .tfstate extension.",
+            "Committing state files causes GitHub to disable repository billing.",
+            "The state file must remain purely in the memory of the local machine."
+          ],
+          correctIndex: 0,
+          explanation: "The state file stores raw resource attributes, frequently including database credentials, certificates, and auth secrets in plain text."
+        },
+        {
+          id: "q-devops-4-5",
+          prompt: "What is the purpose of Terraform Modules?",
+          options: [
+            "To package reusable, parameterized collections of infrastructure resources (e.g. VPC, EKS cluster) across multiple environments.",
+            "To write automated unit tests in Python for infrastructure.",
+            "To convert Docker containers into virtual machines.",
+            "To monitor CPU metrics using Prometheus."
+          ],
+          correctIndex: 0,
+          explanation: "Terraform modules encapsulate standard infrastructure patterns into reusable, configurable components with defined inputs and outputs."
+        }
+      ]
+    ),
+
+    // Module 5: Kubernetes Architecture: Pods, Services, Deployments & Namespaces
+    createModule(
+      "track-devops-kubernetes",
+      5,
+      "Kubernetes Architecture: Pods, Services, Deployments & Namespaces",
+      "Understand the Kubernetes control plane and worker node architecture, master declarative Deployments, configure health probes, and execute zero-downtime rolling updates.",
+      60,
+      [
+        {
+          type: "text",
+          heading: "The Kubernetes Control Plane & Worker Node Anatomy",
+          body: "Kubernetes (K8s) is an open-source container orchestration engine that automates the deployment, scaling, and operational management of containerized workloads across a distributed cluster of machines.\n\nA production Kubernetes cluster is split into two primary planes:\n\n1. **The Control Plane (Master Nodes)**:\n   - **`kube-apiserver`**: The exposed REST API gateway. All internal components and external `kubectl` clients communicate exclusively through this endpoint.\n   - **`etcd`**: A highly consistent, distributed key-value store containing the entire state and configuration of the cluster.\n   - **`kube-scheduler`**: Assigns unscheduled Pods to suitable worker nodes based on resource requests, taints, tolerations, and affinity rules.\n   - **`kube-controller-manager`**: Runs core control loops (Deployment controller, ReplicaSet controller, Node controller) that continuously reconcile actual cluster state toward desired state.\n\n2. **Worker Nodes**:\n   - **`kubelet`**: The node agent that registers with the API server, ensures containers described in PodSpecs are running and healthy via the Container Runtime Interface (CRI).\n   - **`kube-proxy`**: Maintains host network packet filtering rules (iptables or IPVS) to handle Service routing across cluster nodes."
+        },
+        {
+          type: "callout",
+          calloutType: "architecture",
+          title: "Probes Prevent Outages: Startup, Liveness & Readiness",
+          message: "Never run production pods without configuring probes: StartupProbes handle slow-starting containers without premature kills; ReadinessProbes remove pods from Service load-balancer endpoints until they are ready to accept traffic; LivenessProbes restart wedged or deadlocked pods."
+        },
+        {
+          type: "code",
+          language: "yaml",
+          filename: "deployment-production.yaml",
+          explanation: "A production-grade Kubernetes Deployment manifest configured with rolling update parameters, strict resource requests and limits, and calibrated readiness and liveness health probes.",
+          code: `apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: eduvox-api-service
+  namespace: production
+  labels:
+    app.kubernetes.io/name: eduvox-api
+    app.kubernetes.io/tier: backend
+spec:
+  replicas: 3
+  revisionHistoryLimit: 10
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  selector:
+    matchLabels:
+      app: eduvox-api
+  template:
+    metadata:
+      labels:
+        app: eduvox-api
+    spec:
+      terminationGracePeriodSeconds: 30
+      containers:
+        - name: api
+          image: ghcr.io/eduvoxpro/api:1.4.2
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+              name: http
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "256Mi"
+            limits:
+              cpu: "1000m"
+              memory: "512Mi"
+          readinessProbe:
+            httpGet:
+              path: /ready
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            timeoutSeconds: 2
+            successThreshold: 1
+            failureThreshold: 3
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 8080
+            initialDelaySeconds: 15
+            periodSeconds: 20
+            timeoutSeconds: 3
+            failureThreshold: 3`
+        },
+        {
+          type: "diagram",
+          caption: "Kubernetes Cluster Architecture: API Server, etcd State Store, Scheduler, Kubelet Node Agents and Pod Lifecycle",
+          svgVariant: "microservices"
+        },
+        {
+          type: "text",
+          heading: "Zero-Downtime Rolling Updates & Rollback Strategies",
+          body: "When you update a container image tag in a Deployment spec, Kubernetes does not kill all pods simultaneously. Instead, the Deployment controller provisions a new **ReplicaSet** alongside the old one.\n\nWith `maxUnavailable: 0` and `maxSurge: 1`:\n1. Kubernetes starts 1 new Pod on the new ReplicaSet.\n2. The kubelet polls the new Pod's `readinessProbe`.\n3. Only once the probe returns HTTP 200 does the Service start routing user traffic to the new Pod.\n4. The controller then terminates 1 old Pod from the previous ReplicaSet, repeating this cycle until 100% of the fleet runs the new release.\n\nIf an error occurs, you can trigger an instantaneous rollback to the prior known good revision with: `kubectl rollout undo deployment/eduvox-api-service -n production`."
+        },
+        {
+          type: "keytakeaways",
+          items: [
+            "The Kubernetes control plane manages state via etcd and reconciles state loops through kube-controller-manager.",
+            "Kubelet is the node-level agent that executes Pod specifications via the Container Runtime Interface (CRI).",
+            "Always declare explicit resource requests and limits to ensure fair scheduling and avoid OOMKilled evictions.",
+            "ReadinessProbes prevent traffic from hitting uninitialized pods; LivenessProbes restart deadlocked applications.",
+            "Rolling updates with 'maxUnavailable: 0' guarantee zero-downtime releases and can be rolled back with one command."
+          ]
+        }
+      ],
+      [
+        {
+          id: "q-devops-5-1",
+          prompt: "Which component of the Kubernetes control plane acts as the distributed single source of truth for all cluster data?",
+          options: [
+            "etcd",
+            "kube-scheduler",
+            "kubelet",
+            "CoreDNS"
+          ],
+          correctIndex: 0,
+          explanation: "etcd is the highly consistent, distributed key-value store holding the complete state, specs, and secrets of the cluster."
+        },
+        {
+          id: "q-devops-5-2",
+          prompt: "What is the primary operational difference between a livenessProbe and a readinessProbe?",
+          options: [
+            "A failed livenessProbe causes kubelet to restart the container; a failed readinessProbe removes the pod from receiving Service network traffic without restarting it.",
+            "A livenessProbe monitors CPU temperature, while a readinessProbe counts memory leaks.",
+            "LivenessProbes run only once when the pod starts, while readinessProbes run indefinitely.",
+            "There is no difference; they are aliases for the same probe."
+          ],
+          correctIndex: 0,
+          explanation: "Liveness restarts failing containers; readiness isolates pods from traffic until they are ready to handle requests."
+        },
+        {
+          id: "q-devops-5-3",
+          prompt: "What happens if a container exceeds the memory 'limit' defined in its Kubernetes PodSpec?",
+          options: [
+            "The Linux kernel terminates the container process with an Out of Memory (OOMKilled) error (Exit code 137).",
+            "The container is paused until more host RAM becomes free.",
+            "Kubernetes automatically buys more cloud memory from the provider.",
+            "The container's CPU is throttled to 0%."
+          ],
+          correctIndex: 0,
+          explanation: "When memory exceeds the hard limit, the kernel OOM-killer immediately kills the process (OOMKilled / status code 137)."
+        },
+        {
+          id: "q-devops-5-4",
+          prompt: "How does setting 'maxUnavailable: 0' affect a Kubernetes Deployment rolling update?",
+          options: [
+            "It guarantees that no existing pods are terminated until new pods have passed readiness probes and are actively serving traffic.",
+            "It prevents any user from updating the deployment.",
+            "It causes all pods to restart at the exact same millisecond.",
+            "It limits the deployment to exactly zero pods."
+          ],
+          correctIndex: 0,
+          explanation: "maxUnavailable: 0 ensures full cluster capacity is maintained at all times, preventing downtime during updates."
+        },
+        {
+          id: "q-devops-5-5",
+          prompt: "Which CLI command rolls back a failing deployment to its previous revision?",
+          options: [
+            "kubectl rollout undo deployment/<name>",
+            "kubectl delete deployment/<name> --force",
+            "kubectl restart pods --all",
+            "kubectl revert commit HEAD~1"
+          ],
+          correctIndex: 0,
+          explanation: "'kubectl rollout undo deployment/<name>' instructs the controller to roll back to the previous ReplicaSet revision."
+        }
+      ]
+    ),
+
+    // Module 6: Advanced Kubernetes: Ingress Controllers, ConfigMaps, Secrets & Helm
+    createModule(
+      "track-devops-kubernetes",
+      6,
+      "Advanced Kubernetes: Ingress Controllers, ConfigMaps, Secrets & Helm",
+      "Configure Layer 7 Ingress routing, terminate automated TLS with cert-manager, externalize runtime configuration, and package microservices with Helm.",
+      55,
+      [
+        {
+          type: "text",
+          heading: "Layer 7 Ingress Routing & Automated TLS Encryption",
+          body: "In Kubernetes, a **Service** provides internal load balancing and stable DNS discovery across a dynamic group of ephemeral Pods. While a `LoadBalancer` service type provisions a cloud cloud load balancer (like AWS NLB) for every single service, this approach quickly becomes cost-prohibitive and difficult to manage across dozens of microservices.\n\nThe **Ingress Controller** (such as ingress-nginx or Traefik) solves this by running a smart reverse proxy that consolidates all external traffic behind a single public IP address, routing traffic based on HTTP host headers and URL paths (`/api` vs `/static`).\n\nPaired with **cert-manager**, an Ingress Controller automatically contacts Let's Encrypt using the ACME protocol, verifies domain ownership through HTTP-01 or DNS-01 challenges, provisions valid TLS certificates, and automatically renews them before expiration."
+        },
+        {
+          type: "callout",
+          calloutType: "pro-tip",
+          title: "External Secrets Operator vs Standard K8s Secrets",
+          message: "Standard Kubernetes Secrets are merely base64-encoded strings stored in etcd — not encrypted by default! In modern security-compliant architectures, use External Secrets Operator (ESO) to sync secrets directly from AWS Secrets Manager or HashiCorp Vault into ephemeral Kubernetes secret objects."
+        },
+        {
+          type: "code",
+          language: "yaml",
+          filename: "ingress-and-tls.yaml",
+          explanation: "A production Kubernetes Ingress resource featuring cert-manager automated TLS termination, host-based routing, and rate-limiting annotations.",
+          code: `apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: eduvox-production-ingress
+  namespace: production
+  annotations:
+    kubernetes.io/ingress.class: "nginx"
+    cert-manager.io/cluster-issuer: "letsencrypt-production"
+    nginx.ingress.kubernetes.io/ssl-redirect: "true"
+    nginx.ingress.kubernetes.io/proxy-body-size: "10m"
+    nginx.ingress.kubernetes.io/limit-rps: "50"
+spec:
+  tls:
+    - hosts:
+        - api.eduvoxpro.com
+      secretName: eduvox-api-tls-cert
+  rules:
+    - host: api.eduvoxpro.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: eduvox-api-service
+                port:
+                  number: 8080`
+        },
+        {
+          type: "diagram",
+          caption: "Ingress Controller Architecture: Single Public LoadBalancer IP Routing Host/Path Traffic with Automated TLS Termination",
+          svgVariant: "microservices"
+        },
+        {
+          type: "text",
+          heading: "Helm: The Kubernetes Package Manager",
+          body: "Managing hundreds of raw YAML manifests across multiple environments (development, staging, production) leads to copy-paste duplication and configuration errors. **Helm** is the de facto package manager for Kubernetes.\n\nA Helm chart bundles your manifests into parameterized templates (`templates/*.yaml`) governed by a centralized variables file (`values.yaml`). With Helm, you can deploy complex infrastructure stacks like Prometheus, Redis, or your own internal microservices with a single reproducible command: `helm upgrade --install eduvox-api ./charts/api -f values-prod.yaml`."
+        },
+        {
+          type: "keytakeaways",
+          items: [
+            "Ingress Controllers consolidate multiple HTTP/HTTPS endpoints behind a single public cloud load balancer.",
+            "cert-manager automates Let's Encrypt certificate issuance, validation, and zero-touch renewal.",
+            "Standard Kubernetes Secrets are base64 encoded; encrypt etcd at rest or use External Secrets Operator.",
+            "ConfigMaps externalize non-sensitive configuration, allowing environment switching without image rebuilds.",
+            "Helm packages K8s manifests into parameterized templates, streamlining multi-environment releases."
+          ]
+        }
+      ],
+      [
+        {
+          id: "q-devops-6-1",
+          prompt: "What is the primary benefit of deploying an Ingress Controller rather than creating individual LoadBalancer Services for every microservice?",
+          options: [
+            "It consolidates routing behind a single cloud load balancer and IP address, routing via hostname and path while reducing cloud billing.",
+            "It removes the need to containerize applications.",
+            "It automatically increases pod memory limits.",
+            "It replaces the need for Linux operating systems on worker nodes."
+          ],
+          correctIndex: 0,
+          explanation: "Ingress controllers act as Layer 7 reverse proxies, routing traffic based on host and path over one shared cloud load balancer."
+        },
+        {
+          id: "q-devops-6-2",
+          prompt: "How are standard Kubernetes Secret values encoded inside raw manifest files?",
+          options: [
+            "Base64 encoded (which is reversible and NOT true encryption).",
+            "Encrypted with RSA 4096-bit public keys.",
+            "Hashed with non-reversible SHA-256.",
+            "Stored in plain binary executable format."
+          ],
+          correctIndex: 0,
+          explanation: "Kubernetes secrets are simply base64 encoded for encoding safety, meaning anyone with read access can decode them trivially."
+        },
+        {
+          id: "q-devops-6-3",
+          prompt: "Which Kubernetes add-on is commonly used to automate Let's Encrypt TLS certificate provisioning and renewal?",
+          options: [
+            "cert-manager",
+            "kube-dns",
+            "Calico CNI",
+            "Flannel"
+          ],
+          correctIndex: 0,
+          explanation: "cert-manager manages certificate lifecycles in Kubernetes, obtaining and renewing certificates from Let's Encrypt via ACME."
+        },
+        {
+          id: "q-devops-6-4",
+          prompt: "What file in a Helm chart serves as the default values configuration consumed by templates?",
+          options: [
+            "values.yaml",
+            "Chart.lock",
+            "Makefile",
+            "Dockerfile"
+          ],
+          correctIndex: 0,
+          explanation: "'values.yaml' defines the default configuration keys that Helm's Go templating engine merges into manifest templates."
+        },
+        {
+          id: "q-devops-6-5",
+          prompt: "What does the Helm command 'helm rollback <release-name> <revision>' achieve?",
+          options: [
+            "It reverts an entire deployed Helm release and all associated resources back to a specific previous release revision.",
+            "It deletes the Helm CLI tool from the local workstation.",
+            "It reboots all physical nodes in the cluster.",
+            "It drops the PostgreSQL database."
+          ],
+          correctIndex: 0,
+          explanation: "Helm maintains a history of releases in cluster Secrets, allowing atomic rollback of all manifests to a specific revision."
+        }
+      ]
+    ),
+
+    // Module 7: Kubernetes Storage, StatefulSets & Persistent Volumes
+    createModule(
+      "track-devops-kubernetes",
+      7,
+      "Kubernetes Storage, StatefulSets & Persistent Volumes",
+      "Run stateful databases in Kubernetes, manage StorageClasses, bind PersistentVolumes, and configure headless services for ordered cluster failover.",
+      50,
+      [
+        {
+          type: "text",
+          heading: "Stateless vs Stateful Workloads: The Persistence Challenge",
+          body: "Containers are inherently ephemeral: when a pod crashes, restarts, or gets rescheduled to a different physical node, its local container writable layer is destroyed. While this ephemeral nature is ideal for stateless web servers, databases like PostgreSQL, MongoDB, and Redis require durable storage that survives container restarts.\n\nKubernetes decouples storage through three foundational abstractions:\n1. **StorageClass**: Represents the cloud storage profile (e.g., AWS EBS gp3, GCP Persistent Disk, or local NVMe SSDs) and defines dynamic provisioning parameters.\n2. **PersistentVolume (PV)**: A piece of physical storage provisioned in the cluster.\n3. **PersistentVolumeClaim (PVC)**: A request for storage by a user or workload (specifying storage size and access modes like `ReadWriteOnce`). When a pod requests a PVC, Kubernetes dynamically provisions the underlying PV and binds them together."
+        },
+        {
+          type: "callout",
+          calloutType: "warning",
+          title: "Never Use Standard Deployments for Clustered Databases",
+          message: "Standard Deployments treat pods as anonymous, interchangeable replicas. Deploying a database with a Deployment can lead to split-brain data corruption when multiple pods attach to the same disk. Always use StatefulSets for stateful workloads requiring ordered indexing and stable network identities."
+        },
+        {
+          type: "code",
+          language: "yaml",
+          filename: "postgres-statefulset.yaml",
+          explanation: "A complete production PostgreSQL StatefulSet configuration featuring a Headless Service for peer discovery and volumeClaimTemplates for automatic per-pod volume provisioning.",
+          code: `apiVersion: v1
+kind: Service
+metadata:
+  name: postgres-headless
+  namespace: database
+  labels:
+    app: postgres
+spec:
+  ports:
+    - port: 5432
+      name: postgres
+  clusterIP: None
+  selector:
+    app: postgres
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: postgres-db
+  namespace: database
+spec:
+  serviceName: "postgres-headless"
+  replicas: 2
+  selector:
+    matchLabels:
+      app: postgres
+  template:
+    metadata:
+      labels:
+        app: postgres
+    spec:
+      containers:
+        - name: postgresql
+          image: postgres:16-alpine
+          ports:
+            - containerPort: 5432
+          env:
+            - name: POSTGRES_DB
+              value: "eduvox_production"
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: db-credentials
+                  key: password
+          volumeMounts:
+            - name: pgdata
+              mountPath: /var/lib/postgresql/data
+  volumeClaimTemplates:
+    - metadata:
+        name: pgdata
+      spec:
+        accessModes: ["ReadWriteOnce"]
+        storageClassName: "ebs-gp3-sc"
+        resources:
+          requests:
+            storage: 50Gi`
+        },
+        {
+          type: "diagram",
+          caption: "StatefulSet Architecture: Stable DNS Hostnames, Ordered Lifecycle, and Dedicated PersistentVolume Claims",
+          svgVariant: "microservices"
+        },
+        {
+          type: "text",
+          heading: "StatefulSets: Stable Network IDs & Headless Services",
+          body: "Unlike Deployments where pod names contain random hashes (`api-7b89f-2kd9`), **StatefulSets** provide guaranteed guarantees:\n\n1. **Deterministic Naming**: Pods are assigned stable ordinal names: `postgres-db-0`, `postgres-db-1`.\n2. **Headless Services (`clusterIP: None`)**: Instead of load-balancing requests randomly, CoreDNS creates dedicated DNS records for each individual pod (`postgres-db-0.postgres-headless.database.svc.cluster.local`), enabling database replication topologies (Primary-Replica).\n3. **Ordered Rollouts**: Pods are initialized sequentially from 0 to N-1 and terminated in reverse order, preventing quorum loss in distributed state engines."
+        },
+        {
+          type: "keytakeaways",
+          items: [
+            "Containers are ephemeral; persistent data must reside on decoupled PersistentVolumes (PVs).",
+            "StorageClasses dynamically provision cloud block storage on demand when a PVC is submitted.",
+            "StatefulSets provide stable ordinal hostnames and dedicated storage volumes per replica.",
+            "Headless Services bypass virtual IPs, allowing direct peer-to-peer discovery across database replicas.",
+            "ReadWriteOnce (RWO) volumes can only be attached to a single node concurrently to prevent corruption."
+          ]
+        }
+      ],
+      [
+        {
+          id: "q-devops-7-1",
+          prompt: "What is the primary architectural difference between a StatefulSet and a Deployment in Kubernetes?",
+          options: [
+            "StatefulSets provide stable ordinal pod identities, persistent storage bindings per pod, and ordered deployment sequencing.",
+            "StatefulSets cannot run containerized code.",
+            "StatefulSets do not support CPU resource limits.",
+            "Deployments are only supported on Windows nodes."
+          ],
+          correctIndex: 0,
+          explanation: "StatefulSets guarantee unique ordinal indices, persistent disk bindings per replica, and predictable startup/shutdown order."
+        },
+        {
+          id: "q-devops-7-2",
+          prompt: "What does setting 'clusterIP: None' on a Kubernetes Service definition create?",
+          options: [
+            "A Headless Service, which returns the individual IP addresses of the backend pods via DNS rather than a single virtual proxy IP.",
+            "A public cloud load balancer with an external IP address.",
+            "A disabled service that rejects all network connections.",
+            "A NodePort service listening on port 30000."
+          ],
+          correctIndex: 0,
+          explanation: "A Headless Service ('clusterIP: None') bypasses kube-proxy and enables direct A-record DNS resolution for individual pods."
+        },
+        {
+          id: "q-devops-7-3",
+          prompt: "What is the role of a StorageClass in dynamic Kubernetes volume provisioning?",
+          options: [
+            "It defines the provisioner plugin (e.g. AWS EBS, GCP PD) and volume parameters used to automatically create PVs when PVCs are requested.",
+            "It formats hard drives on worker nodes using FAT32.",
+            "It compresses logs to save disk space.",
+            "It encrypts Git repositories before commit."
+          ],
+          correctIndex: 0,
+          explanation: "StorageClasses describe the storage provider and parameters, automating the dynamic creation of cloud disks on demand."
+        },
+        {
+          id: "q-devops-7-4",
+          prompt: "What does the Access Mode 'ReadWriteOnce' (RWO) mean for a PersistentVolume?",
+          options: [
+            "The volume can be mounted as read-write by pods running on a single Kubernetes worker node at a time.",
+            "The volume can only be written to once in its lifetime and becomes read-only forever.",
+            "Only one user is allowed to run kubectl commands against the volume.",
+            "The volume deletes all data immediately after the first write operation."
+          ],
+          correctIndex: 0,
+          explanation: "ReadWriteOnce (RWO) signifies that the volume can only be mounted for reading and writing by a single node at any given time."
+        },
+        {
+          id: "q-devops-7-5",
+          prompt: "What happens to the underlying PersistentVolumeClaim (PVC) when a StatefulSet pod is restarted or deleted?",
+          options: [
+            "The PVC is preserved and automatically re-attached to the newly spawned pod instance with the exact same ordinal index.",
+            "The PVC is permanently wiped and deleted.",
+            "The PVC is re-allocated to a random pod in another namespace.",
+            "The entire cluster enters emergency lockdown mode."
+          ],
+          correctIndex: 0,
+          explanation: "StatefulSets protect data: deleting a pod does NOT delete its PVC; when the pod is recreated, it rebinds to its existing disk."
+        }
+      ]
+    ),
+
+    // Module 8: Cloud Native Observability: Prometheus, Grafana & OpenTelemetry
+    createModule(
+      "track-devops-kubernetes",
+      8,
+      "Cloud Native Observability: Prometheus, Grafana & OpenTelemetry",
+      "Implement the three pillars of observability: master Prometheus time-series metrics, PromQL queries, Grafana dashboards, and OpenTelemetry distributed tracing.",
+      50,
+      [
+        {
+          type: "text",
+          heading: "The Three Pillars: Metrics, Logs & Distributed Traces",
+          body: "When operating distributed microservices across Kubernetes clusters, 'is the system healthy?' cannot be answered by checking whether a single server is up. Modern SRE relies on the **Three Pillars of Observability**:\n\n1. **Metrics**: Aggregatable numeric time-series values measuring system behavior over time (e.g., request count, error rates, CPU usage, GC pause duration). Metrics answer: *What is breaking and where?*\n2. **Logs**: Timestamped, structured JSON event records emitted by applications. Logs answer: *Why did it break?*\n3. **Traces**: End-to-end request lifecycle tracking across distributed services using OpenTelemetry (OTel). Traces answer: *Where is the latency bottleneck occurring?*\n\n**Prometheus** is the cloud-native standard for metrics collection. Unlike legacy push-based monitors, Prometheus utilizes an active **Pull Model**: it discovers endpoints via the Kubernetes API and scrapes metrics via HTTP (`/metrics`) at periodic intervals."
+        },
+        {
+          type: "callout",
+          calloutType: "pro-tip",
+          title: "SRE Best Practice: Instrument the RED Method",
+          message: "For request-driven web microservices, always instrument the RED method: Rate (requests per second), Errors (number of failed 5xx requests), and Duration (latency distribution across p50, p95, and p99 percentiles)."
+        },
+        {
+          type: "code",
+          language: "yaml",
+          filename: "prometheus-alerts.yaml",
+          explanation: "Production PrometheusRule manifest defining SRE alerts for high HTTP 5xx error rate spikes and Kubernetes Pod CrashLooping using PromQL.",
+          code: `apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: eduvox-production-alerts
+  namespace: monitoring
+  labels:
+    role: alert-rules
+spec:
+  groups:
+    - name: eduvox-sre-service-slo
+      rules:
+        - alert: HighHTTPErrorRate5xx
+          expr: |
+            (
+              sum(rate(http_requests_total{status=~"5.."}[2m]))
+              /
+              sum(rate(http_requests_total[2m]))
+            ) * 100 > 5
+          for: 2m
+          labels:
+            severity: critical
+            team: sre-core
+          annotations:
+            summary: "High HTTP 5xx Error Rate detected on {{ $labels.service }}"
+            description: "5xx error rate is currently {{ $value | printf \"%.2f\" }}% for the last 2 minutes."
+
+        - alert: PodCrashLooping
+          expr: |
+            rate(kube_pod_container_status_restarts_total[5m]) * 60 > 2
+          for: 3m
+          labels:
+            severity: warning
+            team: platform-ops
+          annotations:
+            summary: "Pod {{ $labels.pod }} is in CrashLoopBackOff"
+            description: "Pod {{ $labels.pod }} restarted more than 2 times in the last 5 minutes."`
+        },
+        {
+          type: "diagram",
+          caption: "Cloud Native Observability Pipeline: Prometheus Scraping, Alertmanager Dispatch, Grafana Visualization, and OpenTelemetry Tracing",
+          svgVariant: "agent-loop"
+        },
+        {
+          type: "text",
+          heading: "PromQL: Querying Time-Series Data Like an SRE",
+          body: "Prometheus Query Language (PromQL) allows engineers to calculate real-time rates, quantiles, and SLO compliance:\n\n- **Rate Calculation**: `rate(http_requests_total[5m])` calculates the per-second average rate of request increase over a 5-minute sliding window.\n- **Percentile Latency**: `histogram_quantile(0.99, sum(rate(http_request_duration_seconds_bucket[5m])) by (le))` calculates the 99th percentile (p99) latency across all cluster nodes, pinpointing slow tail queries affecting user experience.\n- **Alertmanager Routing**: When PromQL alert expressions breach configured thresholds for a sustained duration (`for: 2m`), Prometheus fires alerts to Alertmanager, which deduplicates notifications and routes them to PagerDuty or Slack."
+        },
+        {
+          type: "keytakeaways",
+          items: [
+            "Prometheus uses an active pull model, scraping HTTP /metrics endpoints discovered via Kubernetes API.",
+            "The RED method (Rate, Errors, Duration) is the gold standard for measuring web microservice health.",
+            "Use histogram_quantile in PromQL to calculate accurate p95 and p99 user-perceived latencies.",
+            "Alertmanager prevents alert fatigue through grouping, inhibition, and deduplication rules.",
+            "OpenTelemetry provides a vendor-neutral standard for distributed context propagation and tracing."
+          ]
+        }
+      ],
+      [
+        {
+          id: "q-devops-8-1",
+          prompt: "What architecture model does Prometheus utilize by default to collect metrics from target pods?",
+          options: [
+            "A Pull model (Prometheus actively scrapes HTTP endpoints on monitored targets at configured intervals).",
+            "A Push model (all applications must send UDP packets to port 514).",
+            "An FTP batch transfer model.",
+            "An email notification polling loop."
+          ],
+          correctIndex: 0,
+          explanation: "Prometheus actively discovers and pulls (scrapes) metrics over HTTP from targets rather than waiting for targets to push."
+        },
+        {
+          id: "q-devops-8-2",
+          prompt: "In the SRE 'RED' monitoring method, what do the letters R, E, and D stand for?",
+          options: [
+            "Rate, Errors, and Duration",
+            "Routing, Encryption, and Decryption",
+            "Restart, Evict, and Delete",
+            "Redundancy, Efficiency, and Deployment"
+          ],
+          correctIndex: 0,
+          explanation: "The RED method focuses on Rate (requests/sec), Errors (failed requests/sec), and Duration (time taken per request)."
+        },
+        {
+          id: "q-devops-8-3",
+          prompt: "Which PromQL function calculates the 99th percentile response time from a metric histogram bucket?",
+          options: [
+            "histogram_quantile(0.99, ...)",
+            "avg_over_time(...)",
+            "count_scalar(...)",
+            "sum_percentile(99, ...)"
+          ],
+          correctIndex: 0,
+          explanation: "histogram_quantile(phi, b) calculates the phi-quantile (0.99 = 99th percentile) from histogram buckets."
+        },
+        {
+          id: "q-devops-8-4",
+          prompt: "What is the primary role of Alertmanager in the Prometheus observability ecosystem?",
+          options: [
+            "Deduplicating, grouping, silencing, and routing alerts fired by Prometheus to notification targets like Slack or PagerDuty.",
+            "Restarting crashed Docker containers on worker nodes.",
+            "Compiling TypeScript code into web bundles.",
+            "Generating TLS certificates."
+          ],
+          correctIndex: 0,
+          explanation: "Alertmanager takes alerts from Prometheus, deduplicates and groups them to prevent alert floods, and dispatches to on-call teams."
+        },
+        {
+          id: "q-devops-8-5",
+          prompt: "Why is tracking p99 latency far more insightful for user experience than tracking average (mean) latency?",
+          options: [
+            "Average latency obscures severe tail latency experienced by the slowest 1% of users behind a large volume of fast cache hits.",
+            "Average latency cannot be calculated in SQL.",
+            "p99 latency only works when there are zero errors.",
+            "The Linux kernel only records p99 metrics."
+          ],
+          correctIndex: 0,
+          explanation: "Averages hide catastrophic spikes; p99 reflects the real worst-case experience of users suffering from queueing or cache misses."
+        }
+      ]
+    ),
+
+    // Module 9: DevSecOps, Container Security Scanning (Trivy) & GitOps with ArgoCD
+    createModule(
+      "track-devops-kubernetes",
+      9,
+      "DevSecOps, Container Security Scanning (Trivy) & GitOps with ArgoCD",
+      "Shift security left with Trivy vulnerability scanning, enforce Kubernetes RBAC and Pod Security Standards, and practice declarative GitOps using ArgoCD.",
+      55,
+      [
+        {
+          type: "text",
+          heading: "Shift-Left Security & Container Vulnerability Auditing",
+          body: "Traditional security models treated cybersecurity as a final audit gate right before software releases — causing costly deployment delays and emergency hotfixes. **DevSecOps** embeds automated security scanning into every phase of the developer lifecycle (Shift-Left).\n\nContainer security auditing with open-source tools like **Trivy** scans container images for:\n1. **Known CVEs (Common Vulnerabilities and Exposures)** in operating system packages (e.g., OpenSSL, glibc) and language dependencies (npm, PyPI, Go modules).\n2. **Misconfigurations**: Flagging containers running as root or missing memory limits.\n3. **Hardcoded Secrets**: Detecting accidentally committed private keys, JWT signing tokens, and AWS access keys inside image layers before images are pushed to registries."
+        },
+        {
+          type: "callout",
+          calloutType: "architecture",
+          title: "The GitOps Reconciler Pattern: Zero Kubectl in Production",
+          message: "In a mature GitOps setup, human developers NEVER run 'kubectl apply' directly against production clusters. Instead, Git is the sole source of truth. ArgoCD continuously monitors Git repositories and reconciles the cluster to match Git commits, guaranteeing auditability and preventing rogue configuration changes."
+        },
+        {
+          type: "code",
+          language: "yaml",
+          filename: "argocd-production-application.yaml",
+          explanation: "An ArgoCD Application custom resource defining automated GitOps synchronization, automated pruning of deleted resources, and cluster self-healing.",
+          code: `apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: eduvox-core-production
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: default
+  source:
+    repoURL: 'https://github.com/eduvoxpro/cloud-gitops-manifests.git'
+    targetRevision: main
+    path: env/production
+  destination:
+    server: 'https://kubernetes.default.svc'
+    namespace: production
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+      - ApplyOutOfSyncOnly=true
+    retry:
+      limit: 5
+      backoff:
+        duration: 5s
+        factor: 2
+        maxDuration: 3m`
+        },
+        {
+          type: "diagram",
+          caption: "GitOps Continuous Delivery Loop: Git Pull Request Merge, ArgoCD Drift Detection, and Automatic Cluster State Synchronization",
+          svgVariant: "agent-loop"
+        },
+        {
+          type: "text",
+          heading: "Kubernetes Role-Based Access Control (RBAC) & Pod Security Standards",
+          body: "Securing multi-tenant Kubernetes clusters requires least-privilege access controls:\n\n1. **RBAC (Role-Based Access Control)**: Uses `Roles` (scoped to a namespace) and `ClusterRoles` (cluster-wide) coupled with `RoleBindings` to grant explicit API permissions (e.g. read-only `get`, `list`, `watch` on Pods to developers, while denying secret access).\n2. **Pod Security Standards (PSS)**: Enforces cluster-wide policies across three levels: *Privileged* (unrestricted), *Baseline* (prevents known privilege escalations), and *Restricted* (strictly requires non-root UIDs, drops all Linux capabilities, and forbids host network/PID namespaces)."
+        },
+        {
+          type: "keytakeaways",
+          items: [
+            "DevSecOps shifts security checks left, scanning container layers for CVEs and leaked secrets during CI.",
+            "Trivy automatically scans container images and halts CI builds on CRITICAL severity vulnerabilities.",
+            "GitOps establishes Git as the single source of truth for all Kubernetes production configurations.",
+            "ArgoCD provides continuous drift detection and automatic self-healing against manual cluster tampering.",
+            "Pod Security Standards (Restricted) enforce non-root execution and drop dangerous Linux kernel capabilities."
+          ]
+        }
+      ],
+      [
+        {
+          id: "q-devops-9-1",
+          prompt: "What is the primary philosophy behind GitOps?",
+          options: [
+            "Git is the single declarative source of truth for the entire infrastructure and application state, managed via automated pull-based reconciliation.",
+            "Developers must write all application code exclusively inside GitHub's web editor.",
+            "All cloud servers must be replaced with GitHub Enterprise servers.",
+            "Git commits must be manually approved by cloud provider customer support."
+          ],
+          correctIndex: 0,
+          explanation: "GitOps uses Git repositories as the definitive source of desired state, with controllers reconciling reality to match Git."
+        },
+        {
+          id: "q-devops-9-2",
+          prompt: "What does the 'selfHeal: true' setting do in an ArgoCD Application synchronization policy?",
+          options: [
+            "If someone manually modifies or deletes a resource in the Kubernetes cluster using kubectl, ArgoCD automatically overwrites it to match Git.",
+            "It automatically writes bug fixes for backend Node.js code.",
+            "It restarts physical server power supplies if a power surge occurs.",
+            "It sends an apology email to customers during downtime."
+          ],
+          correctIndex: 0,
+          explanation: "selfHeal detects manual drift inside the cluster and immediately re-applies the Git-defined spec, preventing configuration drift."
+        },
+        {
+          id: "q-devops-9-3",
+          prompt: "Why should container vulnerability scanners like Trivy be configured to fail CI builds on 'CRITICAL' severity vulnerabilities?",
+          options: [
+            "To prevent known, exploitable vulnerabilities from ever being published to container registries or deployed to production.",
+            "Because Docker Hub charges money for images that contain warnings.",
+            "Because the Linux kernel refuses to execute images that contain CVEs.",
+            "To encourage developers to stop writing software."
+          ],
+          correctIndex: 0,
+          explanation: "Failing CI on critical CVEs enforces quality and security gates before vulnerable containers reach staging or production."
+        },
+        {
+          id: "q-devops-9-4",
+          prompt: "What is the difference between a Kubernetes Role and a ClusterRole?",
+          options: [
+            "A Role applies only within a specific namespace, while a ClusterRole grants permissions across the entire cluster (all namespaces).",
+            "A Role is written in Python, while a ClusterRole is written in Go.",
+            "A Role is only for humans, while a ClusterRole is only for bots.",
+            "There is no difference; they are interchangeable."
+          ],
+          correctIndex: 0,
+          explanation: "Roles are namespace-scoped; ClusterRoles are cluster-scoped, governing cluster-wide resources like Nodes, PVs, and Namespaces."
+        },
+        {
+          id: "q-devops-9-5",
+          prompt: "Under the Kubernetes Pod Security Standard 'Restricted' profile, which configuration is strictly forbidden?",
+          options: [
+            "Running containers as root (UID 0) and mounting host namespaces or privileged flags.",
+            "Running containers compiled in TypeScript.",
+            "Using JSON format for logging.",
+            "Configuring readiness probes."
+          ],
+          correctIndex: 0,
+          explanation: "The Restricted profile enforces modern hardening: non-root execution, dropping Linux capabilities, and forbidding privilege escalation."
+        }
+      ]
+    ),
+
+    // Module 10: Cloud DevOps Capstone: Multi-Region High-Availability Production Infrastructure
+    createModule(
+      "track-devops-kubernetes",
+      10,
+      "Cloud DevOps Capstone: Multi-Region High-Availability Production Infrastructure",
+      "Architect a multi-region, disaster-resilient cloud platform integrating automated CI/CD, Terraform IaC, EKS clusters, and chaos engineering.",
+      60,
+      [
+        {
+          type: "text",
+          heading: "Capstone Architecture: Zero-Downtime, Multi-Region Disaster Recovery",
+          body: "In this comprehensive capstone module, you synthesize everything you have learned across the certification into a resilient, production-grade cloud platform. Real-world enterprise architectures must withstand whole-datacenter or cloud region outages with minimal Recovery Time Objective (RTO) and Recovery Point Objective (RPO).\n\nThe capstone architecture integrates:\n1. **Multi-Region Network Topology**: An active-active or active-passive multi-region cloud footprint provisioned with modular Terraform.\n2. **Global Anycast DNS & Traffic Management**: Cloudflare or Route 53 latency-based routing with automated health checks that reroute traffic within seconds during a regional catastrophe.\n3. **Kubernetes Cluster Autoscaling**: Cluster Autoscaler and Horizontal Pod Autoscaler (HPA) dynamically provisioning node and pod capacity based on incoming customer demand.\n4. **Chaos Engineering**: Regularly injecting controlled network latency, pod terminations, and node failures to validate system self-healing before real crises hit."
+        },
+        {
+          type: "callout",
+          calloutType: "architecture",
+          title: "SRE SLA Equation: Calculating Your Error Budget",
+          message: "A 99.9% ('Three Nines') uptime SLA allows for 43.8 minutes of downtime per month. A 99.99% ('Four Nines') SLA allows for only 4.38 minutes. High-availability multi-region architectures with automated failover are mandatory to meet Four Nines SLAs."
+        },
+        {
+          type: "code",
+          language: "yaml",
+          filename: "horizontal-pod-autoscaler.yaml",
+          explanation: "A production HorizontalPodAutoscaler (HPA v2) manifest scaling Kubernetes pods dynamically based on both CPU utilization and custom HTTP request latency metrics.",
+          code: `apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: eduvox-api-hpa
+  namespace: production
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: eduvox-api-service
+  minReplicas: 3
+  maxReplicas: 25
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 70
+    - type: Resource
+      resource:
+        name: memory
+        target:
+          type: Utilization
+          averageUtilization: 80
+  behavior:
+    scaleUp:
+      stabilizationWindowSeconds: 0
+      policies:
+        - type: Percent
+          value: 100
+          periodSeconds: 15
+    scaleDown:
+      stabilizationWindowSeconds: 300
+      policies:
+        - type: Percent
+          value: 10
+          periodSeconds: 60`
+        },
+        {
+          type: "diagram",
+          caption: "End-to-End Enterprise Architecture: Multi-Region Global Traffic Router, EKS Clusters, Autoscaling, Prometheus & GitOps Delivery",
+          svgVariant: "microservices"
+        },
+        {
+          type: "text",
+          heading: "Chaos Engineering & Automated Disaster Recovery Runbooks",
+          body: "Hope is not a strategy in SRE. To guarantee business continuity, platform teams perform **Chaos Engineering** using tools like Chaos Mesh or LitmusChaos:\n\n- **Pod Kill Experiments**: Validates that killing arbitrary backend pods does not drop in-flight user checkout sessions.\n- **Network Packet Loss Simulation**: Injects 20% latency and packet loss between microservices to verify circuit breakers and retry timeouts.\n- **Database Failover Simulation**: Triggers primary database failovers to verify that connection pooling and replica reconnection loops behave seamlessly under load."
+        },
+        {
+          type: "keytakeaways",
+          items: [
+            "Multi-region cloud architectures ensure business continuity against catastrophic regional outages.",
+            "Horizontal Pod Autoscalers (HPA) scale workloads dynamically using CPU, memory, and custom metrics.",
+            "Stabilization windows on scale-down prevent thrashing (rapid oscillating scaling cycles).",
+            "Chaos engineering proactively surfaces hidden architectural weaknesses before production outages occur.",
+            "Congratulations on mastering Cloud DevOps & Kubernetes! Complete the final quiz to claim your certification."
+          ]
+        }
+      ],
+      [
+        {
+          id: "q-devops-10-1",
+          prompt: "What is the difference between RTO (Recovery Time Objective) and RPO (Recovery Point Objective) in disaster recovery planning?",
+          options: [
+            "RTO is the maximum acceptable duration of system downtime; RPO is the maximum acceptable age of data lost due to the disaster.",
+            "RTO measures cloud costs; RPO measures developer salary.",
+            "RTO applies only to frontend code; RPO applies only to databases.",
+            "RTO and RPO are identical metrics."
+          ],
+          correctIndex: 0,
+          explanation: "RTO defines how quickly you must restore operations; RPO defines how much historical data you can afford to lose."
+        },
+        {
+          id: "q-devops-10-2",
+          prompt: "Why does the production HPA manifest specify a 300-second stabilizationWindowSeconds on scaleDown?",
+          options: [
+            "To prevent 'flapping' or 'thrashing', ensuring pods are not prematurely destroyed during temporary lulls in bursty network traffic.",
+            "Because Kubernetes requires 5 minutes to delete any pod.",
+            "To allow the cloud provider to charge for idle instances.",
+            "Because CPU metrics are only calculated once every 5 minutes."
+          ],
+          correctIndex: 0,
+          explanation: "Stabilization windows prevent thrashing by waiting for sustained traffic drops before scaling down pod capacity."
+        },
+        {
+          id: "q-devops-10-3",
+          prompt: "What is the primary goal of Chaos Engineering in enterprise cloud systems?",
+          options: [
+            "To proactively inject controlled failures into distributed systems to discover and fix resilience flaws before real outages occur.",
+            "To deliberately crash production systems so engineers can claim overtime pay.",
+            "To test the speed of customer service reply tickets.",
+            "To wipe out customer accounts randomly."
+          ],
+          correctIndex: 0,
+          explanation: "Chaos engineering tests hypothesis of system resilience under adverse conditions to harden architectures against real disasters."
+        },
+        {
+          id: "q-devops-10-4",
+          prompt: "How does Global Anycast DNS routing enhance high-availability across multi-region deployments?",
+          options: [
+            "It directs users to the nearest healthy geographical cloud region and automatically fails over if a region stops responding.",
+            "It translates domain names into human voice prompts.",
+            "It eliminates the need for SSL/TLS certificates.",
+            "It prevents hackers from learning your company name."
+          ],
+          correctIndex: 0,
+          explanation: "Anycast routes user queries to the geographically closest healthy PoP and fails over seamlessly when a region is down."
+        },
+        {
+          id: "q-devops-10-5",
+          prompt: "What happens when you pass all 10 module mastery quizzes in this EduVoxPro certification track?",
+          options: [
+            "The system records 100% curriculum completion, automatically generates an immutable digital certificate with a verifiable ID, and registers it in Supabase.",
+            "The system resets your account back to zero progress.",
+            "You are forced to retake module 1.",
+            "A physical paper certificate is immediately faxed to your office."
+          ],
+          correctIndex: 0,
+          explanation: "Completing all 10 modules unlocks the digital certification with an immutable verification ID stored in Supabase and verifiable online."
+        }
+      ]
+    )
   ]
 };
-

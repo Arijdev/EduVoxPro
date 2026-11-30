@@ -64,6 +64,11 @@ export const Footer: React.FC = () => {
             <div className="flex items-center justify-between gap-3"><span className="shrink-0">Database</span><span className="font-mono text-ink text-right break-words">Supabase PostgreSQL</span></div>
             <div className="flex items-center justify-between gap-3"><span className="shrink-0">Security</span><span className="font-mono text-ink text-right break-words">Row Level Security</span></div>
             <div className="flex items-center justify-between gap-3"><span className="shrink-0">Payments</span><span className="font-mono text-ink text-right break-words">Razorpay Checkout</span></div>
+            <div className="pt-2 border-t border-border flex flex-wrap gap-3">
+              <Link href="/about" className="hover:text-ink transition-colors">About</Link>
+              <Link href="/careers" className="text-accent hover:text-accent-hover font-medium transition-colors">Careers</Link>
+              <Link href="/contact" className="hover:text-ink transition-colors">Contact</Link>
+            </div>
           </div>
         </div>
       </div>
