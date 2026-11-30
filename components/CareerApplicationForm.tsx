@@ -11,6 +11,7 @@ import {
   AlertCircle,
   ShieldCheck,
   X,
+  Mail,
 } from "lucide-react";
 import type { CareerRole } from "@/data/careers";
 import { useAuth } from "@/context/AuthContext";
@@ -241,36 +242,91 @@ export const CareerApplicationForm: React.FC<CareerApplicationFormProps> = ({
 
   if (submittedRef) {
     return (
-      <div className="border border-success/30 bg-success-soft p-6 space-y-3">
-        <div className="flex items-start gap-3">
-          <CheckCircle2 className="w-5 h-5 text-success shrink-0 mt-0.5" />
-          <div className="space-y-1">
-            <h4 className="text-sm font-semibold text-ink">
-              Application received for {role.title}
-            </h4>
-            <p className="text-xs text-ink-muted leading-relaxed">
-              Your details and resume have been securely transmitted to our Supabase hiring pipeline.
-              Our engineering hiring team reviews every submission within 3–5 business days.
-            </p>
-            <p className="text-[11px] font-mono text-success pt-1">
-              Reference ID: {submittedRef}
+      <div className="bg-canvas min-h-[60vh] flex items-center justify-center px-4 py-12">
+        <div className="w-full max-w-2xl">
+          {/* Success Animation */}
+          <div className="text-center mb-8">
+            <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-success-soft border border-success/30 mb-6">
+              <CheckCircle2 className="w-10 h-10 text-success" />
+            </div>
+            <h2 className="text-2xl sm:text-3xl font-bold text-ink mb-3">
+              Application Submitted Successfully
+            </h2>
+            <p className="text-lg text-ink-muted leading-relaxed">
+              Thank you for applying to <span className="font-semibold text-ink">{role.title}</span>
             </p>
           </div>
-        </div>
-        <div className="flex flex-wrap items-center gap-4 pt-1">
-          <Link
-            href="/dashboard"
-            className="text-xs font-semibold text-accent underline hover:text-accent-hover transition-colors"
-          >
-            View application in Dashboard
-          </Link>
-          <button
-            type="button"
-            onClick={() => setSubmittedRef(null)}
-            className="text-xs font-medium text-ink underline hover:text-accent transition-colors"
-          >
-            Submit another application for this role
-          </button>
+
+          {/* Confirmation Card */}
+          <div className="border border-border bg-surface rounded-2xl p-6 sm:p-8 space-y-5">
+            <div className="flex items-center gap-3 p-4 bg-success-soft border border-success/30 rounded-xl">
+              <Mail className="w-5 h-5 text-success shrink-0" />
+              <div className="space-y-1">
+                <p className="text-sm font-semibold text-success">What happens next?</p>
+                <p className="text-sm text-ink-muted leading-relaxed">
+                  Our hiring team will review your application and resume within <span className="font-semibold text-ink">3–5 business days</span>.
+                  If your profile matches our requirements, we will reach out via email to schedule the next steps.
+                </p>
+              </div>
+            </div>
+
+            {/* Reference ID */}
+            <div className="flex items-center justify-between p-4 bg-surface-alt border border-border rounded-xl">
+              <div className="space-y-1">
+                <p className="text-xs font-mono uppercase tracking-wider text-ink-muted">Application Reference ID</p>
+                <p className="font-mono text-lg font-semibold text-ink">{submittedRef}</p>
+              </div>
+              <span className="text-[10px] font-mono uppercase tracking-wider px-2 py-1 bg-success-soft text-success border border-success/30 rounded">
+                Submitted
+              </span>
+            </div>
+
+            {/* Timeline */}
+            <div className="space-y-3">
+              <p className="text-xs font-mono uppercase tracking-wider text-accent font-semibold">Application Timeline</p>
+              <div className="space-y-3">
+                {[
+                  { step: "1", title: "Application Received", desc: "Your application has been securely stored in our hiring pipeline.", time: "Now" },
+                  { step: "2", title: "Shortlisting", desc: "Our team reviews all applications within 15 days.", time: "Within 15 days" },
+                  { step: "3", title: "Technical Interview", desc: "Shortlisted candidates are invited for a technical interview.", time: "Within 7 days of shortlisting" },
+                  { step: "4", title: "HR Round", desc: "Final conversation about role, culture, and offer.", time: "Within 7 days of interview" },
+                ].map((item) => (
+                  <div key={item.step} className="flex items-start gap-4">
+                    <div className="flex-shrink-0 w-8 h-8 rounded-full bg-accent-soft border border-accent/30 flex items-center justify-center">
+                      <span className="font-mono text-sm font-bold text-accent">{item.step}</span>
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <p className="text-sm font-semibold text-ink">{item.title}</p>
+                      <p className="text-xs text-ink-muted">{item.desc}</p>
+                    </div>
+                    <span className="text-[10px] font-mono uppercase tracking-wider text-ink-muted whitespace-nowrap">{item.time}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Actions */}
+            <div className="flex flex-col sm:flex-row gap-3 pt-4 border-t border-border">
+              <Link
+                href="/dashboard"
+                className="flex-1 py-3 px-4 bg-accent hover:bg-accent-hover text-accent-contrast font-semibold text-sm text-center rounded-xl border border-accent transition-colors"
+              >
+                View Application in Dashboard
+              </Link>
+              <button
+                type="button"
+                onClick={() => setSubmittedRef(null)}
+                className="flex-1 py-3 px-4 border border-border bg-surface hover:bg-surface-alt text-sm font-semibold text-ink rounded-xl transition-colors"
+              >
+                Apply for Another Role
+              </button>
+            </div>
+          </div>
+
+          {/* Footer Note */}
+          <p className="text-center text-xs text-ink-muted mt-6 max-w-md mx-auto">
+            We appreciate your interest in joining EduVoxPro. Every application is reviewed by our engineering team — no automated rejections.
+          </p>
         </div>
       </div>
     );
