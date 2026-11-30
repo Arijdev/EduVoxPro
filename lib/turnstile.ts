@@ -50,11 +50,17 @@ export async function verifyTurnstileToken(
     if (!res.ok) return false;
     const result = (await res.json()) as TurnstileSiteverifyResponse;
 
+    const hostnameOk = result.hostname
+      ? expectedHostnames.has(result.hostname) ||
+        // Allow localhost variants in development
+        (process.env.NODE_ENV !== "production" && /^(localhost|127\.0\.0\.1|::1)$/.test(result.hostname))
+      : false;
+
     return (
       result.success === true &&
       result.action === expectedAction &&
       typeof result.hostname === "string" &&
-      expectedHostnames.has(result.hostname)
+      hostnameOk
     );
   } catch {
     return false;
