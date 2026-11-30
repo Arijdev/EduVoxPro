@@ -5,7 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useParams } from "next/navigation";
 import { TRACKS, type Certificate } from "@/data/curriculum";
-import { useApp } from "@/context/AppContext";
+import { useData } from "@/context/DataContext";
 import { supabase } from "@/lib/supabase";
 import {
   Printer,
@@ -37,7 +37,7 @@ function mapDbCertificate(c: any): Certificate {
 export default function CertificatePage() {
   const params = useParams();
   const certParamId = decodeURIComponent((params?.certificateId as string) || "");
-  const { certificates } = useApp();
+  const { certificates } = useData();
 
   const [certificate, setCertificate] = useState<Certificate | undefined>(undefined);
   const [loading, setLoading] = useState(true);

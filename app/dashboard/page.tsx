@@ -6,7 +6,8 @@ import {
   TRACKS, 
   MODULES 
 } from "@/data/curriculum";
-import { useApp } from "@/context/AppContext";
+import { useAuth } from "@/context/AuthContext";
+import { useData } from "@/context/DataContext";
 import { formatINR } from "@/lib/utils";
 import { 
   Award, 
@@ -22,13 +23,13 @@ import {
 } from "lucide-react";
 
 export default function DashboardPage() {
+  const { user } = useAuth();
   const {
-    user,
     enrollments,
     certificates,
     careerApplications,
     getTrackProgress,
-  } = useApp();
+  } = useData();
   const [activeTab, setActiveTab] = useState<"tracks" | "certificates" | "applications">("tracks");
 
   if (!user) {

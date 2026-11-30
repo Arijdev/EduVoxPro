@@ -13,7 +13,8 @@ import {
   X,
 } from "lucide-react";
 import type { CareerRole } from "@/data/careers";
-import { useApp } from "@/context/AppContext";
+import { useAuth } from "@/context/AuthContext";
+import { useData } from "@/context/DataContext";
 import { supabase } from "@/lib/supabase";
 
 const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
@@ -45,7 +46,8 @@ function formatBytes(bytes: number): string {
 export const CareerApplicationForm: React.FC<CareerApplicationFormProps> = ({
   role,
 }) => {
-  const { user, openAuthModal, addCareerApplication } = useApp();
+  const { user, openAuthModal } = useAuth();
+  const { addCareerApplication } = useData();
   const [fullName, setFullName] = useState(user?.fullName ?? "");
   const [email, setEmail] = useState(user?.email ?? "");
   const [phone, setPhone] = useState("");

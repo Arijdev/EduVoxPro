@@ -14,7 +14,8 @@ import {
   User,
 } from "lucide-react";
 import { TRACKS } from "@/data/curriculum";
-import { useApp } from "@/context/AppContext";
+import { useAuth } from "@/context/AuthContext";
+import { useData } from "@/context/DataContext";
 import { formatINR } from "@/lib/utils";
 import { supabase } from "@/lib/supabase";
 
@@ -28,7 +29,8 @@ export default function CheckoutPage() {
   const params = useParams();
   const router = useRouter();
   const trackSlug = params?.trackSlug as string;
-  const { user, isEnrolled, openAuthModal } = useApp();
+  const { user, openAuthModal } = useAuth();
+  const { isEnrolled } = useData();
 
   const track = useMemo(
     () => TRACKS.find((t) => t.slug === trackSlug || t.id === trackSlug),

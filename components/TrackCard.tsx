@@ -4,7 +4,8 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Track } from "@/data/curriculum";
-import { useApp } from "@/context/AppContext";
+import { useAuth } from "@/context/AuthContext";
+import { useData } from "@/context/DataContext";
 import { formatINR } from "@/lib/utils";
 import { Clock, Layers, Award, ArrowRight } from "lucide-react";
 
@@ -13,7 +14,8 @@ interface TrackCardProps {
 }
 
 export const TrackCard: React.FC<TrackCardProps> = ({ track }) => {
-  const { user, isEnrolled, enrollTrack, openAuthModal, getTrackProgress, getCertificateByTrackId } = useApp();
+  const { user, openAuthModal } = useAuth();
+  const { isEnrolled, getTrackProgress, getCertificateByTrackId, enrollTrack } = useData();
   const router = useRouter();
   const [enrolling, setEnrolling] = useState(false);
 

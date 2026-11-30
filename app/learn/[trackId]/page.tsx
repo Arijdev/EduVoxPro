@@ -9,7 +9,8 @@ import {
   Module, 
   Track 
 } from "@/data/curriculum";
-import { useApp } from "@/context/AppContext";
+import { useAuth } from "@/context/AuthContext";
+import { useData } from "@/context/DataContext";
 import { CodeBlock } from "@/components/CodeBlock";
 import { Callout } from "@/components/Callout";
 import { ArchitectureDiagram } from "@/components/ArchitectureDiagram";
@@ -36,20 +37,19 @@ import {
 export default function LearnWorkspacePage() {
   const params = useParams();
   const router = useRouter();
-  const searchParams = useSearchParams();
+const searchParams = useSearchParams();
   const trackSlug = params?.trackId as string;
 
-  const { 
-    user,
-    openAuthModal,
-    isEnrolled, 
+  const { user, openAuthModal } = useAuth();
+  const {
+    isEnrolled,
     enrollTrack,
-    isModuleUnlocked, 
-    isModuleCompleted, 
+    isModuleUnlocked,
+    isModuleCompleted,
     getTrackProgress,
     getCertificateByTrackId,
     refreshUserData,
-  } = useApp();
+  } = useData();
 
   const track = TRACKS.find((t) => t.slug === trackSlug || t.id === trackSlug);
   const trackModules = track ? (MODULES[track.slug] || []) : [];

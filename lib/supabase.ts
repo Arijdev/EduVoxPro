@@ -27,6 +27,7 @@ export interface SupabaseUser {
   email: string;
   fullName: string;
   avatarUrl?: string;
+  role: string;
 }
 
 export interface SupabaseSession {

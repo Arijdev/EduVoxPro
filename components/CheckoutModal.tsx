@@ -14,7 +14,8 @@ import {
   AlertCircle,
   Loader2,
 } from "lucide-react";
-import { useApp } from "@/context/AppContext";
+import { useAuth } from "@/context/AuthContext";
+import { useData } from "@/context/DataContext";
 import { formatINR } from "@/lib/utils";
 import { supabase } from "@/lib/supabase";
 import {
@@ -24,7 +25,8 @@ import {
 } from "@/lib/upi";
 
 export const CheckoutModal: React.FC = () => {
-  const { activeCheckoutTrack, closeCheckout, enrollTrack, user } = useApp();
+  const { user } = useAuth();
+  const { activeCheckoutTrack, closeCheckout, enrollTrack } = useData();
   const [copiedVpa, setCopiedVpa] = useState(false);
   const [transactionRef, setTransactionRef] = useState("");
   const [isProcessing, setIsProcessing] = useState(false);
@@ -35,7 +37,7 @@ export const CheckoutModal: React.FC = () => {
 
   useEffect(() => setIsMounted(true), []);
 
-const shouldShow = isMounted && !!activeCheckoutTrack && !!user;
+  const shouldShow = isMounted && !!activeCheckoutTrack && !!user;
   const track = activeCheckoutTrack;
   const currentUser = user;
 

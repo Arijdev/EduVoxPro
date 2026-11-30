@@ -3,7 +3,7 @@
 import React, { useRef, useState } from "react";
 import { Lock, LogIn, Send } from "lucide-react";
 import type { CareerRole } from "@/data/careers";
-import { useApp } from "@/context/AppContext";
+import { useAuth } from "@/context/AuthContext";
 import { CareerApplicationForm } from "@/components/CareerApplicationForm";
 
 interface RoleApplySectionProps {
@@ -11,7 +11,7 @@ interface RoleApplySectionProps {
 }
 
 export const RoleApplySection: React.FC<RoleApplySectionProps> = ({ role }) => {
-  const { user, openAuthModal } = useApp();
+  const { user, openAuthModal } = useAuth();
   const [showForm, setShowForm] = useState(false);
   const formContainerRef = useRef<HTMLDivElement>(null);
 

@@ -7,7 +7,7 @@ import {
   Quiz, 
   Certificate 
 } from "@/data/curriculum";
-import { useApp } from "@/context/AppContext";
+import { useData } from "@/context/DataContext";
 import { 
   CheckCircle2, 
   XCircle, 
@@ -33,7 +33,7 @@ export const QuizModule: React.FC<QuizModuleProps> = ({
   isCompleted,
   onModuleUnlocked,
 }) => {
-  const { recordQuizAttempt } = useApp();
+  const { recordQuizAttempt } = useData();
   
   const [selectedAnswers, setSelectedAnswers] = useState<Record<number, number>>({});
   const [isSubmitted, setIsSubmitted] = useState(false);
@@ -62,7 +62,7 @@ export const QuizModule: React.FC<QuizModuleProps> = ({
     }
   };
 
-  const handleSubmitQuiz = () => {
+  const handleSubmitQuiz = async () => {
     let correctCount = 0;
     quiz.questions.forEach((q, idx) => {
       if (selectedAnswers[idx] === q.correctIndex) {
@@ -77,13 +77,10 @@ export const QuizModule: React.FC<QuizModuleProps> = ({
     setIsSubmitted(true);
     setPassed(hasPassed);
 
-    const result = recordQuizAttempt(trackSlug, quiz.moduleId, calculatedScore, hasPassed);
+    const result = await recordQuizAttempt(trackSlug, quiz.moduleId, calculatedScore, hasPassed);
 
     if (hasPassed) {
       triggerCelebration();
-      if (result.earnedCertificate) {
-        setEarnedCertificate(result.earnedCertificate);
-      }
       if (onModuleUnlocked) {
         onModuleUnlocked();
       }

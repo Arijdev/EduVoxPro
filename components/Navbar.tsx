@@ -15,11 +15,13 @@ import {
   Mail,
   Briefcase,
 } from "lucide-react";
-import { useApp } from "@/context/AppContext";
+import { useAuth } from "@/context/AuthContext";
+import { useData } from "@/context/DataContext";
 
 export const Navbar: React.FC = () => {
   const pathname = usePathname();
-  const { user, logout, openAuthModal, enrollments } = useApp();
+  const { user, logout, openAuthModal } = useAuth();
+  const { enrollments } = useData();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const isActive = (path: string) => pathname === path;

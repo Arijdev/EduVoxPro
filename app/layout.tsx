@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
-import { AppContextProvider } from "@/context/AppContext";
+import { AuthProvider } from "@/context/AuthContext";
+import { DataProvider } from "@/context/DataContext";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { AuthModal } from "@/components/AuthModal";
@@ -118,14 +119,18 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
         />
-        <AppContextProvider>
+        <AuthProvider>
           <Navbar />
-          <main className="flex-1 print:block">{children}</main>
+          <main className="flex-1 print:block">
+            <DataProvider>
+              {children}
+              <CheckoutModal />
+            </DataProvider>
+          </main>
           <Footer />
           <AuthModal />
-          <CheckoutModal />
           <SpeedInsights />
-        </AppContextProvider>
+        </AuthProvider>
       </body>
     </html>
   );

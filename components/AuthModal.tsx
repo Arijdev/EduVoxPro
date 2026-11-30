@@ -3,12 +3,12 @@
 import React, { useEffect, useRef, useState } from "react";
 import { X, Mail, Lock, User, Terminal, ArrowRight, ShieldCheck } from "lucide-react";
 import { Turnstile, type TurnstileInstance } from "@marsidev/react-turnstile";
-import { useApp } from "@/context/AppContext";
+import { useAuth } from "@/context/AuthContext";
 
 const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
 
 export const AuthModal: React.FC = () => {
-  const { isAuthModalOpen, closeAuthModal, authModalMode, login, signup, loginWithGoogle } = useApp();
+  const { isAuthModalOpen, closeAuthModal, authModalMode, login, signup, loginWithGoogle } = useAuth();
   const [mode, setMode] = useState<"login" | "signup">(authModalMode || "login");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -44,7 +44,7 @@ export const AuthModal: React.FC = () => {
 
     try {
       if (mode === "login") {
-        await login(email, password, undefined, turnstileToken);
+        await login(email, password, turnstileToken);
       } else {
         await signup(email, password, fullName, turnstileToken);
       }
