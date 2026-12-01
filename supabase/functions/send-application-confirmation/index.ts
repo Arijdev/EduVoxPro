@@ -66,6 +66,13 @@ serve(async (req: Request): Promise<Response> => {
     return json({ error: "Missing applicant details in payload." }, 400);
   }
 
+console.log("Sending to Brevo:", {
+  sender: { email: senderEmail, name: senderName },
+  to: [{ email: record.email, name: record.full_name }],
+  templateId,
+  params: { FULL_NAME: record.full_name, ROLE_TITLE: record.role_title, APPLICATION_ID: record.id }
+});
+
   // 4. Send email via Brevo SendSmtpEmail
   try {
     const brevoRes = await fetch(BREVO_API_URL, {
