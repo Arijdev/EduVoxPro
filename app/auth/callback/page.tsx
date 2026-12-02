@@ -15,6 +15,7 @@ export default function AuthCallback() {
     const params = new URLSearchParams(window.location.search);
     const error = params.get("error");
     const errorDescription = params.get("error_description");
+    const redirectTo = params.get("redirect_to") || "/dashboard";
 
     if (error) {
       router.replace(`/login?error=${encodeURIComponent(errorDescription || error)}`);
@@ -28,7 +29,7 @@ export default function AuthCallback() {
         router.replace("/login?error=No authorization code received");
         return;
       }
-      router.replace("/dashboard");
+      router.replace(redirectTo);
     });
   }, [router]);
 
