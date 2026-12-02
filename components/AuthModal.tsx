@@ -48,8 +48,7 @@ export const AuthModal: React.FC = () => {
       } else {
         await signup(email, password, fullName, turnstileToken);
       }
-      // Close modal on success; redirect will be handled by onAuthStateChange
-      closeAuthModal();
+      // Do NOT close modal here; redirect happens via onAuthStateChange in AuthContext
     } catch (err: any) {
       setError(err?.message || "Authentication failed. Please check credentials.");
       setTurnstileToken(null);
