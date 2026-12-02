@@ -16,6 +16,7 @@ interface AuthContextType {
   user: SupabaseUser | null;
   isAuthModalOpen: boolean;
   authModalMode: "login" | "signup";
+  redirectTo: string | undefined;
   openAuthModal: (mode: "login" | "signup", redirectTo?: string) => void;
   closeAuthModal: () => void;
   login: (email: string, password: string, turnstileToken: string | null) => Promise<void>;
@@ -47,12 +48,16 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           avatarUrl: profile?.avatar_url ?? session.user.user_metadata?.avatar_url,
           role: profile?.role ?? "student",
         });
+        // Redirect after successful sign-in if redirectTo is set
+        if (redirectTo) {
+          window.location.href = redirectTo;
+        }
       } else if (event === "SIGNED_OUT") {
         setUser(null);
       }
     });
     return () => subscription.unsubscribe();
-  }, []);
+  }, [redirectTo]);
 
   const openAuthModal = (mode: "login" | "signup", redirectTo?: string) => {
     setAuthMode(mode);
@@ -101,7 +106,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   return (
     <AuthContext.Provider value={{
-      user, isAuthModalOpen, authModalMode: authMode, openAuthModal, closeAuthModal,
+      user, isAuthModalOpen, authModalMode: authMode, redirectTo, openAuthModal, closeAuthModal,
       login, signup, loginWithGoogle, logout
     }}>
       {children}
@@ -117,6 +122,7 @@ export function useAuth() {
       user: null,
       isAuthModalOpen: false,
       authModalMode: "login" as const,
+      redirectTo: undefined,
       openAuthModal: () => {},
       closeAuthModal: () => {},
       login: async () => {},

@@ -17,7 +17,7 @@ export const RoleApplySection: React.FC<RoleApplySectionProps> = ({ role }) => {
 
   const handleOpenForm = () => {
     if (!user) {
-      openAuthModal("login");
+      openAuthModal("login", window.location.href);
       return;
     }
     setShowForm(true);
@@ -44,7 +44,7 @@ export const RoleApplySection: React.FC<RoleApplySectionProps> = ({ role }) => {
         {!user ? (
           <button
             type="button"
-            onClick={() => openAuthModal("login")}
+            onClick={() => openAuthModal("login", window.location.href)}
             className="px-6 py-3 bg-accent hover:bg-accent-hover text-accent-contrast text-sm font-semibold border border-accent inline-flex items-center justify-center gap-2 transition-colors shrink-0"
           >
             <LogIn className="w-4 h-4" />

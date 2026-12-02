@@ -8,7 +8,7 @@ import { useAuth } from "@/context/AuthContext";
 const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
 
 export const AuthModal: React.FC = () => {
-  const { isAuthModalOpen, closeAuthModal, authModalMode, login, signup, loginWithGoogle } = useAuth();
+  const { isAuthModalOpen, closeAuthModal, authModalMode, redirectTo, login, signup, loginWithGoogle } = useAuth();
   const [mode, setMode] = useState<"login" | "signup">(authModalMode || "login");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -48,6 +48,8 @@ export const AuthModal: React.FC = () => {
       } else {
         await signup(email, password, fullName, turnstileToken);
       }
+      // Close modal on success; redirect will be handled by onAuthStateChange
+      closeAuthModal();
     } catch (err: any) {
       setError(err?.message || "Authentication failed. Please check credentials.");
       setTurnstileToken(null);

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useRef, useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Mail, Lock, User, Terminal, ArrowRight, ShieldCheck } from "lucide-react";
@@ -20,6 +20,13 @@ export default function SignupPage() {
   const [error, setError] = useState<string | null>(null);
   const turnstileRef = useRef<TurnstileInstance>(null);
 
+  // Get redirectTo from query params (client-side only)
+  const [redirectTo, setRedirectTo] = useState("/dashboard");
+  useEffect(() => {
+    const searchParams = new URLSearchParams(window.location.search);
+    setRedirectTo(searchParams.get("redirectTo") || "/dashboard");
+  }, []);
+
   const handleSignup = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
@@ -34,7 +41,7 @@ export default function SignupPage() {
     setLoading(true);
     try {
       await signup(email, password, fullName, turnstileToken);
-      router.push("/dashboard");
+      router.push(redirectTo);
     } catch (err: any) {
       setError(err?.message || "Sign up failed.");
       setTurnstileToken(null);

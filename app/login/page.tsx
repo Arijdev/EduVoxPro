@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useRef, useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Mail, Lock, Terminal, ArrowRight, ShieldCheck } from "lucide-react";
@@ -19,6 +19,13 @@ export default function LoginPage() {
   const [error, setError] = useState<string | null>(null);
   const turnstileRef = useRef<TurnstileInstance>(null);
 
+  // Get redirectTo from query params (client-side only)
+  const [redirectTo, setRedirectTo] = useState("/dashboard");
+  useEffect(() => {
+    const searchParams = new URLSearchParams(window.location.search);
+    setRedirectTo(searchParams.get("redirectTo") || "/dashboard");
+  }, []);
+
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
@@ -33,7 +40,7 @@ export default function LoginPage() {
     setLoading(true);
     try {
       await login(email, password, turnstileToken);
-      router.push("/dashboard");
+      router.push(redirectTo);
     } catch (err: any) {
       setError(err?.message || "Invalid credentials.");
       setTurnstileToken(null);
