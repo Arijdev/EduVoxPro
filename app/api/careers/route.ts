@@ -463,3 +463,108 @@ export async function POST(req: Request) {
     );
   }
 }
+
+export async function DELETE(req: Request) {
+  try {
+    const authHeader = req.headers.get("authorization");
+    const authToken = authHeader?.startsWith("Bearer ")
+      ? authHeader.slice("Bearer ".length).trim()
+      : "";
+    if (!authToken) {
+      return NextResponse.json(
+        { error: "Unauthorized." },
+        { status: 401, headers: SECURITY_HEADERS }
+      );
+    }
+
+    const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+    const supabaseAnon = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+    const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+    if (!supabaseUrl || !supabaseAnon) {
+      return NextResponse.json(
+        { error: "Service not configured." },
+        { status: 500, headers: SECURITY_HEADERS }
+      );
+    }
+
+    const authClient = createClient(supabaseUrl, supabaseAnon, {
+      auth: { persistSession: false, autoRefreshToken: false },
+    });
+    const {
+      data: { user: authUser },
+      error: authError,
+    } = await authClient.auth.getUser(authToken);
+
+    if (authError || !authUser?.email) {
+      return NextResponse.json(
+        { error: "Unauthorized." },
+        { status: 401, headers: SECURITY_HEADERS }
+      );
+    }
+
+    const { searchParams } = new URL(req.url);
+    const applicationId = searchParams.get("id");
+    if (!applicationId) {
+      return NextResponse.json(
+        { error: "Application ID is required." },
+        { status: 400, headers: SECURITY_HEADERS }
+      );
+    }
+
+    const dbClient = createClient(
+      supabaseUrl,
+      supabaseServiceKey || supabaseAnon,
+      { auth: { persistSession: false, autoRefreshToken: false } }
+    );
+
+    // Verify the application belongs to the user
+    const { data: application, error: fetchError } = await dbClient
+      .from("career_applications")
+      .select("id, email, resume_path")
+      .eq("id", applicationId)
+      .single();
+
+    if (fetchError || !application) {
+      return NextResponse.json(
+        { error: "Application not found." },
+        { status: 404, headers: SECURITY_HEADERS }
+      );
+    }
+
+    if (application.email.toLowerCase() !== authUser.email.toLowerCase()) {
+      return NextResponse.json(
+        { error: "Unauthorized to withdraw this application." },
+        { status: 403, headers: SECURITY_HEADERS }
+      );
+    }
+
+    // Delete the resume from storage if exists
+    if (application.resume_path) {
+      await dbClient.storage.from("career-resumes").remove([application.resume_path]);
+    }
+
+    // Delete the application record
+    const { error: deleteError } = await dbClient
+      .from("career_applications")
+      .delete()
+      .eq("id", applicationId);
+
+    if (deleteError) {
+      return NextResponse.json(
+        { error: "Failed to withdraw application.", detail: deleteError.message },
+        { status: 500, headers: SECURITY_HEADERS }
+      );
+    }
+
+    return NextResponse.json(
+      { success: true, message: "Application withdrawn successfully." },
+      { status: 200, headers: SECURITY_HEADERS }
+    );
+  } catch (err) {
+    console.error("Withdraw application error:", err);
+    return NextResponse.json(
+      { error: "An unexpected error occurred while withdrawing your application.", detail: err instanceof Error ? err.message : String(err) },
+      { status: 500, headers: SECURITY_HEADERS }
+    );
+  }
+}

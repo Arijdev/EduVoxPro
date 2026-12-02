@@ -28,6 +28,7 @@ interface DataContextType {
   getCertificateByTrackId: (trackId: string) => Certificate | null;
   enrollTrack: (track: Track, transactionRef: string) => Promise<void>;
   addCareerApplication: (app: CareerApplicationSummary) => void;
+  withdrawCareerApplication: (applicationId: string) => Promise<void>;
   recordQuizAttempt: (trackSlug: string, moduleId: string, scorePercentage: number, passed: boolean) => Promise<{ unlockedNext: boolean }>;
   refetch: () => Promise<void>;
   refreshUserData: () => Promise<void>;
@@ -155,6 +156,26 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
     });
   };
 
+  const withdrawCareerApplication = async (applicationId: string) => {
+    const { data: { session } } = await supabase.auth.getSession();
+    if (!session?.user) throw new Error("Not authenticated");
+
+    const res = await fetch(`/api/careers?id=${applicationId}`, {
+      method: "DELETE",
+      headers: {
+        Authorization: `Bearer ${session.access_token}`,
+      },
+    });
+
+    if (!res.ok) {
+      const errorData = await res.json().catch(() => ({}));
+      throw new Error(errorData.error || "Failed to withdraw application");
+    }
+
+    // Remove from local state
+    setCareerApplications(prev => prev.filter(app => app.id !== applicationId));
+  };
+
   const recordQuizAttempt = async (
     trackSlug: string,
     moduleId: string,
@@ -217,7 +238,7 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
     <DataContext.Provider value={{
       enrollments, progress, certificates, careerApplications, isLoading,
       activeCheckoutTrack, setActiveCheckoutTrack, closeCheckout,
-      isEnrolled, isModuleUnlocked, isModuleCompleted, getTrackProgress, getCertificateByTrackId, enrollTrack, addCareerApplication, recordQuizAttempt, refetch, refreshUserData
+      isEnrolled, isModuleUnlocked, isModuleCompleted, getTrackProgress, getCertificateByTrackId, enrollTrack, addCareerApplication, withdrawCareerApplication, recordQuizAttempt, refetch, refreshUserData
     }}>
       {children}
     </DataContext.Provider>
@@ -244,6 +265,7 @@ export function useData() {
       getCertificateByTrackId: () => null,
       enrollTrack: async () => {},
       addCareerApplication: () => {},
+      withdrawCareerApplication: async () => {},
       recordQuizAttempt: async () => ({ unlockedNext: false }),
       refetch: async () => {},
       refreshUserData: async () => {},

@@ -19,7 +19,8 @@ import {
   Zap,
   Sparkles,
   Briefcase,
-  FileText
+  FileText,
+  X
 } from "lucide-react";
 
 export default function DashboardPage() {
@@ -29,8 +30,22 @@ export default function DashboardPage() {
     certificates,
     careerApplications,
     getTrackProgress,
+    withdrawCareerApplication,
   } = useData();
   const [activeTab, setActiveTab] = useState<"tracks" | "certificates" | "applications">("tracks");
+  const [withdrawConfirmId, setWithdrawConfirmId] = useState<string | null>(null);
+
+  const handleWithdraw = async (applicationId: string) => {
+    if (!confirm("Are you sure you want to withdraw this application? This action cannot be undone.")) {
+      return;
+    }
+    try {
+      await withdrawCareerApplication(applicationId);
+      alert("Application withdrawn successfully.");
+    } catch (err) {
+      alert(err instanceof Error ? err.message : "Failed to withdraw application.");
+    }
+  };
 
   if (!user) {
     return (
@@ -322,6 +337,14 @@ export default function DashboardPage() {
                       <span>View Role Details</span>
                       <ArrowRight className="w-3.5 h-3.5" />
                     </Link>
+                    <button
+                      onClick={() => handleWithdraw(app.id)}
+                      disabled={app.status !== "submitted"}
+                      className="py-2 px-4 rounded-xl border border-red-200 bg-red-50 hover:bg-red-100 text-red-700 font-semibold text-xs inline-flex items-center gap-1.5 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                    >
+                      <X className="w-3.5 h-3.5" />
+                      <span>Withdraw</span>
+                    </button>
                   </div>
                 </div>
               ))}
