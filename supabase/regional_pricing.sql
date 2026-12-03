@@ -287,11 +287,9 @@ INSERT INTO public.regional_pricing (
 ('AR', 'Argentina', 'ARS', '$', 'Argentine Peso', 2, 145.0000, 22688, 'emerging', 99, 176000, 94500, 169000, '$ 1,690', 1890, 0.0894),
 ('CO', 'Colombia', 'COP', '$', 'Colombian Peso', 0, 1350.0000, 19182, 'emerging', 99, 1630000, 799000, 1490000, '$ 14,900', 1595, 0.0934),
 ('PE', 'Peru', 'PEN', 'S/', 'Peruvian Sol', 2, 1.6000, 15668, 'emerging', 99, 1900, 6530, 1790, 'S/ 17.90', 1305, 0.0137),
-('MY', 'Malaysia', 'MYR', 'RM', 'Malaysian Ringgit', 2, 1.7500, 37377, 'emerging', 99, 2100, 15550, 1990, 'RM 19.90', 3115, 0.0064),
 ('ID', 'Indonesia', 'IDR', 'Rp', 'Indonesian Rupiah', 0, 4350.0000, 15440, 'emerging', 99, 5200000, 645000, 4900000, 'Rp 49,000', 1285, 0.0318),
 ('PH', 'Philippines', 'PHP', '₱', 'Philippine Peso', 2, 18.8000, 11136, 'emerging', 99, 22500, 46500, 19900, '₱199', 930, 0.0214),
 ('VN', 'Vietnam', 'VND', '₫', 'Vietnamese Dong', 0, 7500.0000, 14489, 'emerging', 99, 9000000, 6050000, 7900000, '₫ 79,000', 1205, 0.0655),
-('TH', 'Thailand', 'THB', '฿', 'Thai Baht', 2, 12.8000, 23507, 'emerging', 99, 15500, 9800, 14900, '฿149', 1960, 0.0076),
 
 -- ============================================
 -- TIER 4: DEVELOPING MARKETS (Lower-middle & low income)
@@ -309,7 +307,6 @@ INSERT INTO public.regional_pricing (
 ('KH', 'Cambodia', 'KHR', '៛', 'Cambodian Riel', 0, 1650.0000, 5879, 'developing', 99, 1950000, 245000, 1990000, '៛ 19,900', 490, 0.0406),
 ('LA', 'Laos', 'LAK', '₭', 'Lao Kip', 0, 2800.0000, 8700, 'developing', 99, 3300000, 362500, 2990000, '₭ 299,000', 725, 0.0412),
 ('MN', 'Mongolia', 'MNT', '₮', 'Mongolian Tugrik', 0, 760.0000, 14500, 'developing', 99, 900000, 604000, 790000, '₮ 790,000', 1210, 0.0100),
-('NP', 'Nepal', 'NPR', 'Rs', 'Nepalese Rupee', 2, 36.8000, 5298, 'developing', 99, 44500, 22000, 39900, 'Rs 399', 440, 0.0907),
 ('AF', 'Afghanistan', 'AFN', '؋', 'Afghan Afghani', 2, 15.2000, 2474, 'developing', 99, 18500, 10300, 14900, '؋ 149', 205, 0.0723),
 ('ET', 'Ethiopia', 'ETB', 'Br', 'Ethiopian Birr', 2, 12.8000, 3220, 'developing', 99, 15500, 13400, 11900, 'Br 119', 268, 0.0444),
 ('TZ', 'Tanzania', 'TZS', 'Sh', 'Tanzanian Shilling', 0, 780.0000, 3424, 'developing', 99, 950000, 142500, 790000, 'Sh 790,000', 285, 0.0278),
