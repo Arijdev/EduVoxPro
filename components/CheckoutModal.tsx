@@ -16,7 +16,7 @@ import {
 } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { useData } from "@/context/DataContext";
-import { formatINR } from "@/lib/utils";
+import { formatCurrency } from "@/lib/currency";
 import { supabase } from "@/lib/supabase";
 import {
   DEFAULT_UPI_CONFIG,
@@ -99,7 +99,7 @@ export const CheckoutModal: React.FC = () => {
     }
   };
 
-  const handleRazorpayPay = async () => {
+const handleRazorpayPay = async () => {
     if (!track || !currentUser || !razorpayLoaded) {
       setPaymentError("Razorpay checkout is still loading. Please try again.");
       return;
@@ -118,6 +118,12 @@ export const CheckoutModal: React.FC = () => {
         throw new Error("Please log in again to continue with payment.");
       }
 
+      // Detect currency from Cloudflare headers (passed via track or fetched)
+      const currency = track?.currency || "INR";
+      const currencySymbol = track?.currencySymbol || "₹";
+      const currencyName = track?.currencyName || "Indian Rupee";
+      const decimals = track?.currencyDecimals ?? 2;
+
       const res = await fetch("/api/create-order", {
         method: "POST",
         headers: {
@@ -126,7 +132,7 @@ export const CheckoutModal: React.FC = () => {
         },
         body: JSON.stringify({
           amount: track?.priceINR * 100 || 0,
-          currency: "INR",
+          currency,
           receipt: `rcpt_${track?.id}_${currentUser?.id}`,
           trackId: track?.id,
         }),
@@ -137,12 +143,12 @@ export const CheckoutModal: React.FC = () => {
         throw new Error(errData.error || "Failed to create Razorpay order");
       }
 
-      const { order_id } = await res.json();
+      const { order_id, amount, currency: orderCurrency, currency_symbol, currency_name, decimals: orderDecimals } = await res.json();
 
       const options: any = {
         key: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID!,
-        amount: track?.priceINR * 100 || 0,
-        currency: "INR",
+        amount: amount,
+        currency: orderCurrency,
         name: "EduVoxPro",
         description: `Certification: ${track?.title}`,
         order_id,
@@ -279,11 +285,11 @@ export const CheckoutModal: React.FC = () => {
                 </div>
               </div>
 
-              <div className="pt-3 border-t border-slate-200 flex items-center justify-between">
+<div className="pt-3 border-t border-slate-200 flex items-center justify-between">
                 <div>
                   <span className="text-xs text-slate-500">Total Investment:</span>
                   <div className="text-2xl font-black text-slate-900 font-mono">
-                    {formatINR(track?.priceINR || 0)}
+                    {formatCurrency(track?.priceINR || 0, track?.currency || "INR")}
                   </div>
                 </div>
                 <div className="text-right">
@@ -388,8 +394,8 @@ export const CheckoutModal: React.FC = () => {
                     alt="UPI QR Code"
                     className="w-40 h-40 rounded-lg border border-slate-200 bg-white p-1"
                   />
-                  <div className="text-[10px] text-slate-500 font-mono text-center">
-                    Scan to pay {formatINR(track?.priceINR || 0)}
+<div className="text-[10px] text-slate-500 font-mono text-center">
+                    Scan to pay {formatCurrency(track?.priceINR || 0, track?.currency || "INR")}
                   </div>
                 </div>
               </div>

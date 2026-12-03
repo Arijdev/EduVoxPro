@@ -34,6 +34,11 @@ export interface Track {
     badgeBorder: string;
     gradient: string;
   };
+  // Optional currency fields for international payments
+  currency?: string;
+  currencySymbol?: string;
+  currencyName?: string;
+  currencyDecimals?: number;
 }
 
 export type CalloutType = "tip" | "warning" | "architecture" | "pro-tip";

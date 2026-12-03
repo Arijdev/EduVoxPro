@@ -16,7 +16,7 @@ import {
 import { TRACKS } from "@/data/curriculum";
 import { useAuth } from "@/context/AuthContext";
 import { useData } from "@/context/DataContext";
-import { formatINR } from "@/lib/utils";
+import { formatCurrency } from "@/lib/currency";
 import { supabase } from "@/lib/supabase";
 
 declare global {
@@ -99,7 +99,7 @@ export default function CheckoutPage() {
   const nameValid = billingName.trim().length >= 2;
   const canPay = !!user && !enrolled && razorpayLoaded && !isProcessing && emailValid && nameValid && agreed;
 
-  const handlePay = async () => {
+const handlePay = async () => {
     setError(null);
 
     if (!user) {
@@ -135,6 +135,8 @@ export default function CheckoutPage() {
         throw new Error("Your session has expired. Please sign in again.");
       }
 
+      // Detect currency from Cloudflare header (available via API)
+      // We'll let the API detect it from cf-ipcountry header
       const amountPaise = Math.round(track.priceINR * 100);
       const res = await fetch("/api/create-order", {
         method: "POST",
@@ -144,7 +146,7 @@ export default function CheckoutPage() {
         },
         body: JSON.stringify({
           amount: amountPaise,
-          currency: "INR",
+          // Currency will be auto-detected from cf-ipcountry header
           receipt: `rcpt_${track.id}_${user.id}`.slice(0, 40),
           trackId: track.id,
         }),
@@ -160,8 +162,8 @@ export default function CheckoutPage() {
 
       const options = {
         key: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID,
-        amount: amountPaise,
-        currency: "INR",
+        amount: data.amount,
+        currency: data.currency,
         name: "EduVoxPro",
         description: `Enrollment: ${track.title}`,
         order_id: data.order_id,
@@ -308,9 +310,9 @@ export default function CheckoutPage() {
                 </div>
               </div>
 
-              <label className="flex items-start gap-2.5 text-sm text-slate-700 cursor-pointer">
+<label className="flex items-start gap-2.5 text-sm text-slate-700 cursor-pointer">
                 <input type="checkbox" checked={agreed} onChange={(e) => setAgreed(e.target.checked)} className="mt-0.5 rounded border-slate-300 text-accent-indigo focus:ring-indigo-200" />
-                <span>I confirm the billing details are correct and I want to enroll in <strong>{track.title}</strong> for {formatINR(track.priceINR)}.</span>
+                <span>I confirm the billing details are correct and I want to enroll in <strong>{track.title}</strong> for {formatCurrency(track.priceINR, "INR")}.</span>
               </label>
 
               <button
@@ -322,13 +324,13 @@ export default function CheckoutPage() {
                   <>
                     <Loader2 className="w-4 h-4 animate-spin" /> Processing...
                   </>
-                ) : !razorpayLoaded ? (
+) : !razorpayLoaded ? (
                   <>
                     <Loader2 className="w-4 h-4 animate-spin" /> Loading payment...
                   </>
                 ) : (
                   <>
-                    <Lock className="w-4 h-4" /> Pay {formatINR(track.priceINR)}
+                    <Lock className="w-4 h-4" /> Pay {formatCurrency(track.priceINR, "INR")}
                   </>
                 )}
               </button>
@@ -353,9 +355,9 @@ export default function CheckoutPage() {
               <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-600 mt-0.5 shrink-0" /> Module quizzes with 80% mastery gate</li>
               <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-600 mt-0.5 shrink-0" /> Verifiable certificate on completion</li>
             </ul>
-            <div className="pt-3 border-t border-slate-200 flex items-center justify-between">
+<div className="pt-3 border-t border-slate-200 flex items-center justify-between">
               <span className="text-sm text-slate-600">Total</span>
-              <span className="text-2xl font-black font-mono text-slate-900">{formatINR(track.priceINR)}</span>
+              <span className="text-2xl font-black font-mono text-slate-900">{formatCurrency(track.priceINR, "INR")}</span>
             </div>
           </div>
           <div className="rounded-xl border border-slate-200 bg-white p-4 text-xs text-slate-600 space-y-2">

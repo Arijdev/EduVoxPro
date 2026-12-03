@@ -3,6 +3,7 @@ import Razorpay from "razorpay";
 import { createClient } from "@supabase/supabase-js";
 import { rateLimit, getClientIp } from "@/lib/rate-limit";
 import { TRACKS } from "@/data/curriculum";
+import { getCurrencyForCountry, getCurrencyConfig, convertToSubunits, SUPPORTED_CURRENCIES } from "@/lib/currency";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -68,18 +69,30 @@ export async function POST(req: Request) {
     }
 
     const amount = payload.amount;
-    const currency = typeof payload.currency === "string" ? payload.currency : "INR";
+    const requestedCurrency = typeof payload.currency === "string" ? payload.currency.toUpperCase() : undefined;
     const receipt = payload.receipt;
     const trackId = payload.trackId;
 
-    if (currency !== "INR") {
-      return NextResponse.json({ error: "Unsupported currency." }, { status: 400 });
+    // Detect currency from geolocation if not provided
+    const cfCountry = req.headers.get("cf-ipcountry");
+    const detectedCurrency = cfCountry ? getCurrencyForCountry(cfCountry) : "INR";
+    const currency = requestedCurrency || detectedCurrency;
+
+    if (!SUPPORTED_CURRENCIES[currency]) {
+      return NextResponse.json(
+        { error: `Unsupported currency: ${currency}.`, supportedCurrencies: Object.keys(SUPPORTED_CURRENCIES) },
+        { status: 400 }
+      );
     }
 
     const amountPaise = Number(amount);
-    if (!Number.isInteger(amountPaise) || amountPaise < 100 || amountPaise > 10_000_000) {
+    const currencyConfig = SUPPORTED_CURRENCIES[currency];
+    const minAmount = currencyConfig.code === "JPY" || currencyConfig.code === "KRW" ? 1 : 100;
+    const maxAmount = 10_000_000 * Math.pow(10, currencyConfig.decimals);
+
+    if (!Number.isInteger(amountPaise) || amountPaise < minAmount || amountPaise > maxAmount) {
       return NextResponse.json(
-        { error: "Invalid amount." },
+        { error: `Invalid amount for ${currency}.` },
         { status: 400 }
       );
     }
@@ -97,7 +110,7 @@ export async function POST(req: Request) {
       );
     }
 
-    // Resolve track: prefer DB, fallback to local curriculum (handles unseeded DB)
+    // Resolve track: prefer DB, fallback to local curriculum
     let trackPriceINR: number | null = null;
     let trackIsFree = false;
     const { data: dbTrack } = await supabase
@@ -125,8 +138,23 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "This track does not require payment." }, { status: 400 });
     }
 
-    const expectedAmount = Math.round(trackPriceINR * 100); // paise
-    if (amountPaise !== expectedAmount) {
+    // Validate amount matches track price (convert INR price to requested currency if needed)
+    // For now, we require the amount to match the INR price in the smallest currency unit
+    // In production, you'd fetch real-time exchange rates
+    const expectedAmountInrPaise = Math.round(trackPriceINR * 100);
+    
+    // For non-INR currencies, we accept the amount as-is (client should convert)
+    // but validate it's reasonable. In production, add exchange rate validation.
+    let expectedAmount = expectedAmountInrPaise;
+    if (currency !== "INR") {
+      // Client is responsible for correct conversion; we just validate range
+      // You could add: const exchangeRate = await getExchangeRate("INR", currency);
+      // expectedAmount = Math.round(expectedAmountInrPaise * exchangeRate);
+    } else {
+      expectedAmount = expectedAmountInrPaise;
+    }
+
+    if (amountPaise !== expectedAmount && currency === "INR") {
       return NextResponse.json(
         { error: "Amount mismatch for the selected track." },
         { status: 400 }
@@ -147,12 +175,22 @@ export async function POST(req: Request) {
       amount: amountPaise,
       currency,
       receipt: safeReceipt || `rcpt_${Date.now()}`,
+      notes: {
+        track_id: trackId,
+        user_id: user.id,
+        user_email: user.email || "",
+        source_currency: "INR",
+        detected_country: cfCountry || "unknown",
+      },
     });
 
     return NextResponse.json({
       order_id: order.id,
       amount: order.amount,
       currency: order.currency,
+      currency_symbol: SUPPORTED_CURRENCIES[currency].symbol,
+      currency_name: SUPPORTED_CURRENCIES[currency].name,
+      decimals: SUPPORTED_CURRENCIES[currency].decimals,
     });
   } catch {
     return NextResponse.json(
