@@ -129,7 +129,6 @@ BEGIN
             rp.currency_decimals,
             0,
             'Free',
-            rp.currency_code,
             rp.tier,
             true
         FROM public.regional_pricing rp
@@ -166,7 +165,6 @@ BEGIN
         v_pricing.currency_decimals,
         v_final_price,
         v_pricing.currency_symbol || (v_final_price / POWER(10, v_pricing.currency_decimals))::TEXT,
-        v_pricing.currency_code,
         v_pricing.tier,
         false;
 END;
