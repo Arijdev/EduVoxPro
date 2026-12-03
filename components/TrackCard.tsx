@@ -1,12 +1,12 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Track } from "@/data/curriculum";
 import { useAuth } from "@/context/AuthContext";
 import { useData } from "@/context/DataContext";
-import { formatINR } from "@/lib/utils";
+import { formatCurrency } from "@/lib/currency";
 import { Clock, Layers, Award, ArrowRight } from "lucide-react";
 
 interface TrackCardProps {
@@ -18,16 +18,51 @@ export const TrackCard: React.FC<TrackCardProps> = ({ track }) => {
   const { isEnrolled, getTrackProgress, getCertificateByTrackId, enrollTrack } = useData();
   const router = useRouter();
   const [enrolling, setEnrolling] = useState(false);
-
-  const enrolled = isEnrolled(track.id);
-  const progress = getTrackProgress(track.id);
-  const certificate = getCertificateByTrackId(track.id);
+  const [localizedPrice, setLocalizedPrice] = useState<{
+    displayPrice: string;
+    currency: string;
+    symbol: string;
+  } | null>(null);
+  const [isLoadingPrice, setIsLoadingPrice] = useState(true);
 
   const difficultyStyles = {
     Beginner: "text-success border-success/30 bg-success-soft",
     Intermediate: "text-accent border-accent/30 bg-accent-soft",
     Advanced: "text-ink border-border-strong bg-surface-alt",
   } as const;
+
+  // Fetch localized price on mount
+  useEffect(() => {
+    const fetchLocalizedPrice = async () => {
+      if (!track || track.isFree) {
+        setLocalizedPrice(null);
+        setIsLoadingPrice(false);
+        return;
+      }
+      try {
+        const res = await fetch(`/api/localized-price?trackId=${track.id}`);
+        if (res.ok) {
+          const data = await res.json();
+          if (!data.free) {
+            setLocalizedPrice({
+              displayPrice: data.displayPrice,
+              currency: data.currency,
+              symbol: data.symbol,
+            });
+          }
+        }
+      } catch (err) {
+        console.error("Failed to fetch localized price:", err);
+      } finally {
+        setIsLoadingPrice(false);
+      }
+    };
+    fetchLocalizedPrice();
+  }, [track]);
+
+  const enrolled = isEnrolled(track.id);
+  const progress = getTrackProgress(track.id);
+  const certificate = getCertificateByTrackId(track.id);
 
   const handleEnroll = async () => {
     if (!user) {
@@ -145,19 +180,32 @@ export const TrackCard: React.FC<TrackCardProps> = ({ track }) => {
                 {track.isFree ? "Enrollment" : "Tuition"}
               </div>
               <div className="text-xl font-semibold font-mono text-ink">
-                {track.isFree ? "Free" : formatINR(track.priceINR)}
+                {track.isFree ? (
+                  "Free"
+                ) : isLoadingPrice ? (
+                  <span className="animate-pulse bg-slate-200 h-8 w-20 inline-block rounded" />
+                ) : localizedPrice ? (
+                  localizedPrice.displayPrice
+                ) : (
+                  formatCurrency(track.priceINR, "INR")
+                )}
               </div>
             </div>
 
             <button
               onClick={handleEnroll}
-              disabled={enrolling}
+              disabled={enrolling || isLoadingPrice}
               className="py-2.5 px-4 bg-accent hover:bg-accent-hover text-accent-contrast font-semibold text-sm inline-flex items-center gap-2 border border-accent transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {enrolling ? (
                 <span className="inline-flex items-center gap-2">
                   <span className="w-3.5 h-3.5 border-2 border-accent-contrast/30 border-t-accent-contrast rounded-full animate-spin" />
                   <span>Enrolling…</span>
+                </span>
+              ) : isLoadingPrice ? (
+                <span className="inline-flex items-center gap-2">
+                  <span className="w-3.5 h-3.5 border-2 border-accent-contrast/30 border-t-accent-contrast rounded-full animate-spin" />
+                  <span>Loading price…</span>
                 </span>
               ) : (
                 <span>{track.isFree ? "Enroll free" : "Enroll"}</span>
