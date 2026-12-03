@@ -244,7 +244,7 @@ const searchParams = useSearchParams();
 
       {/* ─── Left Sidebar: Curriculum Tree ─── */}
       <aside
-        className={`fixed lg:sticky top-16 left-0 z-30 w-80 h-[calc(100vh-4rem)] bg-white border-r border-slate-200 flex flex-col transition-transform duration-300 lg:translate-x-0 shadow-lg lg:shadow-none ${
+        className={`fixed lg:sticky top-16 left-0 z-30 w-full lg:w-80 h-[calc(100vh-4rem)] bg-white border-r border-slate-200 flex flex-col transition-transform duration-300 lg:translate-x-0 shadow-lg lg:shadow-none ${
           mobileSidebarOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
@@ -374,7 +374,7 @@ const searchParams = useSearchParams();
       )}
 
       {/* ─── Main Content Viewer ─── */}
-      <main className="flex-1 max-w-4xl mx-auto px-4 sm:px-8 py-8 sm:py-12 space-y-10 min-w-0">
+      <main className="flex-1 w-full lg:max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-10 min-w-0">
         {activeModule ? (
           <article className="space-y-10">
             {/* Module Header */}

@@ -73,17 +73,17 @@ export const CodeBlock: React.FC<CodeBlockProps> = ({
 
       {/* Code Body — intentionally dark terminal */}
       <div className="p-4 overflow-x-auto text-slate-200 leading-relaxed">
-        <pre className="flex">
-          <span className="select-none pr-4 text-slate-600 text-right min-w-[2.2rem] border-r border-slate-700">
+        <pre className="flex whitespace-pre-wrap">
+          <span className="select-none pr-4 text-slate-600 text-right min-w-[2.2rem] border-r border-slate-700 shrink-0">
             {lines.map((_, i) => (
               <span key={i} className="block leading-relaxed">
                 {i + 1}
               </span>
             ))}
           </span>
-          <code className="pl-4 font-mono leading-relaxed block flex-1">
+          <code className="pl-4 font-mono leading-relaxed block flex-1 break-words overflow-wrap-anywhere">
             {lines.map((line, i) => (
-              <span key={i} className="block leading-relaxed whitespace-pre">
+              <span key={i} className="block leading-relaxed">
                 {line || " "}
               </span>
             ))}
