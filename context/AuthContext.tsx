@@ -1,6 +1,6 @@
 "use client";
 
-import React, { createContext, useContext, useState, useEffect } from "react";
+import React, { createContext, useContext, useState, useEffect, useRef } from "react";
 import { SupabaseUser, supabase } from "@/lib/supabase";
 
 export interface CareerApplicationSummary {
@@ -14,6 +14,7 @@ export interface CareerApplicationSummary {
 
 interface AuthContextType {
   user: SupabaseUser | null;
+  isAuthLoading: boolean;
   isAuthModalOpen: boolean;
   authModalMode: "login" | "signup";
   redirectTo: string | undefined;
@@ -27,41 +28,140 @@ interface AuthContextType {
 
 const AuthContext = createContext<AuthContextType | null>(null);
 
+function clearLocalAuthCaches() {
+  if (typeof window === "undefined") return;
+  try {
+    localStorage.removeItem("EduVox_user");
+    localStorage.removeItem("EduVox_enrollments");
+    localStorage.removeItem("EduVox_progress");
+    localStorage.removeItem("EduVox_career_applications");
+  } catch {
+    // ignore storage errors
+  }
+}
+
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<SupabaseUser | null>(null);
+  const [isAuthLoading, setIsAuthLoading] = useState(true);
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
   const [authMode, setAuthMode] = useState<"login" | "signup">("login");
   const [redirectTo, setRedirectTo] = useState<string | undefined>();
+  const redirectToRef = useRef<string | undefined>(undefined);
 
   useEffect(() => {
-    const { data: { subscription } } = supabase.auth.onAuthStateChange(async (event, session) => {
-      if (event === "SIGNED_IN" && session?.user) {
-        const { data: profile } = await supabase
-          .from("profiles")
-          .select("full_name, avatar_url, role")
-          .eq("id", session.user.id)
-          .single();
-        setUser({
-          id: session.user.id,
-          email: session.user.email!,
-          fullName: profile?.full_name ?? session.user.user_metadata?.full_name ?? session.user.email!.split("@")[0],
-          avatarUrl: profile?.avatar_url ?? session.user.user_metadata?.avatar_url,
-          role: profile?.role ?? "student",
-        });
-        // Redirect after successful sign-in if redirectTo is set
-        if (redirectTo) {
-          window.location.href = redirectTo;
-        }
-      } else if (event === "SIGNED_OUT") {
-        setUser(null);
-      }
-    });
-    return () => subscription.unsubscribe();
+    redirectToRef.current = redirectTo;
   }, [redirectTo]);
 
-  const openAuthModal = (mode: "login" | "signup", redirectTo?: string) => {
+  useEffect(() => {
+    let active = true;
+
+    const hydrateVerifiedUser = async (
+      authUser: { id: string; email?: string; user_metadata?: Record<string, any> }
+    ) => {
+      const { data: profile } = await supabase
+        .from("profiles")
+        .select("full_name, avatar_url, role")
+        .eq("id", authUser.id)
+        .single();
+
+      if (!active) return;
+      const email = authUser.email || "";
+      setUser({
+        id: authUser.id,
+        email,
+        fullName:
+          profile?.full_name ??
+          authUser.user_metadata?.full_name ??
+          email.split("@")[0] ??
+          "Student",
+        avatarUrl: profile?.avatar_url ?? authUser.user_metadata?.avatar_url,
+        role: profile?.role ?? "student",
+      });
+    };
+
+    const verifyInitialSession = async () => {
+      try {
+        // Strictly verify JWT against Supabase Auth server (do not trust cached getSession)
+        const {
+          data: { user: verifiedUser },
+          error,
+        } = await supabase.auth.getUser();
+
+        if (!active) return;
+
+        if (error || !verifiedUser) {
+          await supabase.auth.signOut({ scope: "local" }).catch(() => {});
+          clearLocalAuthCaches();
+          setUser(null);
+        } else {
+          await hydrateVerifiedUser(verifiedUser);
+        }
+      } catch {
+        if (!active) return;
+        clearLocalAuthCaches();
+        setUser(null);
+      } finally {
+        if (active) setIsAuthLoading(false);
+      }
+    };
+
+    void verifyInitialSession();
+
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange(async (event, session) => {
+      if (!active) return;
+
+      if (event === "SIGNED_OUT" || !session?.user) {
+        clearLocalAuthCaches();
+        setUser(null);
+        setIsAuthLoading(false);
+        return;
+      }
+
+      if (event === "INITIAL_SESSION") {
+        // Initial verification is handled by verifyInitialSession() via getUser()
+        return;
+      }
+
+      if (
+        event === "SIGNED_IN" ||
+        event === "TOKEN_REFRESHED" ||
+        event === "USER_UPDATED"
+      ) {
+        const {
+          data: { user: verifiedUser },
+          error,
+        } = await supabase.auth.getUser();
+
+        if (!active) return;
+
+        if (error || !verifiedUser) {
+          await supabase.auth.signOut({ scope: "local" }).catch(() => {});
+          clearLocalAuthCaches();
+          setUser(null);
+          return;
+        }
+
+        await hydrateVerifiedUser(verifiedUser);
+
+        if (event === "SIGNED_IN" && redirectToRef.current) {
+          const target = redirectToRef.current;
+          setRedirectTo(undefined);
+          window.location.href = target;
+        }
+      }
+    });
+
+    return () => {
+      active = false;
+      subscription.unsubscribe();
+    };
+  }, []);
+
+  const openAuthModal = (mode: "login" | "signup", targetRedirect?: string) => {
     setAuthMode(mode);
-    setRedirectTo(redirectTo);
+    setRedirectTo(targetRedirect);
     setIsAuthModalOpen(true);
   };
 
@@ -94,21 +194,37 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const loginWithGoogle = async () => {
     const { error } = await supabase.auth.signInWithOAuth({
       provider: "google",
-      options: { redirectTo: `${window.location.origin}/auth/callback?redirect_to=${encodeURIComponent(redirectTo || "/dashboard")}` },
+      options: {
+        redirectTo: `${window.location.origin}/auth/callback?redirect_to=${encodeURIComponent(
+          redirectTo || "/dashboard"
+        )}`,
+      },
     });
     if (error) throw error;
   };
 
   const logout = async () => {
-    await supabase.auth.signOut();
+    clearLocalAuthCaches();
     setUser(null);
+    await supabase.auth.signOut().catch(() => {});
   };
 
   return (
-    <AuthContext.Provider value={{
-      user, isAuthModalOpen, authModalMode: authMode, redirectTo, openAuthModal, closeAuthModal,
-      login, signup, loginWithGoogle, logout
-    }}>
+    <AuthContext.Provider
+      value={{
+        user,
+        isAuthLoading,
+        isAuthModalOpen,
+        authModalMode: authMode,
+        redirectTo,
+        openAuthModal,
+        closeAuthModal,
+        login,
+        signup,
+        loginWithGoogle,
+        logout,
+      }}
+    >
       {children}
     </AuthContext.Provider>
   );
@@ -117,9 +233,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 export function useAuth() {
   const ctx = useContext(AuthContext);
   if (!ctx) {
-    // Return safe defaults for SSR/SSG
     return {
       user: null,
+      isAuthLoading: false,
       isAuthModalOpen: false,
       authModalMode: "login" as const,
       redirectTo: undefined,

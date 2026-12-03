@@ -40,8 +40,9 @@ export default function LearnWorkspacePage() {
 const searchParams = useSearchParams();
   const trackSlug = params?.trackId as string;
 
-  const { user, openAuthModal } = useAuth();
+  const { user, isAuthLoading, openAuthModal } = useAuth();
   const {
+    isLoading: isDataLoading,
     isEnrolled,
     enrollTrack,
     isModuleUnlocked,
@@ -137,6 +138,16 @@ const searchParams = useSearchParams();
     router.push(`/checkout/${track.slug}`);
   };
 
+  // ── Loading Guard (prevents flashing enrollment gate while session & progress hydrate) ──
+  if (isAuthLoading || (user && isDataLoading && !enrolled)) {
+    return (
+      <div className="max-w-4xl mx-auto px-4 py-24 text-center space-y-3">
+        <div className="w-8 h-8 mx-auto border-2 border-indigo-200 border-t-accent-indigo rounded-full animate-spin" />
+        <p className="text-xs font-mono text-slate-500">Verifying enrollment & progress...</p>
+      </div>
+    );
+  }
+
   // ── Enrollment Gate ──
   if (!enrolled) {
     return (
@@ -220,7 +231,7 @@ const searchParams = useSearchParams();
   // ── Learning Workspace ──
   return (
     <div
-      className="flex flex-col lg:flex-row min-h-[calc(100vh-4rem)]"
+      className="flex flex-col lg:flex-row min-h-[calc(100vh-4rem)] w-full max-w-full overflow-x-clip"
       suppressHydrationWarning
     >
       <script
@@ -374,12 +385,12 @@ const searchParams = useSearchParams();
       )}
 
       {/* ─── Main Content Viewer ─── */}
-      <main className="flex-1 w-full lg:max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-10 min-w-0">
+      <main className="flex-1 w-full max-w-full lg:max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-12 space-y-8 sm:space-y-10 min-w-0">
         {activeModule ? (
-          <article className="space-y-10">
+          <article className="space-y-8 sm:space-y-10 min-w-0 w-full">
             {/* Module Header */}
             <header className="space-y-3 pb-6 border-b border-slate-200">
-              <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs font-mono text-slate-500">
+              <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-mono text-slate-500">
                 <Link href="/dashboard" className="hover:text-accent-cyan transition-colors">Dashboard</Link>
                 <span>/</span>
                 <span className="text-slate-700">{track.roleBadge}</span>
@@ -414,11 +425,11 @@ const searchParams = useSearchParams();
                   return (
                     <div key={sIdx} className="space-y-3">
                       {section.heading && (
-                        <h2 className="text-xl sm:text-2xl font-bold text-slate-900 mt-8 mb-2">
+                        <h2 className="text-xl sm:text-2xl font-bold text-slate-900 mt-8 mb-2 break-words">
                           {section.heading}
                         </h2>
                       )}
-                      <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
+                      <p className="text-sm sm:text-base text-slate-700 leading-relaxed break-words">
                         {section.body}
                       </p>
                     </div>
@@ -491,6 +502,14 @@ const searchParams = useSearchParams();
               trackSlug={track.slug}
               isCompleted={isModuleCompleted(track.id, activeModule.id)}
               onModuleUnlocked={refreshUserData}
+              onNextModule={
+                activeModuleIndex + 1 < trackModules.length
+                  ? () => {
+                      setActiveModuleIndex((prev) => prev + 1);
+                      window.scrollTo({ top: 0, behavior: "smooth" });
+                    }
+                  : undefined
+              }
             />
 
             {/* Prev / Next Navigation */}

@@ -21,7 +21,7 @@ export const ArchitectureDiagram: React.FC<ArchitectureDiagramProps> = ({
   const [expanded, setExpanded] = useState(false);
 
   return (
-    <figure className="my-7 rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-sm transition-all">
+    <figure className="my-7 w-full max-w-full rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-sm transition-all">
       {/* Diagram Top Bar */}
       <div className="px-4 py-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
         <div className="flex items-center gap-2">
@@ -45,12 +45,12 @@ export const ArchitectureDiagram: React.FC<ArchitectureDiagramProps> = ({
       </div>
 
       {/* Visual Canvas Area */}
-      <div className={`p-6 flex items-center justify-center bg-slate-50/70 border-b border-slate-100 ${expanded ? "min-h-[440px]" : "min-h-[280px]"}`}>
+      <div className={`p-3 sm:p-6 overflow-x-auto flex items-center justify-center bg-slate-50/70 border-b border-slate-100 ${expanded ? "min-h-[440px]" : "min-h-[280px]"}`}>
         {imageUrl ? (
           <img
             src={imageUrl}
             alt={`${title}: ${description}`}
-            className="max-h-[400px] w-auto object-contain rounded-xl shadow-md border border-slate-200"
+            className="max-h-[400px] max-w-full w-auto object-contain rounded-xl shadow-md border border-slate-200"
           />
         ) : (
           <div className="w-full max-w-3xl">
