@@ -34,6 +34,7 @@ const nextConfig = {
               "img-src 'self' https://images.unsplash.com https://api.qrserver.com data:",
               "connect-src 'self' https://*.supabase.co https://*.razorpay.com https://lumberjack.razorpay.com https://*.challenges.cloudflare.com https://*.dnstest.challenges.cloudflare.com https://dnstest.dev https://*.cloudflarecaptcha.com https://cloudflareinsights.com https://*.cloudflareinsights.com https://vitals.vercel-insights.com data:",
               "frame-src 'self' https://api.razorpay.com https://*.razorpay.com https://*.challenges.cloudflare.com https://*.cloudflare.com data:",
+              "worker-src 'self' blob:",
               "frame-ancestors 'none'",
               "base-uri 'self'",
               "form-action 'self'",
