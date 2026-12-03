@@ -490,7 +490,7 @@ const searchParams = useSearchParams();
               quiz={activeModule.quiz}
               trackSlug={track.slug}
               isCompleted={isModuleCompleted(track.id, activeModule.id)}
-              onModuleUnlocked={() => {}}
+              onModuleUnlocked={refreshUserData}
             />
 
             {/* Prev / Next Navigation */}
