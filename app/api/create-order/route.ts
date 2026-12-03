@@ -3,7 +3,7 @@ import Razorpay from "razorpay";
 import { createClient } from "@supabase/supabase-js";
 import { rateLimit, getClientIp } from "@/lib/rate-limit";
 import { TRACKS } from "@/data/curriculum";
-import { getCurrencyForCountry, getCurrencyConfig, convertToSubunits, SUPPORTED_CURRENCIES } from "@/lib/currency";
+import { getCurrencyConfig, SUPPORTED_CURRENCIES } from "@/lib/currency";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -31,6 +31,7 @@ export async function POST(req: Request) {
 
     const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
     const supabaseAnon = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+    const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
     if (!supabaseUrl || !supabaseAnon) {
       return NextResponse.json(
         { error: "Service is not configured. Please contact support." },
@@ -69,14 +70,56 @@ export async function POST(req: Request) {
     }
 
     const amount = payload.amount;
-    const requestedCurrency = typeof payload.currency === "string" ? payload.currency.toUpperCase() : undefined;
     const receipt = payload.receipt;
-    const trackId = payload.trackId;
 
-    // Detect currency from geolocation if not provided
+    // Detect country from Cloudflare header
     const cfCountry = req.headers.get("cf-ipcountry");
-    const detectedCurrency = cfCountry ? getCurrencyForCountry(cfCountry) : "INR";
-    const currency = requestedCurrency || detectedCurrency;
+    
+    if (!supabaseServiceKey) {
+      return NextResponse.json(
+        { error: "Service role key not configured." },
+        { status: 500 }
+      );
+    }
+
+    const supabaseAdmin = createClient(supabaseUrl, supabaseServiceKey, { 
+      auth: { persistSession: false } 
+    });
+
+    // Get localized pricing from database
+    let countryCode = cfCountry || "US";
+    let pricing = null;
+    const { data: pricingData } = await supabaseAdmin
+      .from("regional_pricing")
+      .select("*")
+      .eq("country_code", countryCode)
+      .eq("is_active", true)
+      .single();
+
+    if (pricingData) {
+      pricing = pricingData;
+    } else {
+      // Fallback to US if country not found
+      const { data: fallbackData } = await supabaseAdmin
+        .from("regional_pricing")
+        .select("*")
+        .eq("country_code", "US")
+        .eq("is_active", true)
+        .single();
+      if (fallbackData) {
+        pricing = fallbackData;
+      }
+    }
+
+    if (!pricing) {
+      return NextResponse.json(
+        { error: "Pricing configuration unavailable." },
+        { status: 500 }
+      );
+    }
+
+    const currencyConfig = getCurrencyConfig(pricing.currency_code);
+    const currency = pricing.currency_code;
 
     if (!SUPPORTED_CURRENCIES[currency]) {
       return NextResponse.json(
@@ -85,18 +128,18 @@ export async function POST(req: Request) {
       );
     }
 
-    const amountPaise = Number(amount);
-    const currencyConfig = SUPPORTED_CURRENCIES[currency];
+    const amountSubunits = Number(payload.amount);
     const minAmount = currencyConfig.code === "JPY" || currencyConfig.code === "KRW" ? 1 : 100;
     const maxAmount = 10_000_000 * Math.pow(10, currencyConfig.decimals);
 
-    if (!Number.isInteger(amountPaise) || amountPaise < minAmount || amountPaise > maxAmount) {
+    if (!Number.isInteger(amountSubunits) || amountSubunits < minAmount || amountSubunits > maxAmount) {
       return NextResponse.json(
         { error: `Invalid amount for ${currency}.` },
         { status: 400 }
       );
     }
 
+    const trackId = payload.trackId;
     if (!trackId || typeof trackId !== "string" || !/^[a-z0-9_-]{1,64}$/i.test(trackId)) {
       return NextResponse.json({ error: "Invalid track." }, { status: 400 });
     }
@@ -110,15 +153,19 @@ export async function POST(req: Request) {
       );
     }
 
-    // Resolve track: prefer DB, fallback to local curriculum
-    let trackPriceINR: number | null = null;
-    let trackIsFree = false;
-    const { data: dbTrack } = await supabase
+    // Resolve track
+    const supabaseClient = createClient(supabaseUrl, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!, {
+      auth: { persistSession: false },
+    });
+
+    const { data: dbTrack } = await supabaseClient
       .from("tracks")
       .select("id, price_inr, is_free")
       .eq("id", trackId)
       .maybeSingle();
 
+    let trackPriceINR: number | null = null;
+    let trackIsFree = false;
     if (dbTrack) {
       trackPriceINR = Number(dbTrack.price_inr);
       trackIsFree = !!dbTrack.is_free;
@@ -138,32 +185,19 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "This track does not require payment." }, { status: 400 });
     }
 
-    // Validate amount matches track price (convert INR price to requested currency if needed)
-    // For now, we require the amount to match the INR price in the smallest currency unit
-    // In production, you'd fetch real-time exchange rates
-    const expectedAmountInrPaise = Math.round(trackPriceINR * 100);
-    
-    // For non-INR currencies, we accept the amount as-is (client should convert)
-    // but validate it's reasonable. In production, add exchange rate validation.
-    let expectedAmount = expectedAmountInrPaise;
-    if (currency !== "INR") {
-      // Client is responsible for correct conversion; we just validate range
-      // You could add: const exchangeRate = await getExchangeRate("INR", currency);
-      // expectedAmount = Math.round(expectedAmountInrPaise * exchangeRate);
-    } else {
-      expectedAmount = expectedAmountInrPaise;
-    }
+    // Calculate expected amount: track_price_inr * (country_final_price / 99)
+    const expectedAmount = Math.round(trackPriceINR * (pricing.final_price / 99));
 
-    if (amountPaise !== expectedAmount && currency === "INR") {
+    if (amount !== expectedAmount) {
       return NextResponse.json(
-        { error: "Amount mismatch for the selected track." },
+        { error: "Amount mismatch for the selected track.", expected: expectedAmount, received: amount },
         { status: 400 }
       );
     }
 
     const razorpay = new Razorpay({
-      key_id: keyId,
-      key_secret: keySecret,
+      key_id: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID!,
+      key_secret: process.env.RAZORPAY_KEY_SECRET!,
     });
 
     const safeReceipt =
@@ -172,15 +206,18 @@ export async function POST(req: Request) {
         : `rcpt_${Date.now()}`;
 
     const order = await razorpay.orders.create({
-      amount: amountPaise,
-      currency,
-      receipt: safeReceipt || `rcpt_${Date.now()}`,
+      amount: Number(payload.amount),
+      currency: pricing.currency_code,
+      receipt: `rcpt_${Date.now()}`,
       notes: {
         track_id: trackId,
         user_id: user.id,
         user_email: user.email || "",
         source_currency: "INR",
-        detected_country: cfCountry || "unknown",
+        detected_country: pricing.country_code,
+        ppp_tier: pricing.tier,
+        localized_price: pricing.final_price,
+        base_price_inr: trackPriceINR,
       },
     });
 
@@ -188,9 +225,13 @@ export async function POST(req: Request) {
       order_id: order.id,
       amount: order.amount,
       currency: order.currency,
-      currency_symbol: SUPPORTED_CURRENCIES[currency].symbol,
-      currency_name: SUPPORTED_CURRENCIES[currency].name,
-      decimals: SUPPORTED_CURRENCIES[currency].decimals,
+      currency_symbol: pricing.currency_symbol,
+      currency_name: pricing.currency_name,
+      decimals: pricing.currency_decimals,
+      country: pricing.country_code,
+      localized_price: pricing.final_price,
+      display_price: pricing.display_price,
+      base_price_inr: trackPriceINR,
     });
   } catch {
     return NextResponse.json(
