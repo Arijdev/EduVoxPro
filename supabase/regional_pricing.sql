@@ -97,7 +97,6 @@ RETURNS TABLE (
     currency_decimals SMALLINT,
     final_price INTEGER,           -- Price in subunits (e.g., 900 for $9.00)
     display_price TEXT,            -- Formatted for UI (e.g., '$9.00')
-    currency_code CHAR(3),
     tier TEXT,
     is_free BOOLEAN
 ) AS $$
