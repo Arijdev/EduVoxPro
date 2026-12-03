@@ -43,6 +43,39 @@ export default function CheckoutPage() {
   const [billingName, setBillingName] = useState("");
   const [billingEmail, setBillingEmail] = useState("");
   const [agreed, setAgreed] = useState(true);
+  
+  // Localized pricing state
+  const [localizedPrice, setLocalizedPrice] = useState<{
+    currency: string;
+    amount: number;
+    displayPrice: string;
+    symbol: string;
+  } | null>(null);
+  const [isLoadingPrice, setIsLoadingPrice] = useState(true);
+
+  // Fetch localized price on mount
+  useEffect(() => {
+    const fetchLocalizedPrice = async () => {
+      if (!track) return;
+      try {
+        const res = await fetch(`/api/localized-price?trackId=${track.id}`);
+        if (res.ok) {
+          const data = await res.json();
+          setLocalizedPrice({
+            currency: data.currency,
+            amount: data.amount,
+            displayPrice: data.displayPrice,
+            symbol: data.symbol,
+          });
+        }
+      } catch (err) {
+        console.error("Failed to fetch localized price:", err);
+      } finally {
+        setIsLoadingPrice(false);
+      }
+    };
+    fetchLocalizedPrice();
+}, [track]);
 
   useEffect(() => {
     if (user) {
@@ -94,10 +127,10 @@ export default function CheckoutPage() {
     );
   }
 
-  const enrolled = isEnrolled(track.id);
+const enrolled = isEnrolled(track.id);
   const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(billingEmail.trim());
   const nameValid = billingName.trim().length >= 2;
-  const canPay = !!user && !enrolled && razorpayLoaded && !isProcessing && emailValid && nameValid && agreed;
+  const canPay = !!user && !enrolled && razorpayLoaded && !isProcessing && emailValid && nameValid && agreed && !!localizedPrice;
 
 const handlePay = async () => {
     setError(null);
@@ -126,6 +159,10 @@ const handlePay = async () => {
       setError("Payment gateway is still loading. Please wait a moment and try again.");
       return;
     }
+    if (!localizedPrice) {
+      setError("Localized price not loaded. Please wait a moment and try again.");
+      return;
+    }
 
     setIsProcessing(true);
     try {
@@ -135,9 +172,8 @@ const handlePay = async () => {
         throw new Error("Your session has expired. Please sign in again.");
       }
 
-      // Detect currency from Cloudflare header (available via API)
-      // We'll let the API detect it from cf-ipcountry header
-      const amountPaise = Math.round(track.priceINR * 100);
+      // Use localized price from state
+      const amountSubunits = localizedPrice.amount;
       const res = await fetch("/api/create-order", {
         method: "POST",
         headers: {
@@ -145,8 +181,7 @@ const handlePay = async () => {
           Authorization: `Bearer ${accessToken}`,
         },
         body: JSON.stringify({
-          amount: amountPaise,
-          // Currency will be auto-detected from cf-ipcountry header
+          amount: amountSubunits,
           receipt: `rcpt_${track.id}_${user.id}`.slice(0, 40),
           trackId: track.id,
         }),
@@ -312,7 +347,7 @@ const handlePay = async () => {
 
 <label className="flex items-start gap-2.5 text-sm text-slate-700 cursor-pointer">
                 <input type="checkbox" checked={agreed} onChange={(e) => setAgreed(e.target.checked)} className="mt-0.5 rounded border-slate-300 text-accent-indigo focus:ring-indigo-200" />
-                <span>I confirm the billing details are correct and I want to enroll in <strong>{track.title}</strong> for {formatCurrency(track.priceINR, "INR")}.</span>
+                <span>I confirm the billing details are correct and I want to enroll in <strong>{track.title}</strong> for {localizedPrice?.displayPrice || formatCurrency(track.priceINR, "INR")}.</span>
               </label>
 
               <button
@@ -330,7 +365,7 @@ const handlePay = async () => {
                   </>
                 ) : (
                   <>
-                    <Lock className="w-4 h-4" /> Pay {formatCurrency(track.priceINR, "INR")}
+                    <Lock className="w-4 h-4" /> Pay {localizedPrice?.displayPrice || formatCurrency(track.priceINR, "INR")}
                   </>
                 )}
               </button>
@@ -357,7 +392,7 @@ const handlePay = async () => {
             </ul>
 <div className="pt-3 border-t border-slate-200 flex items-center justify-between">
               <span className="text-sm text-slate-600">Total</span>
-              <span className="text-2xl font-black font-mono text-slate-900">{formatCurrency(track.priceINR, "INR")}</span>
+              <span className="text-2xl font-black font-mono text-slate-900">{localizedPrice?.displayPrice || formatCurrency(track.priceINR, "INR")}</span>
             </div>
           </div>
           <div className="rounded-xl border border-slate-200 bg-white p-4 text-xs text-slate-600 space-y-2">
