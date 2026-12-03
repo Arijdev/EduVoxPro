@@ -199,7 +199,6 @@ SELECT
     tier,
     final_price,
     display_price,
-    tier,
     affordability_index,
     is_active
 FROM public.regional_pricing
