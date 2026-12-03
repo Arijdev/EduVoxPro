@@ -84,7 +84,7 @@ export const TrackCard: React.FC<TrackCardProps> = ({ track }) => {
   };
 
   return (
-    <div className="group border border-border bg-surface p-6 flex flex-col justify-between transition-colors duration-200 hover:border-border-strong">
+    <div className="group border border-border bg-surface p-5 sm:p-6 flex flex-col justify-between min-w-0 w-full transition-colors duration-200 hover:border-border-strong">
       <div className="space-y-4">
         <div className="flex items-start justify-between gap-3 flex-wrap">
           <span className="text-[11px] font-mono font-medium uppercase tracking-[0.12em] px-2 py-1 border border-border text-ink-muted bg-surface-alt">
@@ -103,10 +103,10 @@ export const TrackCard: React.FC<TrackCardProps> = ({ track }) => {
         </div>
 
         <div className="space-y-2">
-          <h3 className="text-lg font-semibold text-ink tracking-tight leading-snug group-hover:text-accent transition-colors">
+          <h3 className="text-lg font-semibold text-ink tracking-tight leading-snug group-hover:text-accent transition-colors break-words">
             {track.title}
           </h3>
-          <p className="text-sm text-ink-muted leading-relaxed">
+          <p className="text-sm text-ink-muted leading-relaxed break-words">
             {track.tagline}
           </p>
         </div>
@@ -174,7 +174,7 @@ export const TrackCard: React.FC<TrackCardProps> = ({ track }) => {
             </div>
           </div>
         ) : (
-          <div className="flex items-end justify-between gap-3">
+          <div className="flex flex-wrap items-end justify-between gap-3">
             <div className="space-y-0.5">
               <div className="text-[11px] text-ink-subtle uppercase font-mono tracking-[0.12em]">
                 {track.isFree ? "Enrollment" : "Tuition"}
