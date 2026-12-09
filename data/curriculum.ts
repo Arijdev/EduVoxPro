@@ -380,6 +380,38 @@ export const TRACKS: Track[] = [
       gradient: "from-blue-500/10 via-indigo-500/5 to-transparent",
     },
   },
+  // 9. PAID TRACK: Complete Frontend Web Development (₹99 - 9 Modules)
+  {
+    id: "track-complete-frontend",
+    slug: "complete-frontend-web-development",
+    title: "Complete Frontend Web Development",
+    roleBadge: "Frontend Web Developer",
+    difficulty: "Beginner",
+    estimatedHours: 64,
+    priceINR: 89,
+    isFree: false,
+    tagline: "Go from zero to job-ready Frontend Developer: HTML5, CSS3, Modern JavaScript, React.js, APIs, real-world projects, and interview mastery.",
+    description: "A complete, industry-oriented frontend engineering certification taking you from how the web works to shipping production React.js applications. Master semantic HTML5, CSS3 Flexbox & Grid, JavaScript ES6+ & async Fetch, Git/GitHub, DevTools, React Hooks & Context API, 6 real-world projects, and technical interview preparation.",
+    skillsCovered: [
+      "Web Architecture, HTTP & Browser DevTools",
+      "Semantic HTML5, Forms & Accessibility (ARIA)",
+      "CSS3: Box Model, Flexbox, Grid & Responsive Design",
+      "JavaScript ES6+, DOM Manipulation & Async Fetch",
+      "APIs, JSON, Web Storage & Performance/SEO",
+      "React.js: Components, Hooks, Router & Context API",
+      "Clean Code, Git Branching & Vercel/Netlify Deployment",
+      "6 Real-World Projects & Frontend Interview Readiness"
+    ],
+    modulesCount: 9,
+    targetAudience: "Beginners, students, aspiring frontend developers, and individuals preparing for software development careers.",
+    prerequisites: ["No prior coding experience required", "A computer with a modern browser and VS Code"],
+    colorTheme: {
+      accent: "#2563EB",
+      badgeBg: "bg-blue-50",
+      badgeBorder: "border-blue-200 text-blue-800",
+      gradient: "from-blue-500/10 via-indigo-500/5 to-transparent",
+    },
+  },
 ];
 
 // Helper to generate consistent module objects
@@ -11557,6 +11589,1401 @@ spec:
           ],
           correctIndex: 0,
           explanation: "Completing all 10 modules unlocks the digital certification with an immutable verification ID stored in Supabase and verifiable online."
+        }
+      ]
+    )
+  ],
+// =========================================================================
+  // 9. PAID TRACK: Complete Frontend Web Development (9 Modules)
+  // =========================================================================
+  "complete-frontend-web-development": [
+    // Module 1: Introduction to Web Development
+    createModule(
+      "track-complete-frontend",
+      1,
+      "Introduction to Web Development",
+      "Understand how the web works, client-server architecture, the HTML/CSS/JS trio, browser DevTools inspection, and setting up a professional VS Code workflow.",
+      45,
+      [
+        {
+          type: "text",
+          heading: "How the Web Works & Client-Server Architecture",
+          body: "Every time you type a URL like https://eduvoxpro.in into your browser, a coordinated sequence of network events happens in milliseconds. First, your browser (the **client**) queries **DNS (Domain Name System)** to translate the human-readable domain into an IP address. Next, it establishes a **TCP/TLS connection** with the remote **server** and sends an **HTTP/HTTPS request** (`GET / HTTP/1.1`).\\n\\nThe server processes the request and returns an **HTTP response** containing a status code (`200 OK`, `404 Not Found`, `500 Server Error`), response headers (`Content-Type: text/html`), and the payload (HTML, CSS, JavaScript, and media assets). The browser then parses the HTML into the **DOM (Document Object Model)**, parses CSS into the **CSSOM**, combines them into the **Render Tree**, calculates layout geometry, and paints pixels onto your screen."
+        },
+        {
+          type: "text",
+          heading: "HTML, CSS, and JavaScript: The Three Pillars of Frontend",
+          body: "Modern frontend development rests on three complementary technologies:\\n\\n1. **HTML (Structure & Meaning)**: Defines the content hierarchy — headings, paragraphs, forms, buttons, landmarks, and links.\\n2. **CSS (Presentation & Layout)**: Controls typography, color systems, spacing, Flexbox/Grid layouts, responsive breakpoints, and smooth animations.\\n3. **JavaScript (Behavior & Interactivity)**: Adds dynamic logic — handling clicks, validating forms, fetching live API data, updating the DOM, and powering single-page applications (SPAs) with frameworks like React.\\n\\nTo set up your professional **development environment**, install **Visual Studio Code (VS Code)**, **Node.js (LTS)**, **Git**, and use extensions like *ESLint*, *Prettier*, and *Live Server*. Inside Chrome or Firefox, press `F12` (or `Ctrl+Shift+I` / `Cmd+Opt+I`) to open **Browser DevTools**, where the **Elements**, **Console**, **Network**, and **Lighthouse** tabs let you inspect DOM nodes, debug JavaScript, and audit page speed in real time."
+        },
+        {
+          type: "callout",
+          calloutType: "pro-tip",
+          title: "Master the Network & Elements Tabs Early",
+          message: "When a page looks broken or an API call fails, open DevTools -> Network tab before guessing. You can inspect exact HTTP status codes, request headers, JSON payloads, and asset load timings in seconds."
+        },
+        {
+          type: "code",
+          language: "html",
+          filename: "starter-workspace.html",
+          explanation: "A clean starter HTML5 page linking external CSS and deferred JavaScript, ready to inspect in Browser DevTools.",
+          code: `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduVoxPro Frontend Lab</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="container">
+    <h1 id="greeting">Welcome to Frontend Engineering</h1>
+    <button id="inspect-btn" type="button">Inspect Client State</button>
+  </main>
+</body>
+</html>`
+        },
+        {
+          type: "diagram",
+          caption: "Client-Server Request Lifecycle: DNS Lookup, HTTP Request/Response, DOM + CSSOM Construction, and Browser Paint",
+          svgVariant: "microservices"
+        },
+        {
+          type: "keytakeaways",
+          items: [
+            "The web operates on a client-server model over HTTP/HTTPS using request-response cycles.",
+            "HTML provides semantic structure, CSS controls visual presentation, and JavaScript powers interactivity.",
+            "Browsers build the DOM and CSSOM trees before painting pixels via the Critical Rendering Path.",
+            "Use `defer` on `<script>` tags so JavaScript downloads in parallel without blocking HTML parsing.",
+            "Browser DevTools (Elements, Console, Network) and VS Code + Git form your daily engineering toolkit."
+          ]
+        }
+      ],
+      [
+        {
+          id: "q-fe-1-1",
+          prompt: "What happens immediately after a browser resolves a domain name via DNS and opens a connection to the web server?",
+          options: [
+            "The browser sends an HTTP/HTTPS request, and the server returns an HTTP response with status code, headers, and HTML payload.",
+            "The browser compiles the website's database into a local SQLite file.",
+            "The server installs VS Code extensions onto the user's machine.",
+            "CSS styles are executed before any HTML is downloaded."
+          ],
+          correctIndex: 0,
+          explanation: "In client-server architecture, the client sends an HTTP request and the server responds with status codes, headers, and the requested document."
+        },
+        {
+          id: "q-fe-1-2",
+          prompt: "Which role does HTML play compared to CSS and JavaScript in frontend web development?",
+          options: [
+            "HTML defines semantic document structure and content, CSS handles styling/layout, and JavaScript handles dynamic behavior.",
+            "HTML handles database queries while CSS handles HTTP routing.",
+            "HTML is only used for animations and transitions.",
+            "JavaScript replaces HTML completely in modern browsers."
+          ],
+          correctIndex: 0,
+          explanation: "HTML is structure, CSS is presentation, and JavaScript is behavior."
+        },
+        {
+          id: "q-fe-1-3",
+          prompt: "Why should `<script src=\"app.js\" defer></script>` be preferred over placing a blocking `<script>` in `<head>`?",
+          options: [
+            "defer downloads the script in parallel and executes it only after the HTML document has been parsed.",
+            "defer automatically minifies JavaScript into WebAssembly.",
+            "defer disables browser caching for faster reloads.",
+            "defer prevents the script from accessing the DOM."
+          ],
+          correctIndex: 0,
+          explanation: "Using `defer` avoids render-blocking script execution and guarantees the DOM is ready when the script runs."
+        },
+        {
+          id: "q-fe-1-4",
+          prompt: "Which Browser DevTools panel is best suited for inspecting failed API calls, HTTP status codes (e.g. 404/500), and payload sizes?",
+          options: [
+            "The Network panel",
+            "The Elements panel",
+            "The Application -> Manifest panel",
+            "The Security -> Certificate panel"
+          ],
+          correctIndex: 0,
+          explanation: "The Network panel records every HTTP request, response status, header, timing, and payload."
+        },
+        {
+          id: "q-fe-1-5",
+          prompt: "What does `<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />` do?",
+          options: [
+            "Instructs mobile browsers to match the layout viewport width to the device's physical CSS width at 1:1 scale.",
+            "Forces desktop-only rendering on smartphones.",
+            "Encrypts form submissions with TLS 1.3.",
+            "Disables CSS Grid on tablets."
+          ],
+          correctIndex: 0,
+          explanation: "Without the viewport meta tag, mobile browsers zoom out to a ~980px virtual viewport, breaking responsive layouts."
+        }
+      ]
+    ),
+
+    // Module 2: HTML5
+    createModule(
+      "track-complete-frontend",
+      2,
+      "HTML5",
+      "Master HTML5 document structure, semantic landmarks, accessible forms and validation attributes, tables, lists, multimedia elements, and WCAG fundamentals.",
+      50,
+      [
+        {
+          type: "text",
+          heading: "HTML5 Document Structure, Semantic Landmarks & Lists/Tables",
+          body: "An HTML5 document starts with `<!DOCTYPE html>`, which triggers **Standards Mode** in browsers, followed by `<html lang=\"en\">`, `<head>` (metadata, title, stylesheets), and `<body>` (visible content).\\n\\nInstead of wrapping everything in generic `<div>` tags, **Semantic HTML5** uses meaningful landmarks: `<header>`, `<nav>`, `<main>`, `<article>`, `<section>`, `<aside>`, and `<footer>`. Semantic elements improve **SEO**, **code readability**, and **screen reader navigation** out of the box.\\n\\nUse `<ul>` (unordered lists) for navigation menus and feature bullets, `<ol>` (ordered lists) for step-by-step instructions, and `<table>` with `<thead>`, `<tbody>`, `<th scope=\"col\">`, and `<caption>` exclusively for tabular data — never for page layout."
+        },
+        {
+          type: "text",
+          heading: "Forms, Input Elements, Multimedia & Accessibility (a11y)",
+          body: "HTML5 forms (`<form>`, `<label>`, `<input>`, `<select>`, `<textarea>`, `<button>`) come with built-in browser validation attributes such as `required`, `type=\"email\"`, `minlength`, `maxlength`, and `pattern`. Every form input **must** be paired with a `<label for=\"id\">` so screen readers announce its purpose and clicking the label focuses the input.\\n\\nFor **multimedia integration**, use `<img src=\"...\" alt=\"Descriptive text\" loading=\"lazy\" />` for images, `<picture>` for responsive art direction, and native `<video controls>` / `<audio controls>` with `<track kind=\"captions\">` for accessible media. Core **accessibility (a11y)** rules include: maintain a single `<h1>` per page with logical `<h2>`–`<h3>` nesting, ensure keyboard `Tab` focusability, use native `<button>` instead of clickable `<div>`, and add `aria-label` or `aria-live=\"polite\"` only when native semantics are insufficient."
+        },
+        {
+          type: "callout",
+          calloutType: "warning",
+          title: "Never Use Clickable <div> Elements Instead of <button>",
+          message: "A <div> with an onClick handler is invisible to keyboard Tab navigation and lacks Enter/Space activation and screen-reader button roles. Always use native <button type=\"button\"> for actions and <a href=\"...\"> for navigation."
+        },
+        {
+          type: "code",
+          language: "html",
+          filename: "accessible-registration-form.html",
+          explanation: "A semantic HTML5 page demonstrating landmarks, an accessible registration form with native validation, a structured data table, and responsive multimedia.",
+          code: `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Enrollment | EduVoxPro</title>
+</head>
+<body>
+  <header>
+    <nav aria-label="Primary Navigation">
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/courses">Courses</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <article>
+      <h1>Frontend Track Registration</h1>
+      <form action="/api/enroll" method="POST">
+        <div>
+          <label for="student-name">Full Name</label>
+          <input id="student-name" name="fullName" type="text" required minlength="2" autocomplete="name" />
+        </div>
+        <div>
+          <label for="student-email">Email Address</label>
+          <input id="student-email" name="email" type="email" required autocomplete="email" />
+        </div>
+        <div>
+          <label for="track-level">Experience Level</label>
+          <select id="track-level" name="level" required>
+            <option value="">Select level</option>
+            <option value="beginner">Beginner</option>
+            <option value="intermediate">Intermediate</option>
+          </select>
+        </div>
+        <button type="submit">Complete Registration</button>
+      </form>
+    </article>
+
+    <section aria-labelledby="schedule-heading">
+      <h2 id="schedule-heading">Weekly Study Plan</h2>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Module</th>
+            <th scope="col">Topic</th>
+            <th scope="col">Duration</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Module 2</td>
+            <td>Semantic HTML5 &amp; Accessibility</td>
+            <td>50 mins</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 EduVoxPro</p>
+  </footer>
+</body>
+</html>`
+        },
+        {
+          type: "diagram",
+          caption: "Semantic HTML5 Landmark Tree: <header>, <nav>, <main>, <article>, <section>, and <footer>",
+          svgVariant: "rag-pipeline"
+        },
+        {
+          type: "keytakeaways",
+          items: [
+            "Always declare `<!DOCTYPE html>` and set the `lang` attribute on `<html>`.",
+            "Use semantic landmarks (`<main>`, `<nav>`, `<article>`, `<header>`, `<footer>`) instead of div-soup.",
+            "Pair every `<input>` with an explicit `<label for=\"...\">` for usability and screen-reader accessibility.",
+            "Use `<th scope=\"col\">` and `<thead>`/`<tbody>` for accessible data tables.",
+            "Provide meaningful `alt` text on images (`alt=\"\"` for purely decorative images)."
+          ]
+        }
+      ],
+      [
+        {
+          id: "q-fe-2-1",
+          prompt: "Why is Semantic HTML (`<main>`, `<nav>`, `<article>`, `<button>`) preferred over generic `<div>` and `<span>` tags?",
+          options: [
+            "It communicates structural meaning to screen readers, search engines, and browsers, improving accessibility and SEO automatically.",
+            "It makes CSS Grid load 10x faster.",
+            "Generic <div> tags are deprecated in HTML5.",
+            "Semantic tags automatically encrypt form inputs."
+          ],
+          correctIndex: 0,
+          explanation: "Semantic HTML gives assistive technologies and crawlers built-in landmarks, keyboard behavior, and document hierarchy."
+        },
+        {
+          id: "q-fe-2-2",
+          prompt: "How do you properly associate a `<label>` with an `<input>` element for accessibility?",
+          options: [
+            "Match the label's `for` attribute with the input's unique `id` attribute.",
+            "Give both elements the same CSS class name.",
+            "Place the label inside the `<footer>` tag.",
+            "Use the `placeholder` attribute instead of a `<label>`."
+          ],
+          correctIndex: 0,
+          explanation: "Matching `for=\"id\"` binds the label to the input so screen readers announce it and clicking the label focuses the field."
+        },
+        {
+          id: "q-fe-2-3",
+          prompt: "Which HTML attribute provides alternative text when an image fails to load or is read by a screen reader?",
+          options: [
+            "alt",
+            "title",
+            "caption",
+            "aria-hidden"
+          ],
+          correctIndex: 0,
+          explanation: "The `alt` attribute supplies accessible descriptions for screen readers and fallback text if the image cannot render."
+        },
+        {
+          id: "q-fe-2-4",
+          prompt: "Which attribute on `<th scope=\"col\">` improves data table accessibility?",
+          options: [
+            "It explicitly tells screen readers that the header cell describes the column beneath it.",
+            "It sorts the table alphabetically.",
+            "It converts the table into a Flexbox container.",
+            "It hides the column on mobile screens."
+          ],
+          correctIndex: 0,
+          explanation: "`scope=\"col\"` associates header cells with their column data cells for assistive technology."
+        },
+        {
+          id: "q-fe-2-5",
+          prompt: "Which HTML5 input type provides built-in browser email format validation and an email-optimized mobile keyboard?",
+          options: [
+            "<input type=\"email\" />",
+            "<input type=\"text\" />",
+            "<input type=\"mail\" />",
+            "<input type=\"address\" />"
+          ],
+          correctIndex: 0,
+          explanation: "`type=\"email\"` enables native email syntax validation and triggers the `@` keyboard layout on mobile devices."
+        }
+      ]
+    ),
+
+    // Module 3: CSS3
+    createModule(
+      "track-complete-frontend",
+      3,
+      "CSS3",
+      "Master CSS selectors and specificity, the Box Model, typography and color tokens, Flexbox, CSS Grid, positioning, transitions, animations, and responsive media queries.",
+      60,
+      [
+        {
+          type: "text",
+          heading: "Selectors, Specificity, The Box Model & Visual Design",
+          body: "CSS rules target elements using **selectors** (element `p`, class `.card`, ID `#hero`, attribute `[type=\"email\"]`, pseudo-classes `:hover`, `:focus-visible`, and pseudo-elements `::before`). When rules conflict, browsers resolve them using **Cascade & Specificity** (`inline > ID > class/attribute > element`). Keep specificity low by styling with reusable classes and CSS custom properties (`--color-accent`).\\n\\nEvery element in CSS is a rectangular box governed by the **Box Model**: `content` -> `padding` -> `border` -> `margin`. Setting `* { box-sizing: border-box; }` ensures `width` and `height` include padding and borders, preventing unexpected layout overflow. Pair this with **typography** (`rem` units, `line-height: 1.5–1.6`, `clamp()` fluid font sizing) and consistent color variables."
+        },
+        {
+          type: "text",
+          heading: "Flexbox, CSS Grid, Positioning, Animations & Responsive Media Queries",
+          body: "Modern CSS layouts rely on two complementary engines:\\n\\n1. **Flexbox (`display: flex`)**: One-dimensional layout (row or column) ideal for navbars, button groups, card headers, and centering (`justify-content`, `align-items`, `gap`, `flex-wrap`).\\n2. **CSS Grid (`display: grid`)**: Two-dimensional layout for page skeletons and responsive card grids (`grid-template-columns: repeat(auto-fit, minmax(280px, 1fr))`).\\n\\n**Positioning** (`relative`, `absolute`, `fixed`, `sticky`) lets you anchor badges, sticky headers, and modals. **Transitions** (`transition: transform 200ms ease`) and **`@keyframes` animations** provide smooth micro-interactions (prefer `transform` and `opacity` for 60fps GPU compositing). Finally, **Mobile-First Responsive Design** writes base styles for mobile and scales up using `@media (min-width: 768px)` and `@media (min-width: 1024px)`."
+        },
+        {
+          type: "callout",
+          calloutType: "pro-tip",
+          title: "Always Set box-sizing: border-box Globally",
+          message: "Without border-box, a card with width: 100% and padding: 24px expands to 100% + 48px and causes horizontal scrollbars on mobile. Adding *, *::before, *::after { box-sizing: border-box; } eliminates this classic bug."
+        },
+        {
+          type: "code",
+          language: "css",
+          filename: "responsive-system.css",
+          explanation: "Production-ready mobile-first CSS3 combining custom properties, border-box reset, Flexbox header, responsive CSS Grid catalog, sticky positioning, and GPU-accelerated transitions.",
+          code: `:root {
+  --bg-canvas: #f8fafc;
+  --bg-surface: #ffffff;
+  --text-ink: #0f172a;
+  --accent: #1d4ed8;
+  --border: #e2e8f0;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg-canvas);
+  color: var(--text-ink);
+  font-family: system-ui, -apple-system, sans-serif;
+  line-height: 1.6;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border);
+}
+
+/* Mobile-first responsive grid without media queries */
+.course-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 1.5rem;
+  padding: 1.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.course-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  transition: transform 200ms ease, border-color 200ms ease;
+}
+
+.course-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+}
+
+@media (min-width: 768px) {
+  .course-grid {
+    padding: 2.5rem;
+    gap: 2rem;
+  }
+}`
+        },
+        {
+          type: "diagram",
+          caption: "CSS Layout Architecture: Box Model Layers, Flexbox 1D Alignment, and CSS Grid 2D Responsive Tracks",
+          svgVariant: "microservices"
+        },
+        {
+          type: "keytakeaways",
+          items: [
+            "Apply `box-sizing: border-box` globally so padding and borders stay inside declared widths.",
+            "Use Flexbox for 1D alignment (navbars, toolbars) and CSS Grid for 2D responsive card/page layouts.",
+            "Build mobile-first using `min-width` media queries and fluid `minmax(min(100%, 280px), 1fr)` grids.",
+            "Animate `transform` and `opacity` instead of `width`/`top`/`left` to avoid expensive layout reflows.",
+            "Centralize colors and spacing in `:root` CSS custom properties for consistent theming."
+          ]
+        }
+      ],
+      [
+        {
+          id: "q-fe-3-1",
+          prompt: "What problem does `box-sizing: border-box` solve in CSS?",
+          options: [
+            "It includes padding and border inside an element's declared width and height so elements don't unexpectedly overflow.",
+            "It automatically centers all child elements vertically.",
+            "It removes all default browser margins from headings.",
+            "It converts pixel units into rem units."
+          ],
+          correctIndex: 0,
+          explanation: "Under `border-box`, declared width/height encompasses content + padding + border."
+        },
+        {
+          id: "q-fe-3-2",
+          prompt: "When should you choose CSS Grid over Flexbox?",
+          options: [
+            "When designing two-dimensional layouts (controlling both rows and columns simultaneously), such as card grids or page skeletons.",
+            "When styling text color inside a paragraph.",
+            "Only when using CSS animations.",
+            "CSS Grid is only for tables."
+          ],
+          correctIndex: 0,
+          explanation: "Flexbox excels at 1D row/column alignment, while CSS Grid is built for 2D row-and-column layouts."
+        },
+        {
+          id: "q-fe-3-3",
+          prompt: "Which CSS specificity order is correct from HIGHEST to LOWEST?",
+          options: [
+            "Inline style > ID selector (#id) > Class/Attribute selector (.cls) > Element selector (div)",
+            "Element selector > Class selector > ID selector > Inline style",
+            "Class selector > Inline style > ID selector > Element selector",
+            "All selectors have identical specificity."
+          ],
+          correctIndex: 0,
+          explanation: "Specificity hierarchy: inline styles (1000) > IDs (100) > classes/pseudo-classes/attributes (10) > elements (1)."
+        },
+        {
+          id: "q-fe-3-4",
+          prompt: "Which CSS properties can browsers animate smoothly on the GPU compositor without triggering layout reflow?",
+          options: [
+            "transform and opacity",
+            "width and height",
+            "margin-left and padding-top",
+            "border-width and font-size"
+          ],
+          correctIndex: 0,
+          explanation: "Animating `transform` and `opacity` avoids layout and paint recalculations, delivering smooth 60fps transitions."
+        },
+        {
+          id: "q-fe-3-5",
+          prompt: "In a mobile-first CSS architecture, which media query pattern is standard?",
+          options: [
+            "Write base styles for mobile screens, then layer enhancements inside `@media (min-width: 768px)`.",
+            "Write desktop styles first, then override everything with `@media (max-width: 1400px)`.",
+            "Use separate HTML files for mobile and desktop.",
+            "Avoid media queries and use fixed 1200px widths."
+          ],
+          correctIndex: 0,
+          explanation: "Mobile-first starts with small-screen defaults and progressively enhances for larger viewports via `min-width` queries."
+        }
+      ]
+    ),
+
+    // Module 4: JavaScript Fundamentals
+    createModule(
+      "track-complete-frontend",
+      4,
+      "JavaScript Fundamentals",
+      "Master variables, control flow, functions, arrays/objects, closures, DOM manipulation, events, ES6+ syntax, Promises, async/await, Fetch API, and error handling.",
+      65,
+      [
+        {
+          type: "text",
+          heading: "Core Language Mechanics: Variables, Functions, Arrays, Objects & Closures",
+          body: "Modern JavaScript uses `const` by default (immutable binding) and `let` when reassignment is required — avoid `var` due to function-scoping hoisting quirks. Core data types include primitives (`string`, `number`, `boolean`, `null`, `undefined`, `symbol`) and reference types (`Object`, `Array`, `Function`).\\n\\nMaster control flow (`if/else`, `switch`, `for...of`, `while`) and **ES6+ features**: arrow functions, template literals, destructuring (`const { title, price } = course`), spread/rest (`...items`), optional chaining (`user?.profile?.name`), and immutable array methods (`.map()`, `.filter()`, `.reduce()`, `.find()`). A **closure** occurs when an inner function remembers variables from its outer lexical scope even after the outer function has returned — powering private state, event handlers, and React hooks."
+        },
+        {
+          type: "text",
+          heading: "DOM Manipulation, Event Delegation, Async/Await & Fetch API",
+          body: "JavaScript brings pages to life through the **DOM API**: select elements with `document.querySelector()`, update content safely using `.textContent` (avoid `innerHTML` with untrusted data to prevent **XSS**), toggle classes via `.classList.toggle()`, and attach listeners with `addEventListener()`. Use **event delegation** (one listener on a parent container checking `event.target.closest(...)`) to handle dynamic lists efficiently.\\n\\nFor network requests, **Promises** and **`async`/`await`** replace callback hell. Always wrap `await fetch(url)` inside `try { ... } catch (err) { ... }` AND check `if (!response.ok)` because `fetch()` only rejects on network failure, not on HTTP `404` or `500` responses!"
+        },
+        {
+          type: "callout",
+          calloutType: "warning",
+          title: "Fetch Does Not Reject on HTTP 404 or 500 Errors",
+          message: "A common beginner bug is assuming catch(err) catches 404/500 responses from fetch(). It does not! Always check if (!res.ok) throw new Error(\\`HTTP \${res.status}\\`) before calling res.json()."
+        },
+        {
+          type: "code",
+          language: "javascript",
+          filename: "async-fetch-and-dom.js",
+          explanation: "Production-pattern JavaScript demonstrating closures, ES6+ destructuring, safe DOM updates with textContent, event delegation, and async/await Fetch error handling.",
+          code: `// Closure example: isolated counter state
+function createAttemptTracker(maxAttempts = 3) {
+  let attempts = 0;
+  return () => {
+    attempts += 1;
+    return { attempts, remaining: Math.max(0, maxAttempts - attempts) };
+  };
+}
+
+// Async/Await + Fetch with strict HTTP status & error handling
+async function loadCourseCatalog(endpoint) {
+  const statusEl = document.querySelector("#catalog-status");
+  const listEl = document.querySelector("#course-list");
+
+  try {
+    statusEl.textContent = "Loading courses...";
+    const response = await fetch(endpoint);
+
+    if (!response.ok) {
+      throw new Error(\`Server returned HTTP \${response.status}\`);
+    }
+
+    const { tracks = [] } = await response.json();
+    listEl.replaceChildren(); // Clear safely without innerHTML
+
+    const fragment = document.createDocumentFragment();
+    for (const { id, title, priceINR } of tracks) {
+      const item = document.createElement("li");
+      item.dataset.trackId = id;
+      item.textContent = \`\${title} — ₹\${priceINR}\`;
+      fragment.appendChild(item);
+    }
+
+    listEl.appendChild(fragment);
+    statusEl.textContent = \`Loaded \${tracks.length} courses.\`;
+  } catch (error) {
+    console.error("Failed to load catalog:", error);
+    statusEl.textContent = "Unable to load courses. Please try again.";
+  }
+}
+
+// Event delegation on parent list
+document.querySelector("#course-list")?.addEventListener("click", (event) => {
+  const item = event.target.closest("li[data-track-id]");
+  if (!item) return;
+  console.log("Selected track:", item.dataset.trackId);
+});`
+        },
+        {
+          type: "diagram",
+          caption: "JavaScript Event Loop & Async Execution: Call Stack, Web APIs (fetch/DOM), Microtask Queue (Promises), and Callback Queue",
+          svgVariant: "agent-loop"
+        },
+        {
+          type: "keytakeaways",
+          items: [
+            "Prefer `const` and `let` over `var`; use `.map()`, `.filter()`, and `.reduce()` for clean data transforms.",
+            "Closures retain access to outer lexical variables after the outer function finishes.",
+            "Use `.textContent` instead of `.innerHTML` for user/API strings to prevent XSS vulnerabilities.",
+            "Event delegation attaches a single listener to a parent container rather than N listeners on dynamic items.",
+            "Always check `response.ok` after `await fetch()` and handle failures inside `try/catch`."
+          ]
+        }
+      ],
+      [
+        {
+          id: "q-fe-4-1",
+          prompt: "What happens if an API returns HTTP 404 when using `await fetch('/api/missing')` inside a `try/catch` block?",
+          options: [
+            "`fetch()` resolves normally with `response.ok === false` and `response.status === 404`; you must check `if (!response.ok)` manually.",
+            "`fetch()` automatically throws a TypeError into the `catch` block.",
+            "The browser reloads the entire page.",
+            "`response.json()` automatically returns an empty array."
+          ],
+          correctIndex: 0,
+          explanation: "The Fetch API only rejects on network/CORS failures; HTTP error statuses (4xx/5xx) resolve with `response.ok === false`."
+        },
+        {
+          id: "q-fe-4-2",
+          prompt: "Why should you use `.textContent` instead of `.innerHTML` when inserting user-provided text into the DOM?",
+          options: [
+            "`.textContent` treats input strictly as plain text, preventing Cross-Site Scripting (XSS) HTML/script injection.",
+            "`.textContent` translates text into JSON automatically.",
+            "`.innerHTML` only works inside `<head>` tags.",
+            "`.textContent` is required for CSS Flexbox to work."
+          ],
+          correctIndex: 0,
+          explanation: "Assigning untrusted strings to `innerHTML` can execute malicious HTML/JavaScript; `textContent` safely escapes text."
+        },
+        {
+          id: "q-fe-4-3",
+          prompt: "What is a JavaScript closure?",
+          options: [
+            "A function bundled with references to its surrounding lexical environment, allowing it to access outer variables after the outer function returns.",
+            "A syntax error caused by missing curly braces.",
+            "A method that closes the browser tab.",
+            "A synchronous blocking loop."
+          ],
+          correctIndex: 0,
+          explanation: "Closures preserve access to outer scope variables even after the outer execution context has popped off the call stack."
+        },
+        {
+          id: "q-fe-4-4",
+          prompt: "Which array method returns a new array containing only elements that pass a test function, without mutating the original array?",
+          options: [
+            "Array.prototype.filter()",
+            "Array.prototype.push()",
+            "Array.prototype.splice()",
+            "Array.prototype.sort()"
+          ],
+          correctIndex: 0,
+          explanation: "`.filter()` returns a brand-new array of matching elements without mutating the source array."
+        },
+        {
+          id: "q-fe-4-5",
+          prompt: "What is the main benefit of DOM event delegation?",
+          options: [
+            "Attaching one listener on a parent element handles events for many existing and dynamically added child elements with minimal memory overhead.",
+            "It prevents all default browser scrolling.",
+            "It disables event bubbling.",
+            "It executes event handlers on a remote server."
+          ],
+          correctIndex: 0,
+          explanation: "Event delegation leverages event bubbling so a single parent listener handles dynamic children cleanly."
+        }
+      ]
+    ),
+
+    // Module 5: Advanced Frontend Development
+    createModule(
+      "track-complete-frontend",
+      5,
+      "Advanced Frontend Development",
+      "Master Git/GitHub workflows, Browser DevTools profiling, REST API & JSON integration, Web Storage, robust form validation, performance optimization, accessibility, and SEO.",
+      55,
+      [
+        {
+          type: "text",
+          heading: "Git/GitHub, REST APIs, JSON & Web Storage",
+          body: "Professional frontend teams collaborate with **Git & GitHub**: create feature branches (`git checkout -b feat/course-filter`), stage atomic commits, push to origin, and open Pull Requests for code review. Never commit `.env` secrets or `node_modules` (enforce via `.gitignore`).\\n\\nWhen integrating **REST APIs**, data is exchanged as **JSON** (`JSON.stringify()` to serialize, `JSON.parse()` to deserialize inside `try/catch`). For client-side persistence, understand the difference between **`localStorage`** (persists across browser restarts, ideal for UI preferences/theme) and **`sessionStorage`** (cleared when the tab closes). Never store sensitive tokens or passwords in `localStorage` if `HttpOnly` cookies or server-verified sessions are available."
+        },
+        {
+          type: "text",
+          heading: "Form Validation, Performance Optimization, Accessibility & SEO",
+          body: "Production apps combine **client-side validation** (instant UX feedback via HTML5 constraints + custom regex/schema checks) with **server-side validation** (never trust client input alone).\\n\\nKey **Web Performance (Core Web Vitals)** optimizations include:\\n- **LCP (Largest Contentful Paint)**: Preload hero fonts/images and avoid render-blocking scripts.\\n- **INP (Interaction to Next Paint)**: Debounce search inputs and avoid heavy main-thread loops.\\n- **CLS (Cumulative Layout Shift)**: Always set explicit `width`/`height` or `aspect-ratio` on images and media.\\n\\nFinally, **Technical SEO** relies on unique `<title>` and `<meta name=\"description\">` tags, Open Graph tags (`og:title`, `og:image`), semantic heading order, `sitemap.xml`, `robots.txt`, and `JSON-LD` structured data."
+        },
+        {
+          type: "callout",
+          calloutType: "architecture",
+          title: "Never Rely Only on Client-Side Validation or Unverified Storage",
+          message: "Attackers can bypass browser form validation with curl or DevTools in seconds. Always validate, sanitize, and rate-limit every form submission on the server, and verify auth tokens server-side rather than trusting localStorage flags."
+        },
+        {
+          type: "code",
+          language: "javascript",
+          filename: "storage-debounce-validation.js",
+          explanation: "Reusable utilities for debouncing search inputs, safe JSON localStorage caching, and accessible form validation.",
+          code: `// 1. Debounce helper to improve INP and reduce redundant API calls
+export function debounce(fn, delayMs = 300) {
+  let timerId;
+  return (...args) => {
+    clearTimeout(timerId);
+    timerId = setTimeout(() => fn(...args), delayMs);
+  };
+}
+
+// 2. Safe JSON storage wrapper (handles private browsing / corrupted JSON)
+export const safeStorage = {
+  get(key, fallback = null) {
+    try {
+      const raw = window.localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch {
+      return fallback;
+    }
+  },
+  set(key, value) {
+    try {
+      window.localStorage.setItem(key, JSON.stringify(value));
+    } catch {
+      // Ignore quota exceeded errors gracefully
+    }
+  },
+};
+
+// 3. Client-side form field validation before API dispatch
+export function validateApplicationFields({ fullName, email, portfolioUrl }) {
+  const errors = {};
+  if (!fullName || fullName.trim().length < 2) {
+    errors.fullName = "Full name must be at least 2 characters.";
+  }
+  if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(email || "")) {
+    errors.email = "Please enter a valid email address.";
+  }
+  if (portfolioUrl && !/^https?:\\/\\//i.test(portfolioUrl)) {
+    errors.portfolioUrl = "URL must start with https:// or http://.";
+  }
+  return { isValid: Object.keys(errors).length === 0, errors };
+}`
+        },
+        {
+          type: "diagram",
+          caption: "Frontend Quality Pillars: Core Web Vitals (LCP, INP, CLS), Technical SEO, Accessibility, and Defense-in-Depth Validation",
+          svgVariant: "rag-pipeline"
+        },
+        {
+          type: "keytakeaways",
+          items: [
+            "Use feature branches and Pull Requests in Git/GitHub; keep secrets and build folders in `.gitignore`.",
+            "`localStorage` persists across browser restarts, while `sessionStorage` is scoped to a single tab session.",
+            "Debounce high-frequency events (search, resize) to protect Interaction to Next Paint (INP).",
+            "Reserve explicit image dimensions (`width`/`height`) to eliminate Cumulative Layout Shift (CLS).",
+            "Combine semantic HTML, unique meta descriptions, Open Graph tags, and `sitemap.xml` for strong SEO."
+          ]
+        }
+      ],
+      [
+        {
+          id: "q-fe-5-1",
+          prompt: "What is the key difference between `localStorage` and `sessionStorage`?",
+          options: [
+            "`localStorage` persists across browser restarts until cleared; `sessionStorage` is cleared when the browser tab/session closes.",
+            "`sessionStorage` is encrypted by the server while `localStorage` is public.",
+            "`localStorage` can store 10 GB of video files.",
+            "There is no difference; they are aliases."
+          ],
+          correctIndex: 0,
+          explanation: "`localStorage` persists across sessions for the same origin, whereas `sessionStorage` lasts only for the lifetime of the tab."
+        },
+        {
+          id: "q-fe-5-2",
+          prompt: "Which Core Web Vital measures visual stability (preventing unexpected layout jumps as images or ads load)?",
+          options: [
+            "CLS (Cumulative Layout Shift)",
+            "DNS (Domain Name System)",
+            "CORS (Cross-Origin Resource Sharing)",
+            "SSR (Server-Side Rendering)"
+          ],
+          correctIndex: 0,
+          explanation: "CLS measures unexpected layout shifts; setting explicit `width`/`height` or `aspect-ratio` prevents them."
+        },
+        {
+          id: "q-fe-5-3",
+          prompt: "Why do frontend engineers debounce a search input that triggers an API call?",
+          options: [
+            "To wait until the user pauses typing before sending a request, avoiding unnecessary network traffic and UI lag.",
+            "To encrypt the search query with SHA-256.",
+            "To force the API to return XML instead of JSON.",
+            "To bypass HTTP rate limiting."
+          ],
+          correctIndex: 0,
+          explanation: "Debouncing delays execution until a quiet window passes, dramatically reducing redundant API calls."
+        },
+        {
+          id: "q-fe-5-4",
+          prompt: "What happens if `JSON.parse()` receives malformed JSON outside a `try/catch` block?",
+          options: [
+            "It throws a `SyntaxError` that can crash your script execution.",
+            "It silently returns `null`.",
+            "It automatically repairs the JSON.",
+            "It converts the string into an HTML element."
+          ],
+          correctIndex: 0,
+          explanation: "Always wrap `JSON.parse()` in `try/catch` when parsing untrusted or cached strings."
+        },
+        {
+          id: "q-fe-5-5",
+          prompt: "Why is client-side form validation insufficient on its own for security?",
+          options: [
+            "Users or bots can disable JavaScript or send direct HTTP requests via curl/Postman, bypassing browser checks.",
+            "HTML5 validation only works in Safari.",
+            "Client-side validation slows down CSS Grid.",
+            "Browsers ignore `required` attributes on HTTPS sites."
+          ],
+          correctIndex: 0,
+          explanation: "Client-side validation improves UX, while server-side validation enforces real security and data integrity."
+        }
+      ]
+    ),
+
+    // Module 6: React.js
+    createModule(
+      "track-complete-frontend",
+      6,
+      "React.js",
+      "Master React components, JSX, props vs state, Hooks (useState, useEffect, useMemo, useCallback), conditional rendering, lists & keys, React Router, Context API, and performance optimization.",
+      65,
+      [
+        {
+          type: "text",
+          heading: "Components, JSX, Props, State & Core React Hooks",
+          body: "**React** builds UIs from composable, declarative **components** written with **JSX** (JavaScript XML). Data flows top-down via immutable **props**, while component-local **state** (`useState`) triggers predictable re-renders when updated.\\n\\nKey **React Hooks** every developer must master:\\n1. **`useState`**: Stores local state; always update arrays/objects immutably (`setItems(prev => [...prev, newItem])`).\\n2. **`useEffect`**: Synchronizes components with external systems (API fetches, subscriptions, timers) and returns a cleanup function (`return () => controller.abort()`) to prevent memory leaks and race conditions.\\n3. **`useRef`**: Holds mutable references across renders without triggering re-renders (DOM focus, timers).\\n4. **`useContext`**: Consumes shared global state (auth session, theme, cart) from a **Context API** provider without prop-drilling."
+        },
+        {
+          type: "text",
+          heading: "Lists & Keys, Conditional Rendering, Routing & Performance Optimization",
+          body: "When rendering arrays (`items.map(item => <Card key={item.id} ... />)`), always provide a **stable, unique `key`** (like `item.id`) — never use array `index` for lists that can reorder, insert, or delete items, or React will mix up DOM state.\\n\\nUse **conditional rendering** (`isLoading ? <Spinner /> : <Content />` or `error && <Alert />`) to handle loading, empty, and error states gracefully. For multi-page navigation in SPAs, **React Router** (`<BrowserRouter>`, `<Routes>`, `<Route>`, `<Link>`, `useParams`, `useNavigate`) maps URLs to views without full page reloads (and in Next.js, the file-based App Router handles this natively). Optimize performance with `React.memo`, `useMemo` (expensive derived calculations), `useCallback` (stable handler references), and code splitting via `React.lazy` + `<Suspense>`."
+        },
+        {
+          type: "callout",
+          calloutType: "pro-tip",
+          title: "Always Clean Up Async Effects with AbortController",
+          message: "If a user navigates away or changes a filter mid-fetch, an uncancelled fetch can resolve late and overwrite newer state. Pass an AbortController signal to fetch() and call controller.abort() in the useEffect cleanup function."
+        },
+        {
+          type: "code",
+          language: "tsx",
+          filename: "CourseExplorerWidget.tsx",
+          explanation: "A clean React component demonstrating Context API consumption, useState, useEffect with AbortController cleanup, useMemo filtering, conditional rendering, and stable keys.",
+          code: `import React, { createContext, useContext, useEffect, useMemo, useState } from "react";
+
+interface Course {
+  id: string;
+  title: string;
+  level: "Beginner" | "Intermediate" | "Advanced";
+}
+
+const ThemeContext = createContext<"light" | "academic">("academic");
+
+export function CourseExplorerWidget() {
+  const theme = useContext(ThemeContext);
+  const [courses, setCourses] = useState<Course[]>([]);
+  const [query, setQuery] = useState("");
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    async function fetchCourses() {
+      try {
+        setLoading(true);
+        const res = await fetch("/api/courses", { signal: controller.signal });
+        if (!res.ok) throw new Error(\`HTTP \${res.status}\`);
+        const data = await res.json();
+        setCourses(data.courses ?? []);
+      } catch (err) {
+        if ((err as Error).name !== "AbortError") {
+          setError("Failed to load courses.");
+        }
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    fetchCourses();
+    return () => controller.abort();
+  }, []);
+
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return courses.filter((c) => c.title.toLowerCase().includes(q));
+  }, [courses, query]);
+
+  if (loading) return <p role="status">Loading React curriculum...</p>;
+  if (error) return <p role="alert">{error}</p>;
+
+  return (
+    <section data-theme={theme}>
+      <input
+        type="search"
+        value={query}
+        onChange={(e) => setQuery(e.target.value)}
+        placeholder="Filter courses..."
+        aria-label="Filter courses"
+      />
+      {filtered.length === 0 ? (
+        <p>No matching courses found.</p>
+      ) : (
+        <ul>
+          {filtered.map((course) => (
+            <li key={course.id}>
+              <strong>{course.title}</strong> ({course.level})
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  );
+}`
+        },
+        {
+          type: "diagram",
+          caption: "React Data & Render Lifecycle: Context Provider, Props/State Updates, Virtual DOM Reconciliation, and Hook Effects",
+          svgVariant: "llm-orchestrator"
+        },
+        {
+          type: "keytakeaways",
+          items: [
+            "Props flow downward and are read-only; state is owned locally and updated via setter functions.",
+            "Always supply stable unique IDs as `key` props in `.map()` lists so reconciliation stays accurate.",
+            "Return cleanup functions (`controller.abort()`, `clearInterval`) from `useEffect` to prevent leaks.",
+            "Use React Context API for cross-cutting state (auth, theme) and keep high-frequency state local.",
+            "Measure before optimizing: reach for `useMemo`, `useCallback`, and `React.lazy` when profiling shows real bottlenecks."
+          ]
+        }
+      ],
+      [
+        {
+          id: "q-fe-6-1",
+          prompt: "Why should you avoid using the array index as a `key` in a dynamic React list that supports sorting or deletion?",
+          options: [
+            "Indices shift when items are reordered or deleted, causing React to reuse the wrong DOM nodes and corrupt component state.",
+            "React throws a syntax error if numbers are passed as keys.",
+            "Array indices disable CSS Flexbox.",
+            "Using an ID key makes the network request slower."
+          ],
+          correctIndex: 0,
+          explanation: "React tracks element identity across renders via `key`; shifting indices misalign state and inputs."
+        },
+        {
+          id: "q-fe-6-2",
+          prompt: "What is the purpose of the cleanup function returned from `useEffect`?",
+          options: [
+            "It cancels pending subscriptions, timers, or AbortControllers before the effect re-runs or the component unmounts.",
+            "It clears browser cookies on every render.",
+            "It deletes unused CSS classes.",
+            "It resets `useState` back to `null`."
+          ],
+          correctIndex: 0,
+          explanation: "Cleanup functions prevent memory leaks and stale async updates when components unmount or dependencies change."
+        },
+        {
+          id: "q-fe-6-3",
+          prompt: "What problem does the React Context API solve?",
+          options: [
+            "Sharing global/tree-wide state (such as auth user or theme) across deeply nested components without prop-drilling through every intermediate layer.",
+            "Replacing PostgreSQL databases.",
+            "Compiling JSX into Python.",
+            "Eliminating the need for HTML."
+          ],
+          correctIndex: 0,
+          explanation: "Context passes values directly from a Provider to any descendant consumer via `useContext`."
+        },
+        {
+          id: "q-fe-6-4",
+          prompt: "What happens if you mutate a React state array directly (e.g. `items.push(x); setItems(items);`)?",
+          options: [
+            "React's `Object.is` reference check sees the same array reference and may skip re-rendering the component.",
+            "React automatically deep-clones the array.",
+            "The browser reloads the page.",
+            "TypeScript converts the array into a Set."
+          ],
+          correctIndex: 0,
+          explanation: "Always pass a new array/object reference (e.g. `[...items, x]`) so React detects the state change."
+        },
+        {
+          id: "q-fe-6-5",
+          prompt: "When does `useMemo(() => compute(a, b), [a, b])` recompute its memoized value?",
+          options: [
+            "Only when `a` or `b` changes between renders.",
+            "Every 100 milliseconds in the background.",
+            "Only when the user refreshes the browser.",
+            "Never after the initial mount, even if `a` changes."
+          ],
+          correctIndex: 0,
+          explanation: "`useMemo` caches the derived value and recomputes it only when a dependency in `[a, b]` changes."
+        }
+      ]
+    ),
+
+    // Module 7: Professional Development Workflow
+    createModule(
+      "track-complete-frontend",
+      7,
+      "Professional Development Workflow",
+      "Adopt clean code principles, systematic debugging, scalable folder architecture, reusable UI components, Git branching workflows, and production deployment on Vercel or Netlify.",
+      50,
+      [
+        {
+          type: "text",
+          heading: "Clean Code, Scalable Project Architecture & Reusable Components",
+          body: "Writing code that works on your laptop is only half the job — production engineering requires **maintainability**. Follow **Clean Code principles**: keep functions small and single-purpose, use descriptive variable names (`isEnrolled` instead of `flag`), extract duplicated logic into shared helpers (`lib/`), and prefer early returns over deeply nested `if` blocks.\\n\\nOrganize frontend repositories cleanly: `app/` (routes & layouts), `components/` (reusable UI primitives like `Button`, `Modal`, `CodeBlock`), `context/` (shared providers), `data/` (typed schemas & constants), and `lib/` (API clients, formatters, validators). Design **reusable components** with clear TypeScript props, sensible defaults, and composition (`children`) rather than copying and pasting markup across pages."
+        },
+        {
+          type: "text",
+          heading: "Debugging, Git Branching & Deploying to Vercel or Netlify",
+          body: "Effective **debugging** is hypothesis-driven: reproduce the bug consistently, inspect network/console logs, set breakpoints in Chrome DevTools (`Sources` tab), and isolate state transitions. Before merging code, run type checks (`npx tsc --noEmit`), linters (`npm run lint`), and production builds (`npm run build`).\\n\\nIn team **Git branching** (GitHub Flow), `main` is always deployable. Engineers branch off `main` (`feat/...`, `fix/...`), open Pull Requests with concise descriptions, pass CI checks, and squash-merge. Platforms like **Vercel** and **Netlify** connect directly to your GitHub repo: every PR gets an automatic **Preview Deployment URL**, while merging to `main` triggers an atomic zero-downtime production release with managed HTTPS and environment variables (`NEXT_PUBLIC_*` vs server-only secrets)."
+        },
+        {
+          type: "callout",
+          calloutType: "warning",
+          title: "Never Prefix Private Secrets with NEXT_PUBLIC_ or VITE_",
+          message: "Environment variables prefixed with NEXT_PUBLIC_ (Next.js) or VITE_ (Vite) are bundled directly into client-side JavaScript visible to every visitor. Keep database service-role keys, payment secrets, and Turnstile secret keys strictly server-side without public prefixes."
+        },
+        {
+          type: "code",
+          language: "json",
+          filename: "package.json",
+          explanation: "Standard production scripts and workflow checks run before deploying a React/Next.js frontend application to Vercel or Netlify.",
+          code: `{
+  "name": "eduvoxpro-frontend-app",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "typecheck": "tsc --noEmit",
+    "lint": "next lint",
+    "build": "next build",
+    "start": "next start",
+    "verify": "npm run typecheck && npm run lint && npm run build"
+  }
+}`
+        },
+        {
+          type: "diagram",
+          caption: "Production Frontend Delivery Pipeline: Feature Branch -> PR Preview Build (Vercel/Netlify) -> Typecheck/Lint -> Main Production Release",
+          svgVariant: "agent-loop"
+        },
+        {
+          type: "keytakeaways",
+          items: [
+            "Keep components small, typed, and composable; extract shared utilities into `lib/` to avoid duplication.",
+            "Use early returns, meaningful names, and strict TypeScript (`tsc --noEmit`) to catch bugs before runtime.",
+            "Follow GitHub Flow: `main` stays production-ready while features are reviewed via Pull Requests.",
+            "Separate client-safe `NEXT_PUBLIC_*` variables from private server-only secrets before deploying.",
+            "Leverage Vercel/Netlify Preview Deployments to test responsive UI and APIs before merging to production."
+          ]
+        }
+      ],
+      [
+        {
+          id: "q-fe-7-1",
+          prompt: "What happens if you name a secret API key `NEXT_PUBLIC_SECRET_KEY` in a Next.js project?",
+          options: [
+            "It gets inlined into the public client JavaScript bundle, exposing the secret to anyone inspecting the browser.",
+            "Next.js automatically encrypts it with AES-256 in the browser.",
+            "It can only be accessed by PostgreSQL.",
+            "Vercel blocks the build automatically."
+          ],
+          correctIndex: 0,
+          explanation: "Variables prefixed with `NEXT_PUBLIC_` are exposed to browser bundles; private secrets must omit `NEXT_PUBLIC_`."
+        },
+        {
+          id: "q-fe-7-2",
+          prompt: "What is the purpose of running `npx tsc --noEmit` before deploying?",
+          options: [
+            "It checks the entire TypeScript codebase for type errors without generating output files.",
+            "It deletes unused CSS classes.",
+            "It minifies PNG images.",
+            "It restarts the Supabase database."
+          ],
+          correctIndex: 0,
+          explanation: "`tsc --noEmit` performs a full static type check across all files to catch type mismatches early."
+        },
+        {
+          id: "q-fe-7-3",
+          prompt: "In GitHub Flow, what is the role of Preview Deployments on Vercel or Netlify?",
+          options: [
+            "Every Pull Request gets an isolated live URL so reviewers can test UI, responsiveness, and builds before merging to `main`.",
+            "They permanently overwrite the live production site on every commit.",
+            "They disable Git branching.",
+            "They run only on localhost."
+          ],
+          correctIndex: 0,
+          explanation: "Preview deployments build each PR branch independently, letting teams verify changes safely before merging."
+        },
+        {
+          id: "q-fe-7-4",
+          prompt: "Why should reusable UI components accept `children` and clear TypeScript props instead of duplicating JSX across pages?",
+          options: [
+            "It enforces consistent design, reduces bugs, and allows fixing or updating UI behavior in one central place.",
+            "It reduces the number of HTML tags allowed by browsers.",
+            "It prevents React from using the Virtual DOM.",
+            "It is required for `localStorage` to work."
+          ],
+          correctIndex: 0,
+          explanation: "Reusable, composable components eliminate duplicated markup and make design systems maintainable."
+        },
+        {
+          id: "q-fe-7-5",
+          prompt: "Which debugging technique is most effective for inspecting variable values at an exact line of execution in the browser?",
+          options: [
+            "Setting a breakpoint in the browser DevTools `Sources` panel and stepping through execution.",
+            "Deleting CSS files one by one.",
+            "Guessing and redeploying to production repeatedly.",
+            "Clearing browser history."
+          ],
+          correctIndex: 0,
+          explanation: "Breakpoints in DevTools Sources pause execution so you can inspect call stacks, closures, and exact variable state."
+        }
+      ]
+    ),
+
+    // Module 8: Real-World Projects
+    createModule(
+      "track-complete-frontend",
+      8,
+      "Real-World Projects",
+      "Build 6 portfolio-grade frontend projects: Personal Portfolio, Responsive Landing Page, Weather App (API), Task Manager, E-commerce Frontend, and a Complete React.js Application.",
+      75,
+      [
+        {
+          type: "text",
+          heading: "Project Blueprints 1–3: Portfolio, Responsive Landing Page & Weather API App",
+          body: "True mastery comes from shipping real applications. In this module, you architect and build six progressive projects:\\n\\n1. **Personal Portfolio Website**: Semantic HTML5 landmarks, responsive CSS Grid project showcase, accessible contact form with client-side validation, and smooth mobile navigation.\\n2. **Responsive Landing Page**: Mobile-first hero section, CSS custom property design tokens, responsive pricing/feature cards, and Lighthouse 95+ performance.\\n3. **Weather Application (Live API)**: Async `fetch()` integration with a weather REST API, debounced city search, loading/error states, unit toggle (°C / °F), and `localStorage` recent-cities history."
+        },
+        {
+          type: "text",
+          heading: "Project Blueprints 4–6: Task Manager, E-commerce Frontend & Full React App",
+          body: "Level up to stateful, multi-view React architectures:\\n\\n4. **Task Management Application**: CRUD operations (create, edit, complete, delete), priority filters, `localStorage` persistence, and keyboard-accessible controls.\\n5. **E-commerce Frontend**: Product catalog with category/price filtering, dynamic product detail routes, persistent shopping cart managed via **React Context API**, quantity controls, and subtotal calculation.\\n6. **Complete React.js Application**: Combines routing, Context-based auth/state, API data fetching with `AbortController`, reusable UI primitives, error boundaries, and production deployment on Vercel."
+        },
+        {
+          type: "callout",
+          calloutType: "pro-tip",
+          title: "Portfolio Tip: Always Ship Live Demos + Clean READMEs",
+          message: "Recruiters and hiring leads rarely read raw zip files. Deploy every project to Vercel or Netlify, include a crisp README with screenshots, architecture notes, and setup commands, and verify mobile responsiveness at 375px width."
+        },
+        {
+          type: "code",
+          language: "tsx",
+          filename: "CartContextAndTaskReducer.tsx",
+          explanation: "Core state architecture for the E-commerce Frontend & Task Manager projects using React Context + useReducer for predictable state transitions.",
+          code: `import React, { createContext, useContext, useReducer } from "react";
+
+export interface CartItem {
+  id: string;
+  title: string;
+  priceINR: number;
+  quantity: number;
+}
+
+type CartAction =
+  | { type: "ADD_ITEM"; item: Omit<CartItem, "quantity"> }
+  | { type: "REMOVE_ITEM"; id: string }
+  | { type: "CLEAR_CART" };
+
+function cartReducer(state: CartItem[], action: CartAction): CartItem[] {
+  switch (action.type) {
+    case "ADD_ITEM": {
+      const existing = state.find((i) => i.id === action.item.id);
+      if (existing) {
+        return state.map((i) =>
+          i.id === action.item.id ? { ...i, quantity: i.quantity + 1 } : i
+        );
+      }
+      return [...state, { ...action.item, quantity: 1 }];
+    }
+    case "REMOVE_ITEM":
+      return state.filter((i) => i.id !== action.id);
+    case "CLEAR_CART":
+      return [];
+    default:
+      return state;
+  }
+}
+
+const CartContext = createContext<{
+  items: CartItem[];
+  totalINR: number;
+  dispatch: React.Dispatch<CartAction>;
+} | null>(null);
+
+export function CartProvider({ children }: { children: React.ReactNode }) {
+  const [items, dispatch] = useReducer(cartReducer, []);
+  const totalINR = items.reduce((sum, item) => sum + item.priceINR * item.quantity, 0);
+
+  return (
+    <CartContext.Provider value={{ items, totalINR, dispatch }}>
+      {children}
+    </CartContext.Provider>
+  );
+}
+
+export function useCart() {
+  const ctx = useContext(CartContext);
+  if (!ctx) throw new Error("useCart must be used inside CartProvider");
+  return ctx;
+}`
+        },
+        {
+          type: "diagram",
+          caption: "Full React Application Architecture: Router Views -> Context/Reducer State -> API Layer -> Reusable UI Components",
+          svgVariant: "microservices"
+        },
+        {
+          type: "keytakeaways",
+          items: [
+            "Every real-world app must handle 4 UI states explicitly: loading, empty, error, and populated.",
+            "Use `useReducer` + Context API for structured multi-action flows like e-commerce carts or task boards.",
+            "Persist non-sensitive user preferences (recent searches, tasks) safely in `localStorage`.",
+            "Verify every project on mobile (375px), tablet (768px), and desktop (1280px+) before deploying.",
+            "Deploy live demos to Vercel or Netlify and document architecture decisions in your GitHub README."
+          ]
+        }
+      ],
+      [
+        {
+          id: "q-fe-8-1",
+          prompt: "In an E-commerce Frontend, why is `useReducer` paired with React Context often preferred over multiple separate `useState` calls for a shopping cart?",
+          options: [
+            "It centralizes related actions (ADD_ITEM, REMOVE_ITEM, CLEAR_CART) into a pure, predictable state transition function.",
+            "It automatically processes credit card payments.",
+            "It bypasses browser CORS restrictions.",
+            "It stores cart items in CSS variables."
+          ],
+          correctIndex: 0,
+          explanation: "`useReducer` keeps complex multi-action state transitions testable, predictable, and clean."
+        },
+        {
+          id: "q-fe-8-2",
+          prompt: "What four UI states should a Weather API or E-commerce product page always handle cleanly?",
+          options: [
+            "Loading, Empty, Error, and Success (Populated)",
+            "Hover, Active, Visited, and Print",
+            "Draft, Staging, DNS, and TLS",
+            "GET, POST, PUT, and DELETE"
+          ],
+          correctIndex: 0,
+          explanation: "Handling loading, empty, error, and populated states ensures resilient user experience under real network conditions."
+        },
+        {
+          id: "q-fe-8-3",
+          prompt: "When building a Weather App with a live search bar, what prevents firing an API request on every single keystroke?",
+          options: [
+            "Debouncing the search input (e.g. 300ms delay) and cancelling in-flight requests with AbortController.",
+            "Wrapping the input in a `<table>` tag.",
+            "Using `sessionStorage.clear()` on every keypress.",
+            "Disabling JavaScript strict mode."
+          ],
+          correctIndex: 0,
+          explanation: "Debouncing + AbortController prevents wasted API quota and race-condition stale results."
+        },
+        {
+          id: "q-fe-8-4",
+          prompt: "In a Task Management Application, how should you delete a task from React state?",
+          options: [
+            "`setTasks(prev => prev.filter(task => task.id !== targetId))`",
+            "`delete tasks[0]; setTasks(tasks);`",
+            "`tasks.splice(0, 1);` without calling `setTasks`",
+            "`window.location.reload()`"
+          ],
+          correctIndex: 0,
+          explanation: "Using `.filter()` creates a new immutable array reference so React re-renders cleanly."
+        },
+        {
+          id: "q-fe-8-5",
+          prompt: "What makes a Personal Portfolio Website stand out to engineering hiring managers?",
+          options: [
+            "Live deployed links, clean semantic/responsive UI, Lighthouse performance, and GitHub READMEs explaining technical trade-offs.",
+            "Auto-playing background music.",
+            "Hiding all source code in private repositories.",
+            "Using 10 different fonts on one page."
+          ],
+          correctIndex: 0,
+          explanation: "Live demos, clean codebases, and clear architecture write-ups demonstrate real engineering maturity."
+        }
+      ]
+    ),
+
+    // Module 9: Final Assessment and Career Preparation
+    createModule(
+      "track-complete-frontend",
+      9,
+      "Final Assessment and Career Preparation",
+      "Consolidate mastery across HTML, CSS, JavaScript, and React, tackle frontend coding challenges and capstone guidelines, and prepare for technical interviews.",
+      60,
+      [
+        {
+          type: "text",
+          heading: "Capstone Review, Coding Challenges & Practical Assignments",
+          body: "Before earning your **Complete Frontend Web Development** certificate, review how all pieces connect in production:\\n\\n- **Capstone Checklist**: Semantic HTML5 landmarks, WCAG AA keyboard & screen-reader accessibility, mobile-first CSS Grid/Flexbox with zero horizontal overflow, clean TypeScript/JavaScript with error handling, React state/routing, and live deployment.\\n- **Common Frontend Coding Challenges**: Expect live-coding prompts such as building a debounced search autocomplete, a responsive modal with Escape-key & focus trap, an infinite-scroll or paginated table, or implementing `Array.prototype.map` / `debounce` from scratch."
+        },
+        {
+          type: "text",
+          heading: "Frontend Developer Interview Preparation & Core Questions",
+          body: "Technical interviews test both practical UI building and conceptual depth. Be ready to answer these high-frequency questions clearly:\\n\\n1. **Browser & Networking**: Explain what happens from typing a URL to first paint (DNS, TCP/TLS, HTTP, DOM/CSSOM, Render Tree).\\n2. **CSS**: Explain the Box Model, specificity, Flexbox vs Grid, and how to prevent layout shifts (CLS).\\n3. **JavaScript**: Explain closures, `this` binding, the Event Loop (microtasks vs macrotasks), `==` vs `===`, and `Promise.all` vs `Promise.allSettled`.\\n4. **React**: Explain why `key` matters, how `useEffect` dependencies and cleanups work, controlled vs uncontrolled inputs, and how to avoid unnecessary re-renders.\\n5. **Security & Performance**: Explain XSS prevention, CSRF basics, why server-side validation is mandatory, and Core Web Vitals (LCP, INP, CLS)."
+        },
+        {
+          type: "callout",
+          calloutType: "architecture",
+          title: "How to Structure Answers in Technical Interviews",
+          message: "Use the 3-step structure: (1) Give a crisp 1-sentence definition, (2) Explain a concrete real-world example or trade-off, and (3) Mention edge cases (accessibility, error handling, or performance)."
+        },
+        {
+          type: "code",
+          language: "javascript",
+          filename: "interview-coding-challenges.js",
+          explanation: "Classic frontend interview coding challenges: implementing debounce, flattening nested arrays, and running concurrent API calls safely with Promise.allSettled.",
+          code: `// Challenge 1: Implement debounce from scratch
+function myDebounce(fn, waitMs) {
+  let timeoutId = null;
+  return function (...args) {
+    clearTimeout(timeoutId);
+    timeoutId = setTimeout(() => {
+      fn.apply(this, args);
+    }, waitMs);
+  };
+}
+
+// Challenge 2: Resilient multi-endpoint fetch (partial failures allowed)
+async function fetchDashboardWidgets(urls) {
+  const results = await Promise.allSettled(
+    urls.map(async (url) => {
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(\`HTTP \${res.status}\`);
+      return res.json();
+    })
+  );
+
+  return results.map((result, idx) =>
+    result.status === "fulfilled"
+      ? { url: urls[idx], ok: true, data: result.value }
+      : { url: urls[idx], ok: false, error: result.reason?.message }
+  );
+}`
+        },
+        {
+          type: "diagram",
+          caption: "Career Readiness Roadmap: Fundamentals -> React & Workflows -> 6 Deployed Projects -> Capstone & Interview Mastery -> Verified Certificate",
+          svgVariant: "llm-orchestrator"
+        },
+        {
+          type: "keytakeaways",
+          items: [
+            "Understand JavaScript's Event Loop: microtasks (Promises) run before the next macrotask (setTimeout).",
+            "Use `Promise.allSettled()` when you want partial results even if one API request fails.",
+            "Be ready to build accessible, keyboard-friendly UI components live without relying on heavy libraries.",
+            "Submit your Capstone Assignment below and pass the Final Assessment (≥80%) to earn your EduVoxPro certificate.",
+            "You can verify and share your certificate ID directly on LinkedIn and your portfolio."
+          ]
+        }
+      ],
+      [
+        {
+          id: "q-fe-9-1",
+          prompt: "In the JavaScript Event Loop, which executes first after the synchronous Call Stack clears?",
+          options: [
+            "Microtasks (such as resolved Promise `.then` / `await` continuations) before macrotasks like `setTimeout(..., 0)`.",
+            "`setTimeout(..., 0)` callbacks always run before Promises.",
+            "CSS animations pause the Event Loop.",
+            "Macrotasks always preempt synchronous code."
+          ],
+          correctIndex: 0,
+          explanation: "The Event Loop drains the entire Microtask Queue (Promises) after each task before picking the next Macrotask."
+        },
+        {
+          id: "q-fe-9-2",
+          prompt: "When fetching 3 independent dashboard widgets, why is `Promise.allSettled()` often safer than `Promise.all()`?",
+          options: [
+            "`Promise.allSettled()` waits for all promises and reports each fulfilled/rejected outcome, whereas `Promise.all()` rejects immediately if any single request fails.",
+            "`Promise.allSettled()` skips HTTP status checks.",
+            "`Promise.all()` only accepts 2 promises.",
+            "`Promise.allSettled()` caches responses in `localStorage`."
+          ],
+          correctIndex: 0,
+          explanation: "`Promise.allSettled()` lets your UI render the 2 widgets that succeeded while showing a fallback for the 1 that failed."
+        },
+        {
+          id: "q-fe-9-3",
+          prompt: "What is the difference between a controlled and an uncontrolled input in React?",
+          options: [
+            "A controlled input's value is driven by React state (`value` + `onChange`); an uncontrolled input stores its own state in the DOM (often read via `useRef`).",
+            "Controlled inputs cannot be typed into.",
+            "Uncontrolled inputs are deprecated in React 18.",
+            "Controlled inputs bypass HTML `<form>` tags."
+          ],
+          correctIndex: 0,
+          explanation: "Controlled inputs keep React state as the single source of truth; uncontrolled inputs rely on DOM state."
+        },
+        {
+          id: "q-fe-9-4",
+          prompt: "Which combination best protects a public frontend form against XSS and automated bot spam?",
+          options: [
+            "Safe text rendering (no raw `innerHTML`), server-side input sanitization/validation, rate limiting, and Cloudflare Turnstile verification.",
+            "Using `placeholder` attributes on inputs.",
+            "Disabling CSS hover states.",
+            "Storing form inputs in `sessionStorage`."
+          ],
+          correctIndex: 0,
+          explanation: "Defense-in-depth combines safe DOM rendering, server validation, rate limiting, and bot verification."
+        },
+        {
+          id: "q-fe-9-5",
+          prompt: "What happens when you complete all 9 modules in the Complete Frontend Web Development track with ≥80% on each mastery check?",
+          options: [
+            "EduVoxPro automatically generates your verifiable Frontend Web Developer certificate with a unique Verification ID persisted in Supabase.",
+            "Your progress is reset to Module 1.",
+            "You must re-enroll and pay again.",
+            "Only Module 1 is marked complete."
+          ],
+          correctIndex: 0,
+          explanation: "Completing all 9 modules with ≥80% unlocks your verifiable certificate on `/certificate/[certificateId]` and in your Dashboard."
         }
       ]
     )

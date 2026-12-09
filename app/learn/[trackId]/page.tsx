@@ -15,6 +15,7 @@ import { CodeBlock } from "@/components/CodeBlock";
 import { Callout } from "@/components/Callout";
 import { ArchitectureDiagram } from "@/components/ArchitectureDiagram";
 import { QuizModule } from "@/components/QuizModule";
+import { ModulePracticePanel } from "@/components/ModulePracticePanel";
 import { formatINR } from "@/lib/utils";
 import { 
   CheckCircle2, 
@@ -43,6 +44,7 @@ const searchParams = useSearchParams();
   const { user, isAuthLoading, openAuthModal } = useAuth();
   const {
     isLoading: isDataLoading,
+    progress: allProgress,
     isEnrolled,
     enrollTrack,
     isModuleUnlocked,
@@ -56,8 +58,32 @@ const searchParams = useSearchParams();
   const trackModules = track ? (MODULES[track.slug] || []) : [];
 
   const [activeModuleIndex, setActiveModuleIndex] = useState(0);
+  const [hasResumedModule, setHasResumedModule] = useState(false);
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
   const [enrolling, setEnrolling] = useState(false);
+
+  // Resume from last active module once user progress loads
+  useEffect(() => {
+    if (!track || hasResumedModule || trackModules.length === 0) return;
+    const trackProg = allProgress[track.id];
+    if (!trackProg) return;
+    if (trackProg.lastActiveModuleId) {
+      const idx = trackModules.findIndex((m) => m.id === trackProg.lastActiveModuleId);
+      if (idx >= 0) {
+        setActiveModuleIndex(idx);
+        setHasResumedModule(true);
+        return;
+      }
+    }
+    const unlockedIds = trackProg.unlockedModuleIds || [];
+    if (unlockedIds.length > 0) {
+      const lastUnlockedIdx = trackModules.reduce((best, mod, idx) => {
+        return unlockedIds.includes(mod.id) ? idx : best;
+      }, 0);
+      setActiveModuleIndex(lastUnlockedIdx);
+      setHasResumedModule(true);
+    }
+  }, [track, allProgress, trackModules, hasResumedModule]);
 
   useEffect(() => {
     if (!track || !user) return;
@@ -186,14 +212,60 @@ const searchParams = useSearchParams();
             </p>
           </div>
 
-          <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 max-w-md mx-auto grid grid-cols-2 gap-3 text-xs text-slate-700">
+          <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 max-w-2xl mx-auto grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs text-slate-700">
             <div>
               <span className="text-slate-500 block font-mono">Curriculum</span>
-              <strong className="text-slate-900 text-sm font-mono">{track.modulesCount} Core Modules</strong>
+              <strong className="text-slate-900 text-sm font-mono">{track.modulesCount} Modules</strong>
             </div>
             <div>
-              <span className="text-slate-500 block font-mono">Est. Time</span>
+              <span className="text-slate-500 block font-mono">Duration</span>
               <strong className="text-slate-900 text-sm font-mono">{track.estimatedHours}+ Hours</strong>
+            </div>
+            <div>
+              <span className="text-slate-500 block font-mono">Level</span>
+              <strong className="text-slate-900 text-sm font-mono">{track.difficulty}</strong>
+            </div>
+            <div>
+              <span className="text-slate-500 block font-mono">Instructor</span>
+              <strong className="text-slate-900 text-sm font-mono">EduVoxPro Faculty</strong>
+            </div>
+          </div>
+
+          {/* Learning Outcomes & Curriculum Overview */}
+          <div className="text-left max-w-2xl mx-auto space-y-6 pt-2">
+            <div className="p-5 rounded-2xl border border-slate-200 bg-slate-50/70 space-y-3">
+              <h2 className="text-xs font-mono uppercase tracking-wider text-accent-indigo font-bold">
+                What You Will Master (Learning Outcomes)
+              </h2>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                {track.skillsCovered.map((skill, idx) => (
+                  <div key={idx} className="flex items-start gap-2 text-xs text-slate-700">
+                    <CheckCircle2 className="w-4 h-4 text-accent-emerald shrink-0 mt-0.5" />
+                    <span>{skill}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="p-5 rounded-2xl border border-slate-200 bg-white space-y-3">
+              <h2 className="text-xs font-mono uppercase tracking-wider text-slate-700 font-bold">
+                Curriculum Overview ({trackModules.length} Modules)
+              </h2>
+              <div className="divide-y divide-slate-100">
+                {trackModules.map((mod, idx) => (
+                  <div key={mod.id} className="py-2.5 flex items-start justify-between gap-3">
+                    <div className="min-w-0">
+                      <div className="text-xs font-bold text-slate-900">
+                        Module {idx + 1}: {mod.title}
+                      </div>
+                      <p className="text-xs text-slate-500 line-clamp-2 mt-0.5">{mod.summary}</p>
+                    </div>
+                    <span className="text-[11px] font-mono text-slate-400 shrink-0">
+                      {mod.estimatedMinutes}m
+                    </span>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
 
@@ -494,6 +566,9 @@ const searchParams = useSearchParams();
                 return null;
               })}
             </div>
+
+            {/* Practice Panel (Resources, Coding Exercises & Assignments) */}
+            <ModulePracticePanel trackId={track.id} moduleId={activeModule.id} />
 
             {/* Quiz Module */}
             <QuizModule
