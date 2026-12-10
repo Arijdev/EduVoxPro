@@ -86,6 +86,10 @@ export function CareerRoleDetailClient({ role, jobPostingJsonLd }: CareerRoleDet
               </div>
             </div>
 
+            <p className="mt-4 text-xs sm:text-sm leading-relaxed text-accent bg-accent-soft/50 border-l-2 border-accent px-3 py-2.5">
+              <strong>Preferred Certification:</strong> {role.preferredCertification} is an added advantage in hiring.
+            </p>
+
             <div className="p-6 sm:p-8 space-y-6">
               <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-6 space-y-4">
                 <div className="flex items-center gap-3">
@@ -211,6 +215,10 @@ export function CareerRoleDetailClient({ role, jobPostingJsonLd }: CareerRoleDet
 
             <p className="mt-5 text-sm sm:text-base text-ink-muted leading-relaxed">
               {role.summary}
+            </p>
+
+            <p className="mt-4 text-xs sm:text-sm leading-relaxed text-accent bg-accent-soft/50 border-l-2 border-accent px-3 py-2.5">
+              <strong>Preferred Certification:</strong> {role.preferredCertification} is an added advantage in hiring.
             </p>
           </div>
 

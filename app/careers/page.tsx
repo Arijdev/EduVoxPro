@@ -63,6 +63,9 @@ export default function CareersPage() {
                 <p className="text-sm text-ink-muted leading-relaxed">
                   {role.summary}
                 </p>
+                <p className="text-xs leading-relaxed text-accent">
+                  <strong>Preferred Certification:</strong> {role.preferredCertification} is an added advantage in hiring.
+                </p>
               </div>
 
               <div className="pt-4 border-t border-border space-y-4">

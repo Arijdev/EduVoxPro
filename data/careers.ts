@@ -10,6 +10,7 @@ export interface CareerRole {
   employmentType: string;
   experienceLevel: string;
   compensationRange: string;
+  preferredCertification: string;
   summary: string;
   missionImpact: string;
   responsibilities: string[];
@@ -27,6 +28,7 @@ export const CAREER_ROLES: CareerRole[] = [
     employmentType: "Full-Time",
     experienceLevel: "Fresher – 2 Years",
     compensationRange: "₹6L – ₹9L LPA",
+    preferredCertification: "Complete Frontend Web Development",
     summary:
       "Build responsive, accessible learning interfaces using Next.js App Router, React 18, TypeScript, and Tailwind CSS for interactive code walkthroughs and verifiable credentials.",
     missionImpact:
@@ -59,6 +61,7 @@ export const CAREER_ROLES: CareerRole[] = [
     employmentType: "Full-Time",
     experienceLevel: "Fresher – 2 Years",
     compensationRange: "₹7L – ₹10L LPA",
+    preferredCertification: "Agentic AI Developer Certification",
     summary:
       "Develop autonomous agent workflows, structured tool-calling pipelines, RAG retrieval services, and AI-assisted learner feedback systems for EduVoxPro's engineering tracks.",
     missionImpact:
@@ -90,6 +93,7 @@ export const CAREER_ROLES: CareerRole[] = [
     employmentType: "Full-Time",
     experienceLevel: "Fresher – 2 Years",
     compensationRange: "₹6L – ₹8L LPA",
+    preferredCertification: "Professional Content Writing Masterclass",
     summary:
       "Author deeply researched, fluff-free technical modules, runnable code walkthroughs, architectural callouts, and 80%-gate mastery assessments from first principles.",
     missionImpact:
@@ -121,6 +125,7 @@ export const CAREER_ROLES: CareerRole[] = [
     employmentType: "Full-Time",
     experienceLevel: "Fresher – 2 Years",
     compensationRange: "₹8L – ₹10L LPA",
+    preferredCertification: "Technical Lead Development Program",
     summary:
       "Coordinate feature architecture, code reviews, security hardening, and full-stack delivery across EduVoxPro's Next.js, Supabase, Cloudflare, and payment systems.",
     missionImpact:
