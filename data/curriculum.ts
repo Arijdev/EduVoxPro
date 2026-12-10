@@ -13,6 +13,8 @@
  * - public.certificates
  */
 
+import { CONTENT_WRITING_TRACK, CONTENT_WRITING_MODULES } from "./contentWritingCurriculum";
+
 export interface Track {
   id: string;
   slug: string;
@@ -412,7 +414,41 @@ export const TRACKS: Track[] = [
       gradient: "from-blue-500/10 via-indigo-500/5 to-transparent",
     },
   },
+  // 10. PAID TRACK: Technical Lead Development Program (₹99 - 14 Modules)
+  {
+    id: "track-technical-lead",
+    slug: "technical-lead-development-program",
+    title: "Technical Lead Development Program",
+    roleBadge: "Technical Lead & Systems Architect",
+    difficulty: "Advanced",
+    estimatedHours: 84,
+    priceINR: 99,
+    isFree: false,
+    tagline: "Master software architecture, system design, engineering decision-making, code quality, DevOps, team leadership, and production reliability.",
+    description: "A comprehensive 14-module leadership and architecture program preparing software engineers to step into Technical Lead roles. Cover SOLID & design patterns, distributed system design, backend/frontend/database architecture, CI/CD & cloud rollbacks, code review & QA, agile delivery, incident response, and a full Technical Lead capstone.",
+    skillsCovered: [
+      "Technical Leadership & Architectural Ownership",
+      "SOLID, Design Patterns & Clean Refactoring",
+      "Distributed System Design & Scalability",
+      "Backend API Security, Auth & Rate Limiting",
+      "Frontend & Database Architecture (SQL/NoSQL)",
+      "DevOps, CI/CD, Docker & Rollback Strategies",
+      "Code Reviews, Testing & Technical Debt Strategy",
+      "Agile Delivery, Incident RCA & Capstone Execution"
+    ],
+    modulesCount: 14,
+    targetAudience: "Software Developers, Full-Stack Developers, Frontend/Backend Engineers, and Senior Engineers transitioning into Technical Lead and Architecture roles.",
+    prerequisites: ["1+ years of software development experience", "Familiarity with Git, REST APIs, and at least one backend or frontend stack"],
+    colorTheme: {
+      accent: "#4338CA",
+      badgeBg: "bg-indigo-50",
+      badgeBorder: "border-indigo-200 text-indigo-800",
+      gradient: "from-indigo-500/10 via-slate-500/5 to-transparent",
+    },
+  },
 ];
+
+TRACKS.push(CONTENT_WRITING_TRACK);
 
 // Helper to generate consistent module objects
 function createModule(
@@ -12987,5 +13023,1697 @@ async function fetchDashboardWidgets(urls) {
         }
       ]
     )
-  ]
+  ],
+// =========================================================================
+  // 10. PAID TRACK: Technical Lead Development Program (14 Modules)
+  // =========================================================================
+  "technical-lead-development-program": [
+    // Module 1: Introduction to Technical Leadership
+    createModule(
+      "track-technical-lead",
+      1,
+      "Introduction to Technical Leadership",
+      "Understand the Technical Lead role vs Senior Developer and Engineering Manager, technical ownership, decision-making, and stakeholder communication.",
+      50,
+      [
+        {
+          type: "text",
+          heading: "Lesson 1.1: Understanding the Technical Lead Role & Ownership",
+          body: "**Learning Objectives:** Distinguish Technical Lead, Senior Developer, and Engineering Manager responsibilities; define technical ownership.\\n\\nA **Senior Developer** excels at executing complex features independently. An **Engineering Manager (EM)** owns people management, hiring, performance reviews, and budgets. A **Technical Lead (Tech Lead)** sits at the intersection of architecture and delivery: you remain hands-on with code and system design while owning the technical direction, code quality, and delivery risk of an entire team.\\n\\n**Transitioning from Developer to Leader** requires shifting from *'How do I write this code fastest?'* to *'How do I unblock 5 engineers so the whole system stays maintainable for 3 years?'* Common mistakes include hoarding all critical tasks (hero coding) or disappearing into meetings without reviewing PRs."
+        },
+        {
+          type: "text",
+          heading: "Lesson 1.2: Engineering Decision-Making & Communication",
+          body: "**Learning Objectives:** Structure technical trade-offs, communicate clearly with non-technical stakeholders, and navigate common Tech Lead challenges.\\n\\nTech Leads make decisions under uncertainty. Frame choices around business impact, delivery timeline, operational risk, and reversibility (two-way vs one-way doors). When speaking to Product Managers or founders, translate technical debt into measurable outcomes: *'Refactoring this query cuts checkout latency by 40% and prevents weekend outages.'*"
+        },
+        {
+          type: "callout",
+          calloutType: "architecture",
+          title: "Avoid the 'Hero Coder' Trap",
+          message: "If you personally write every hard feature, your team never grows and you become the single point of failure. Delegate challenging work, pair-program on complex designs, and protect time for architecture reviews."
+        },
+        {
+          type: "code",
+          language: "markdown",
+          filename: "tech-lead-weekly-cadence.md",
+          explanation: "A practical weekly operating cadence balancing hands-on architecture, PR reviews, mentoring, and stakeholder alignment.",
+          code: `# Technical Lead Weekly Operating Cadence
+- Mon: Sprint technical risk check + unblock dependencies (30m)
+- Tue/Thu: Architecture RFC & PR reviews (60m/day) + hands-on core work
+- Wed: 1:1 technical mentoring & pairing with junior/mid engineers
+- Fri: Production metrics review (latency, error rate, tech debt backlog)`
+        },
+        {
+          type: "diagram",
+          caption: "Technical Lead Alignment Triangle: Architecture & Quality, Team Enablement, and Product/Stakeholder Delivery",
+          svgVariant: "llm-orchestrator"
+        },
+        {
+          type: "keytakeaways",
+          items: [
+            "Tech Leads own system architecture, technical quality, and team delivery — without replacing the Engineering Manager.",
+            "Measure success by team multiplier effect, not individual lines of code written.",
+            "Translate technical risks and debt into concrete user, reliability, and timeline impacts for stakeholders.",
+            "Delegate complex tasks with clear guardrails instead of becoming a bottleneck."
+          ]
+        }
+      ],
+      [
+        {
+          id: "q-tl-1-1",
+          prompt: "How does a Technical Lead primarily differ from a Senior Developer and an Engineering Manager?",
+          options: [
+            "A Tech Lead owns system architecture, technical direction, and team-wide delivery quality while staying hands-on, whereas an EM owns people management/HR and a Senior Dev focuses on individual feature execution.",
+            "A Tech Lead only manages payroll and never reads code.",
+            "A Tech Lead writes all production code alone while others write docs.",
+            "There is no difference between a Tech Lead and a Scrum Master."
+          ],
+          correctIndex: 0,
+          explanation: "The Tech Lead bridges hands-on engineering and team-level technical ownership."
+        },
+        {
+          id: "q-tl-1-2",
+          prompt: "What is the 'Hero Coder' anti-pattern when transitioning into a Technical Lead role?",
+          options: [
+            "Taking all critical/hard tasks yourself instead of delegating and mentoring, creating a knowledge silo and bottleneck.",
+            "Writing automated unit tests for critical modules.",
+            "Documenting architectural decisions in Markdown.",
+            "Reviewing pull requests within 24 hours."
+          ],
+          correctIndex: 0,
+          explanation: "Hero coding limits team growth and creates a single point of failure."
+        },
+        {
+          id: "q-tl-1-3",
+          prompt: "How should a Tech Lead communicate technical debt to Product or Business stakeholders?",
+          options: [
+            "Frame it in terms of measurable business impact: delivery speed, outage risk, security exposure, or user latency.",
+            "Insist on rewriting the entire codebase without explanation.",
+            "Hide technical debt until production crashes.",
+            "Use exclusively low-level compiler jargon."
+          ],
+          correctIndex: 0,
+          explanation: "Stakeholders prioritize investments when technical debt is tied to reliability, velocity, and user impact."
+        },
+        {
+          id: "q-tl-1-4",
+          prompt: "Which type of technical decision requires the deepest upfront review and consensus?",
+          options: [
+            "One-way door decisions (hard-to-reverse choices like core database engine or public API contracts).",
+            "Renaming a local helper variable inside a module.",
+            "Choosing between two minor CSS padding values.",
+            "Updating a unit test description."
+          ],
+          correctIndex: 0,
+          explanation: "Irreversible ('one-way door') architectural choices carry long-term cost and warrant rigorous review."
+        },
+        {
+          id: "q-tl-1-5",
+          prompt: "What is the best initial action when two engineers on your team are blocked by a requirement ambiguity?",
+          options: [
+            "Clarify the acceptance criteria with Product, document the edge cases, and align both engineers on a shared API/interface contract.",
+            "Tell them to guess and rewrite it later.",
+            "Take over both tickets yourself.",
+            "Cancel the sprint."
+          ],
+          correctIndex: 0,
+          explanation: "Removing ambiguity and defining clear interface contracts unblocks parallel execution."
+        }
+      ]
+    ),
+
+    // Module 2: Advanced Software Engineering Fundamentals
+    createModule(
+      "track-technical-lead",
+      2,
+      "Advanced Software Engineering Fundamentals",
+      "Apply OOP, Functional Programming, SOLID, DRY/KISS/YAGNI, Design Patterns, Clean Code, and systematic refactoring techniques.",
+      55,
+      [
+        {
+          type: "text",
+          heading: "Lesson 2.1: SOLID, DRY, KISS, YAGNI & Paradigms (OOP vs FP)",
+          body: "**Learning Objectives:** Apply SOLID and core engineering principles; combine OOP encapsulation with Functional Programming predictability.\\n\\n- **SOLID**: *Single Responsibility* (one reason to change), *Open/Closed* (extend via interfaces/plugins without editing core), *Liskov Substitution* (subtypes honor base contracts), *Interface Segregation* (small focused interfaces), and *Dependency Inversion* (depend on abstractions, not concrete DB/SDK drivers).\\n- **DRY, KISS, YAGNI**: Don't Repeat Yourself (extract real shared domain logic, not coincidental duplication), Keep It Simple, and You Aren't Gonna Need It (avoid speculative over-engineering).\\n- **OOP vs FP**: Use OOP for stateful domain boundaries and polymorphism, and Functional Programming (pure functions, immutability, `.map/.filter/.reduce`) for predictable data pipelines."
+        },
+        {
+          type: "text",
+          heading: "Lesson 2.2: Design Patterns, Clean Code & Safe Refactoring",
+          body: "**Learning Objectives:** Apply Strategy, Factory, and Adapter patterns; refactor legacy code safely behind tests.\\n\\nHigh-value patterns for Tech Leads include **Strategy** (swapping payment or pricing calculators cleanly), **Adapter** (wrapping third-party SDKs like Razorpay/Stripe behind an internal interface), and **Factory** (centralizing object creation). Before refactoring legacy code, add **characterization tests** to lock down current behavior, then apply small, reversible steps (Extract Function, Replace Conditional with Polymorphism/Map)."
+        },
+        {
+          type: "callout",
+          calloutType: "pro-tip",
+          title: "Duplication Is Cheaper Than the Wrong Abstraction",
+          message: "Do not prematurely merge two functions just because they look similar today if they represent different business rules that will evolve independently. Wait until a genuine 3rd use case confirms the shared abstraction."
+        },
+        {
+          type: "code",
+          language: "typescript",
+          filename: "strategy-dependency-inversion.ts",
+          explanation: "Applying Dependency Inversion and the Strategy Pattern so new notification channels can be added without modifying core dispatch logic.",
+          code: `export interface NotificationChannel {
+  send(recipient: string, message: string): Promise<void>;
+}
+
+export class EmailChannel implements NotificationChannel {
+  async send(recipient: string, message: string) {
+    console.log(\`[EMAIL] -> \${recipient}: \${message}\`);
+  }
+}
+
+export class SlackChannel implements NotificationChannel {
+  async send(recipient: string, message: string) {
+    console.log(\`[SLACK] -> \${recipient}: \${message}\`);
+  }
+}
+
+export class AlertDispatcher {
+  constructor(private readonly channels: Record<string, NotificationChannel>) {}
+
+  async notify(channelKey: string, recipient: string, message: string) {
+    const channel = this.channels[channelKey];
+    if (!channel) throw new Error(\`Unsupported channel: \${channelKey}\`);
+    await channel.send(recipient, message);
+  }
+}`
+        },
+        {
+          type: "diagram",
+          caption: "Dependency Inversion & Strategy Pattern: High-Level Policy Depending on Interfaces Instead of Concrete Drivers",
+          svgVariant: "microservices"
+        },
+        {
+          type: "keytakeaways",
+          items: [
+            "SOLID principles keep modules decoupled, testable, and safe to extend.",
+            "Balance DRY with YAGNI: avoid speculative abstractions that complicate simple code.",
+            "Wrap third-party SDKs behind Adapter interfaces so vendor migrations don't ripple across the codebase.",
+            "Always establish automated tests before refactoring legacy modules."
+          ]
+        }
+      ],
+      [
+        {
+          id: "q-tl-2-1",
+          prompt: "Which SOLID principle states that high-level business logic should depend on abstractions (interfaces) rather than concrete database or SDK implementations?",
+          options: [
+            "Dependency Inversion Principle (DIP)",
+            "Single Responsibility Principle (SRP)",
+            "YAGNI",
+            "KISS"
+          ],
+          correctIndex: 0,
+          explanation: "DIP decouples core business policies from low-level implementation details via interfaces."
+        },
+        {
+          id: "q-tl-2-2",
+          prompt: "When refactoring a messy legacy billing module with no existing tests, what should you do FIRST?",
+          options: [
+            "Write characterization/integration tests covering current inputs and outputs before changing internal structure.",
+            "Delete the file and rewrite it from memory in production.",
+            "Rename every variable simultaneously without running the app.",
+            "Remove all error handling."
+          ],
+          correctIndex: 0,
+          explanation: "Tests create a safety net that verifies refactoring preserves existing behavior."
+        },
+        {
+          id: "q-tl-2-3",
+          prompt: "Which design pattern lets you swap payment or pricing algorithms dynamically at runtime via a shared interface?",
+          options: [
+            "Strategy Pattern",
+            "Singleton Anti-Pattern",
+            "Spaghetti Pattern",
+            "Global Variable Pattern"
+          ],
+          correctIndex: 0,
+          explanation: "The Strategy Pattern encapsulates interchangeable algorithms behind a uniform interface."
+        },
+        {
+          id: "q-tl-2-4",
+          prompt: "What does YAGNI ('You Aren't Gonna Need It') warn engineering teams against?",
+          options: [
+            "Building complex, speculative features or abstractions before there is a real, validated requirement.",
+            "Writing unit tests for edge cases.",
+            "Using TypeScript interfaces.",
+            "Performing code reviews."
+          ],
+          correctIndex: 0,
+          explanation: "YAGNI prevents wasted effort and accidental complexity from unused future-proofing."
+        },
+        {
+          id: "q-tl-2-5",
+          prompt: "Why do pure functions in Functional Programming simplify debugging and testing?",
+          options: [
+            "Given the same inputs, a pure function always returns the same output with zero hidden side effects.",
+            "Pure functions bypass CPU memory limits.",
+            "Pure functions automatically write SQL migrations.",
+            "Pure functions cannot accept arguments."
+          ],
+          correctIndex: 0,
+          explanation: "Determinism and lack of side effects make pure functions trivial to unit test and reason about."
+        }
+      ]
+    ),
+
+    // Module 3: Software Architecture and Design
+    createModule(
+      "track-technical-lead",
+      3,
+      "Software Architecture and Design",
+      "Evaluate Monolithic, Modular, Layered, MVC, Microservices, and Event-Driven architectures, and document choices using Architecture Decision Records (ADRs).",
+      55,
+      [
+        {
+          type: "text",
+          heading: "Lesson 3.1: Architectural Styles — Monolith, Modular, Layered, MVC, Microservices & Event-Driven",
+          body: "**Learning Objectives:** Compare major architectural styles and match each to team size and domain complexity.\\n\\n- **Monolithic & Modular Monolith**: Single deployable unit. A **Modular Monolith** enforces strict internal module boundaries (e.g., `auth`, `billing`, `courses`) and is almost always the right starting point for small-to-medium teams — avoiding distributed network latency and deployment complexity.\\n- **Layered & MVC**: Separates Presentation/Controller, Business Service, and Data Access layers so UI changes don't break database logic.\\n- **Microservices**: Independently deployable services with isolated databases — justified when independent teams or distinct scaling profiles demand it.\\n- **Event-Driven Architecture**: Services communicate asynchronously via events/queues (`order.paid -> issue_enrollment`), decoupling producers from consumers."
+        },
+        {
+          type: "text",
+          heading: "Lesson 3.2: Architecture Decision Records (ADRs) & Documentation",
+          body: "**Learning Objectives:** Write crisp ADRs that preserve architectural context for future engineers.\\n\\nEvery major architectural decision should be captured in a short **ADR** (`docs/adr/0001-use-modular-monolith.md`) containing: **Title**, **Status** (Proposed/Accepted/Superseded), **Context** (constraints & problem), **Decision**, **Alternatives Considered**, and **Consequences** (both pros and trade-offs). Six months later, new hires understand *why* a choice was made instead of blindly reversing it."
+        },
+        {
+          type: "callout",
+          calloutType: "architecture",
+          title: "Start with a Modular Monolith Before Microservices",
+          message: "Distributed microservices introduce network failures, eventual consistency, and distributed tracing overhead. A well-structured Modular Monolith delivers 90% of the code isolation at 10% of the operational cost."
+        },
+        {
+          type: "code",
+          language: "markdown",
+          filename: "ADR-004-event-driven-webhooks.md",
+          explanation: "A production Architecture Decision Record template documenting an idempotent event-driven payment architecture.",
+          code: `# ADR 004: Idempotent Event-Driven Payment Processing
+- **Status:** Accepted
+- **Context:** Razorpay webhooks may arrive out of order or be retried multiple times.
+- **Decision:** Persist payment events with a unique \`payment_reference\` constraint and process enrollment updates idempotently.
+- **Alternatives Considered:** Synchronous-only client callback (rejected: fails if user closes tab).
+- **Consequences:** Guarantees zero duplicate enrollments; requires unique index on \`payment_reference\`.`
+        },
+        {
+          type: "diagram",
+          caption: "Architectural Evolution: Modular Monolith -> Event-Driven Queues -> Targeted Microservices",
+          svgVariant: "microservices"
+        },
+        {
+          type: "keytakeaways",
+          items: [
+            "Choose architecture based on team size, scaling bottlenecks, and operational maturity — not hype.",
+            "Modular Monoliths provide clean domain boundaries without distributed-system overhead.",
+            "Event-driven flows decouple slow side effects (emails, analytics, PDF generation) from critical request paths.",
+            "ADRs capture context, alternatives, and trade-offs so architectural knowledge survives team turnover."
+          ]
+        }
+      ],
+      [
+        {
+          id: "q-tl-3-1",
+          prompt: "Why is a Modular Monolith usually recommended over Microservices for a 5-person engineering team?",
+          options: [
+            "It enforces clean domain boundaries without distributed network latency, complex service meshes, or multi-repo deployment overhead.",
+            "Microservices cannot connect to PostgreSQL.",
+            "Monoliths automatically prevent all security bugs.",
+            "Modular Monoliths cannot use TypeScript."
+          ],
+          correctIndex: 0,
+          explanation: "Modular Monoliths give clean separation of concerns while keeping deployment and debugging simple."
+        },
+        {
+          id: "q-tl-3-2",
+          prompt: "What is the primary purpose of an Architecture Decision Record (ADR)?",
+          options: [
+            "To document the context, chosen solution, alternatives considered, and trade-offs of significant architectural decisions.",
+            "To store user passwords in Git.",
+            "To replace unit tests.",
+            "To auto-generate CSS stylesheets."
+          ],
+          correctIndex: 0,
+          explanation: "ADRs preserve the 'why' behind architectural choices for current and future engineers."
+        },
+        {
+          id: "q-tl-3-3",
+          prompt: "In a Layered/MVC architecture, where should core business rules and validation live?",
+          options: [
+            "In the Business/Service layer, decoupled from HTTP routing and raw SQL queries.",
+            "Directly inside HTML template buttons.",
+            "Inside browser CSS stylesheets.",
+            "Inside `package.json`."
+          ],
+          correctIndex: 0,
+          explanation: "Isolating domain rules in a service layer keeps them reusable across APIs, jobs, and tests."
+        },
+        {
+          id: "q-tl-3-4",
+          prompt: "What is the main advantage of Event-Driven Architecture for post-checkout tasks like sending receipts and updating analytics?",
+          options: [
+            "It decouples non-blocking background tasks from the user's checkout response, improving latency and resilience.",
+            "It forces the user to wait 30 seconds on the checkout page.",
+            "It eliminates the need for a database.",
+            "It disables HTTPS."
+          ],
+          correctIndex: 0,
+          explanation: "Asynchronous events keep critical user-facing APIs fast and resilient to downstream slowdowns."
+        },
+        {
+          id: "q-tl-3-5",
+          prompt: "What is a common risk when splitting a monolith into Microservices too early?",
+          options: [
+            "Distributed monoliths: tight coupling across slow, failure-prone network calls with high operational cost.",
+            "Faster local builds.",
+            "Zero network latency.",
+            "Elimination of API versioning."
+          ],
+          correctIndex: 0,
+          explanation: "Premature microservices often create a 'distributed monolith' that is harder to debug and deploy."
+        }
+      ]
+    ),
+
+    // Module 4: System Design and Scalability
+    createModule(
+      "track-technical-lead",
+      4,
+      "System Design and Scalability",
+      "Master functional/non-functional requirements, HLD/LLD, caching, load balancing, message queues, horizontal scaling, fault tolerance, and 4 classic system designs.",
+      65,
+      [
+        {
+          type: "text",
+          heading: "Lesson 4.1: HLD, LLD, Caching, Load Balancing, Queues & Scaling",
+          body: "**Learning Objectives:** Translate requirements into High-Level Design (HLD) and Low-Level Design (LLD) with bottlenecks addressed.\\n\\nEvery system design starts by clarifying **Functional Requirements** (what it does) and **Non-Functional Requirements** (latency p99 < 200ms, 99.99% availability, read/write ratio, storage volume).\\n\\nCore scalability building blocks:\\n- **Load Balancing** (L4/L7 reverse proxies, health checks, round-robin/least-connections) distributes traffic across stateless app instances (**Horizontal Scaling** vs upgrading one server's CPU/RAM, **Vertical Scaling**).\\n- **Caching** (CDN edge cache, Redis Cache-Aside with TTLs & stampede protection) slashes database read load.\\n- **Message Queues** (Kafka/SQS/RabbitMQ) absorb traffic spikes and enable retries + Dead Letter Queues (DLQs) for **Fault Tolerance**."
+        },
+        {
+          type: "text",
+          heading: "Lesson 4.2: Four Practical System Design Case Studies",
+          body: "**Learning Objectives:** Apply system design principles to URL Shortener, E-commerce, Notification System, and Real-Time Messaging.\\n\\n1. **URL Shortener**: High read:write (100:1). Use Base62 encoding or counter/hash IDs, Redis cache for hot short codes, and HTTP 301/302 redirects.\\n2. **Scalable E-commerce Platform**: Separate read-heavy catalog (CDN + Redis) from strongly consistent ACID inventory/checkout (PostgreSQL transactions + idempotent payment webhooks).\\n3. **Notification System**: Ingestion API -> Priority Queues (OTP high priority vs Marketing batch) -> Channel Workers (Email/SMS/Push) with rate limits and retries.\\n4. **Real-Time Messaging App**: Persistent **WebSocket** connections mapped via connection gateway + Redis Pub/Sub for cross-node fan-out + partitioned message store (Cassandra/Postgres) for ordered chat history."
+        },
+        {
+          type: "callout",
+          calloutType: "pro-tip",
+          title: "Cache-Aside Pattern & Avoiding Cache Stampedes",
+          message: "In Cache-Aside, check Redis first; on miss, read DB and populate Redis with a TTL. Add jitter to TTLs or a single-flight lock so thousands of concurrent requests don't slam the database simultaneously when a hot key expires."
+        },
+        {
+          type: "code",
+          language: "typescript",
+          filename: "cache-aside-and-base62.ts",
+          explanation: "Base62 short-code generator for URL Shorteners and a Cache-Aside lookup helper with TTL jitter.",
+          code: `const ALPHABET = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
+
+export function encodeBase62(num: number): string {
+  if (num === 0) return ALPHABET[0];
+  let out = "";
+  let n = num;
+  while (n > 0) {
+    out = ALPHABET[n % 62] + out;
+    n = Math.floor(n / 62);
+  }
+  return out;
+}
+
+export async function getWithCacheAside<T>(
+  key: string,
+  cacheGet: (k: string) => Promise<T | null>,
+  cacheSet: (k: string, val: T, ttlSec: number) => Promise<void>,
+  dbFetch: () => Promise<T>,
+  baseTtlSec = 300
+): Promise<T> {
+  const cached = await cacheGet(key);
+  if (cached !== null) return cached;
+
+  const fresh = await dbFetch();
+  const jitter = Math.floor(Math.random() * 30); // Prevent synchronized expiration stampede
+  await cacheSet(key, fresh, baseTtlSec + jitter);
+  return fresh;
+}`
+        },
+        {
+          type: "diagram",
+          caption: "High-Availability Distributed Topology: CDN -> Load Balancer -> Stateless App Pool -> Redis Cache + Queue + Primary/Replica DB",
+          svgVariant: "microservices"
+        },
+        {
+          type: "keytakeaways",
+          items: [
+            "Always clarify read/write ratios, latency SLOs, and consistency needs before drawing boxes.",
+            "Stateless application servers enable effortless horizontal scaling behind load balancers.",
+            "Use Redis Cache-Aside with TTL jitter for read-heavy workloads, and ACID transactions for inventory/payments.",
+            "Use message queues with Dead Letter Queues to absorb spikes and isolate third-party failures."
+          ]
+        }
+      ],
+      [
+        {
+          id: "q-tl-4-1",
+          prompt: "Why must application servers be stateless to scale horizontally behind a Load Balancer?",
+          options: [
+            "Any server instance can handle any incoming request without relying on local in-memory session state.",
+            "Stateless servers do not need a database.",
+            "Load balancers only forward UDP packets.",
+            "Stateless servers never throw exceptions."
+          ],
+          correctIndex: 0,
+          explanation: "Externalizing session state (e.g. Redis/JWT) lets load balancers route requests freely across instances."
+        },
+        {
+          id: "q-tl-4-2",
+          prompt: "In a Notification System, why should OTP/security alerts use a separate high-priority queue from bulk marketing emails?",
+          options: [
+            "So a million-email marketing campaign never delays time-sensitive 2FA/OTP delivery.",
+            "Because marketing emails cannot use SMTP.",
+            "Because queues only support 10 messages total.",
+            "To reduce HTML file size."
+          ],
+          correctIndex: 0,
+          explanation: "Queue isolation (bulkheading) protects critical low-latency notifications from bulk traffic."
+        },
+        {
+          id: "q-tl-4-3",
+          prompt: "What does adding random jitter to Redis cache TTLs prevent?",
+          options: [
+            "Cache stampedes (thundering herd) where many hot keys expire at the exact same second and overload the database.",
+            "SQL injection attacks.",
+            "Browser CSS overflow.",
+            "DNS propagation."
+          ],
+          correctIndex: 0,
+          explanation: "TTL jitter spreads out cache expirations over time so database load stays smooth."
+        },
+        {
+          id: "q-tl-4-4",
+          prompt: "For a real-time chat system across multiple backend servers, how do two users connected to different WebSocket servers exchange messages?",
+          options: [
+            "Servers publish/subscribe via a shared message broker (e.g. Redis Pub/Sub or Kafka) to route messages to the recipient's active gateway.",
+            "The browser emails the other user.",
+            "Users must stay connected to a single server forever.",
+            "Messages are stored in CSS variables."
+          ],
+          correctIndex: 0,
+          explanation: "A shared Pub/Sub backplane bridges WebSocket connections across horizontally scaled servers."
+        },
+        {
+          id: "q-tl-4-5",
+          prompt: "What is the role of a Dead Letter Queue (DLQ) in distributed systems?",
+          options: [
+            "To quarantine messages that repeatedly fail processing after max retries so engineers can inspect and replay them without blocking the main queue.",
+            "To permanently delete user accounts.",
+            "To store static PNG images.",
+            "To replace HTTPS certificates."
+          ],
+          correctIndex: 0,
+          explanation: "DLQs prevent poison-pill messages from stalling healthy queue consumers."
+        }
+      ]
+    ),
+
+    // Module 5: Backend Engineering and API Architecture
+    createModule(
+      "track-technical-lead",
+      5,
+      "Backend Engineering and API Architecture",
+      "Design clean REST APIs, OpenAPI documentation, JWT/session auth, RBAC authorization, rate limiting, structured error handling, versioning, and third-party integrations.",
+      55,
+      [
+        {
+          type: "text",
+          heading: "Lesson 5.1: REST API Design, Versioning, Pagination & Error Contracts",
+          body: "**Learning Objectives:** Design predictable REST endpoints, consistent error envelopes, and safe API versioning.\\n\\nDesign resource-oriented URLs (`/api/v1/courses`, `/api/v1/assignments`) with proper HTTP semantics (`GET` safe/idempotent, `POST` create, `PUT/PATCH` update, `DELETE` remove) and status codes (`200`, `201`, `400`, `401`, `403`, `404`, `409`, `429`, `500`). Support **cursor-based pagination** on large lists and document contracts via **OpenAPI / Swagger**. Never leak raw stack traces or database errors to clients — return a structured error envelope (`{ error, code, requestId }`) while logging full diagnostics server-side."
+        },
+        {
+          type: "text",
+          heading: "Lesson 5.2: Auth, JWT/Sessions, Rate Limiting & Third-Party Integrations",
+          body: "**Learning Objectives:** Enforce server-side authentication, RBAC authorization, rate limiting, and resilient external API calls.\\n\\nNever trust client-supplied `userId` — always derive identity from verified JWTs (`supabase.auth.getUser(token)`) or `HttpOnly` session cookies, then enforce **authorization** (e.g., verify course enrollment or `admin` role). Protect public endpoints with **rate limiting** (`429 Too Many Requests` + `Retry-After`) and **Cloudflare Turnstile**. When calling third-party APIs (Razorpay, email providers), enforce strict **timeouts** (`AbortSignal.timeout`), **idempotency keys**, and **webhook signature verification** (`crypto.timingSafeEqual`)."
+        },
+        {
+          type: "callout",
+          calloutType: "warning",
+          title: "Authentication != Authorization",
+          message: "Verifying a JWT only proves WHO the user is (Authentication). You must still check WHAT they are allowed to access (Authorization) — e.g. checking enrollment ownership before serving paid course data or accepting assignments."
+        },
+        {
+          type: "code",
+          language: "typescript",
+          filename: "secure-api-handler.ts",
+          explanation: "Standard Tech Lead API handler pattern: IP rate limiting, Bearer JWT verification, enrollment authorization, input validation, and structured error responses.",
+          code: `import { NextResponse } from "next/server";
+
+export async function handleProtectedAction(req: Request, verifyUser: (t: string) => Promise<string | null>) {
+  const token = req.headers.get("authorization")?.replace(/^Bearer\\s+/i, "") ?? "";
+  if (!token) {
+    return NextResponse.json({ error: "Authentication required", code: "UNAUTHORIZED" }, { status: 401 });
+  }
+
+  const userId = await verifyUser(token);
+  if (!userId) {
+    return NextResponse.json({ error: "Invalid or expired session", code: "FORBIDDEN" }, { status: 401 });
+  }
+
+  return NextResponse.json({ ok: true, userId }, { headers: { "Cache-Control": "no-store" } });
+}`
+        },
+        {
+          type: "diagram",
+          caption: "API Gateway Security Pipeline: Rate Limiter -> JWT Verification -> Schema Validation -> RBAC/Enrollment Check -> Service Layer",
+          svgVariant: "rag-pipeline"
+        },
+        {
+          type: "keytakeaways",
+          items: [
+            "Use consistent REST semantics, cursor pagination, and uniform `{ error, code }` envelopes.",
+            "Always separate Authentication (who you are) from Authorization (what you own/can do).",
+            "Protect third-party integrations with timeouts, retries with backoff, and HMAC signature verification.",
+            "Never expose raw stack traces or SQL errors in production API responses."
+          ]
+        }
+      ],
+      [
+        {
+          id: "q-tl-5-1",
+          prompt: "What is the security risk if an API endpoint accepts `userId` in the JSON request body without verifying a server-side session/JWT?",
+          options: [
+            "Broken Object Level Authorization (IDOR): any attacker can pass another user's ID and read or modify their data.",
+            "The JSON parser becomes slower.",
+            "HTTP 200 turns into HTTP 201.",
+            "CORS headers stop working."
+          ],
+          correctIndex: 0,
+          explanation: "Always derive `userId` from a verified server-side token, never from untrusted client body fields."
+        },
+        {
+          id: "q-tl-5-2",
+          prompt: "Which HTTP status code should an API return when a user is authenticated, but lacks permission to access a specific paid resource?",
+          options: [
+            "403 Forbidden",
+            "200 OK",
+            "301 Moved Permanently",
+            "404 Not Modified"
+          ],
+          correctIndex: 0,
+          explanation: "401 means unauthenticated; 403 means authenticated but lacking authorization."
+        },
+        {
+          id: "q-tl-5-3",
+          prompt: "Why should webhook signature comparisons use `crypto.timingSafeEqual` instead of `===`?",
+          options: [
+            "To prevent timing side-channel attacks that can deduce valid HMAC signatures byte by byte.",
+            "Because `===` only works on numbers.",
+            "To compress the webhook payload.",
+            "To bypass TLS verification."
+          ],
+          correctIndex: 0,
+          explanation: "Constant-time comparison prevents attackers from measuring string-comparison timing differences."
+        },
+        {
+          id: "q-tl-5-4",
+          prompt: "Why is cursor-based pagination preferred over `OFFSET/LIMIT` on large, frequently updated tables?",
+          options: [
+            "Cursor pagination avoids slow full-offset scans and prevents duplicate/skipped rows when new records are inserted mid-scroll.",
+            "OFFSET/LIMIT is not valid SQL.",
+            "Cursor pagination eliminates database indexes.",
+            "Cursor pagination stores pages in CSS."
+          ],
+          correctIndex: 0,
+          explanation: "Cursor pagination stays O(1) with an indexed column and remains stable under concurrent inserts."
+        },
+        {
+          id: "q-tl-5-5",
+          prompt: "What should happen when a third-party API call hangs indefinitely without a timeout?",
+          options: [
+            "It ties up server workers/connections until the whole service runs out of capacity; always enforce `AbortSignal.timeout(...)`.",
+            "Node.js automatically caches the response.",
+            "The browser closes the database.",
+            "Nothing — hanging connections cost zero resources."
+          ],
+          correctIndex: 0,
+          explanation: "Unbounded external calls cause thread/socket exhaustion; timeouts and circuit breakers protect availability."
+        }
+      ]
+    ),
+
+    // Module 6: Frontend Architecture and Engineering
+    createModule(
+      "track-technical-lead",
+      6,
+      "Frontend Architecture and Engineering",
+      "Lead scalable frontend architecture: component systems, state boundaries, routing, performance optimization, code splitting, testing, and WCAG accessibility.",
+      50,
+      [
+        {
+          type: "text",
+          heading: "Lesson 6.1: Scalable Component Systems, State Boundaries & Routing",
+          body: "**Learning Objectives:** Architect maintainable React/Next.js codebases with clear state ownership and zero prop-drilling chaos.\\n\\nAs a Tech Lead, classify frontend state into 3 buckets: **Local UI State** (`useState` for modals/inputs), **Server Cache State** (API data fetched & synchronized with loading/error states), and **Shared App State** (Auth/User Context). Mixing everything into one giant global store causes unnecessary re-renders and brittle coupling.\\n\\nStructure components into **UI Primitives** (stateless, accessible, design-token driven) and **Feature Containers** (data-connected). Use dynamic file-based routing (`/courses/[slug]`, `/learn/[trackId]`) and server-verified auth guards so protected views never flash stale logged-in UI."
+        },
+        {
+          type: "text",
+          heading: "Lesson 6.2: Performance, Code Splitting, Testing & Accessibility Governance",
+          body: "**Learning Objectives:** Enforce Core Web Vitals budgets, bundle splitting, frontend testing, and WCAG 2.1 AA standards across the team.\\n\\nKeep initial JS bundles lean via **route-based code splitting** and **dynamic imports** (`next/dynamic` or `React.lazy`) for heavy charts/modals. Prevent mobile layout overflows with `min-w-0`, `overflow-x-clip`, and responsive grids. Enforce **accessibility** (`<button>`, `aria-label`, contrast ratios, keyboard navigation) and test critical user journeys (login, enrollment, quiz progression) with unit/integration tests and Playwright E2E checks."
+        },
+        {
+          type: "callout",
+          calloutType: "pro-tip",
+          title: "Never Trust Unverified Local Storage for Auth UI",
+          message: "Reading cached session objects from localStorage on page refresh can show logged-in UI after a session has been revoked. Always verify the active user with the auth server (`getUser()`) and clear stale caches on invalidation."
+        },
+        {
+          type: "code",
+          language: "tsx",
+          filename: "dynamic-lazy-boundary.tsx",
+          explanation: "Code splitting a heavy analytics chart component with React.lazy and Suspense plus an Error Boundary fallback.",
+          code: `import React, { Suspense } from "react";
+
+const HeavyAnalyticsChart = React.lazy(() => import("./HeavyAnalyticsChart"));
+
+export function DashboardMetricsSection({ showChart }: { showChart: boolean }) {
+  if (!showChart) return null;
+
+  return (
+    <Suspense fallback={<div className="h-48 animate-pulse bg-slate-100 rounded-xl" />}>
+      <HeavyAnalyticsChart />
+    </Suspense>
+  );
+}`
+        },
+        {
+          type: "diagram",
+          caption: "Frontend Architecture Layers: Design Tokens -> Reusable Primitives -> Feature Modules -> Verified Auth & Data Contexts",
+          svgVariant: "agent-loop"
+        },
+        {
+          type: "keytakeaways",
+          items: [
+            "Separate local UI state, server-fetched data, and global auth/theme context.",
+            "Lazy-load heavy client widgets to keep initial page load JS small.",
+            "Enforce mobile responsiveness (`min-w-0`, `overflow-x-clip`) and WCAG accessibility in PR reviews.",
+            "Verify auth sessions server-side on refresh rather than trusting stale client caches."
+          ]
+        }
+      ],
+      [
+        {
+          id: "q-tl-6-1",
+          prompt: "Why should a Tech Lead split frontend state into Local UI State, Server Data, and Global Context rather than putting everything in one global store?",
+          options: [
+            "It prevents unrelated UI re-renders, simplifies component reuse, and keeps server-cache invalidation clean.",
+            "React forbids having more than one component.",
+            "Global stores cannot hold strings.",
+            "Local state is persisted in PostgreSQL automatically."
+          ],
+          correctIndex: 0,
+          explanation: "Scoping state to where it belongs minimizes coupling and unnecessary re-renders."
+        },
+        {
+          id: "q-tl-6-2",
+          prompt: "What does route-based code splitting / `React.lazy` achieve?",
+          options: [
+            "It defers downloading heavy component JavaScript until the user actually visits that route or opens that feature.",
+            "It converts TypeScript into SQL.",
+            "It disables browser caching.",
+            "It removes the need for CSS."
+          ],
+          correctIndex: 0,
+          explanation: "Splitting bundles reduces initial JS parse/download time and improves LCP/INP."
+        },
+        {
+          id: "q-tl-6-3",
+          prompt: "In CSS Flexbox/Grid layouts, why does a `<pre>` code block inside a `flex-1` column sometimes overflow mobile screens unless `min-w-0` is set?",
+          options: [
+            "Flex items default to `min-width: auto`, allowing wide unbreakable content to expand the flex container past the viewport.",
+            "Flexbox disables `overflow-x: auto`.",
+            "Mobile browsers ignore CSS inside `<main>`.",
+            "`min-w-0` increases font size."
+          ],
+          correctIndex: 0,
+          explanation: "Adding `min-w-0` lets flex/grid children shrink below their intrinsic content width so internal scrollbars work."
+        },
+        {
+          id: "q-tl-6-4",
+          prompt: "Why does `overflow-x-clip` beat `overflow-x-hidden` on a layout wrapper that contains a `position: sticky` sidebar?",
+          options: [
+            "`overflow-x-clip` prevents horizontal overflow without creating a scroll container that breaks `position: sticky`.",
+            "`overflow-x-hidden` deletes sidebar elements.",
+            "`overflow-x-clip` is only for images.",
+            "They behave identically with `position: sticky`."
+          ],
+          correctIndex: 0,
+          explanation: "`overflow-x: hidden` turns the ancestor into a scroll container, disabling `sticky`; `overflow-x: clip` preserves sticky behavior."
+        },
+        {
+          id: "q-tl-6-5",
+          prompt: "What is the most reliable way to prevent stale logged-in UI elements after a user's session has been terminated?",
+          options: [
+            "Verify the token against the auth server (`getUser()`) on mount/refresh and clear local caches when verification fails.",
+            "Trust `localStorage.getItem('user')` unconditionally.",
+            "Never provide a logout button.",
+            "Cache the dashboard HTML for 30 days."
+          ],
+          correctIndex: 0,
+          explanation: "Server verification ensures terminated or expired sessions immediately revert UI to logged-out state."
+        }
+      ]
+    ),
+
+    // Module 7: Database Architecture and Management
+    createModule(
+      "track-technical-lead",
+      7,
+      "Database Architecture and Management",
+      "Master SQL vs NoSQL trade-offs, relational normalization, indexing, query optimization, ACID transactions, replication, sharding, backups, and Row Level Security.",
+      55,
+      [
+        {
+          type: "text",
+          heading: "Lesson 7.1: SQL vs NoSQL, Normalization, Indexing & Query Optimization",
+          body: "**Learning Objectives:** Choose between PostgreSQL and document stores (MongoDB), design normalized schemas, and diagnose slow queries with `EXPLAIN ANALYZE`.\\n\\nUse **Relational SQL (PostgreSQL)** when data has clear relationships, strict integrity, and ACID transactions (enrollments, payments, progress). Use **NoSQL (MongoDB)** for flexible, schema-light document catalogs or high-ingest event logs.\\n\\nDesign tables to **3NF (Third Normal Form)** to prevent update anomalies, and add **B-Tree composite indexes** on frequent `WHERE` + `ORDER BY` columns (e.g. `(user_id, track_id)`). Avoid **N+1 queries** (fetching 50 items and running 50 separate queries in a loop) by using `JOIN`s or `WHERE id = ANY(...)`, and inspect execution plans with `EXPLAIN ANALYZE`."
+        },
+        {
+          type: "text",
+          heading: "Lesson 7.2: ACID Transactions, Scaling (Replication/Sharding), Backups & Security",
+          body: "**Learning Objectives:** Protect financial/state integrity with transactions, scale read replicas, and enforce database security.\\n\\nWrap multi-step mutations (e.g., recording a payment and activating an enrollment) inside **ACID Transactions** (`BEGIN ... COMMIT / ROLLBACK`). Scale reads via **Read Replicas** (watching for replication lag on immediate read-after-write) and partition massive tables via **Sharding** or time-range partitioning. Enforce automated daily **PITR (Point-in-Time Recovery)** backups, test restores quarterly, and lock down data access with **Row Level Security (RLS)** and least-privilege roles."
+        },
+        {
+          type: "callout",
+          calloutType: "warning",
+          title: "Watch Out for Over-Indexing and Replication Lag",
+          message: "Indexes accelerate SELECT queries but slow down INSERT/UPDATE writes because every index must be updated. Also, never route immediate post-checkout reads to an asynchronous read replica — route critical read-after-write queries to the primary."
+        },
+        {
+          type: "code",
+          language: "sql",
+          filename: "indexing-rls-transaction.sql",
+          explanation: "Production PostgreSQL patterns: composite indexing, ACID transaction for enrollment, and Row Level Security.",
+          code: `-- Composite index matching common lookup + sort pattern
+CREATE INDEX IF NOT EXISTS idx_enrollments_user_status
+  ON public.enrollments (user_id, status);
+
+-- Atomic enrollment transaction
+BEGIN;
+  INSERT INTO public.enrollments (user_id, track_id, status, payment_reference, amount_paid_inr)
+  VALUES ('11111111-1111-1111-1111-111111111111', 'track-technical-lead', 'active', 'pay_abc123', 99);
+
+  INSERT INTO public.user_progress (user_id, track_id, unlocked_module_ids)
+  VALUES ('11111111-1111-1111-1111-111111111111', 'track-technical-lead', '["mod-track-technical-lead-1"]'::jsonb)
+  ON CONFLICT (user_id, track_id) DO NOTHING;
+COMMIT;`
+        },
+        {
+          type: "diagram",
+          caption: "Database Scaling Topology: Primary (ACID Writes) -> Streaming Read Replicas -> Connection Pooler (PgBouncer) -> Automated PITR Backups",
+          svgVariant: "rag-pipeline"
+        },
+        {
+          type: "keytakeaways",
+          items: [
+            "Default to PostgreSQL for relational integrity and ACID guarantees; use MongoDB when document flexibility truly fits.",
+            "Eliminate N+1 query loops and verify index usage with `EXPLAIN ANALYZE`.",
+            "Route read-after-write critical paths to the primary DB to avoid replication lag bugs.",
+            "Enforce Row Level Security (RLS) and test Point-in-Time Recovery backups regularly."
+          ]
+        }
+      ],
+      [
+        {
+          id: "q-tl-7-1",
+          prompt: "What is an N+1 query problem in backend/database engineering?",
+          options: [
+            "Fetching N parent rows in 1 query and then executing N separate queries inside a loop to fetch related child rows.",
+            "Adding 1 extra index to a table.",
+            "Running 2 PostgreSQL servers.",
+            "Using UUIDs instead of integers."
+          ],
+          correctIndex: 0,
+          explanation: "N+1 loops multiply database round-trips; fix them with JOINs, batch `IN` queries, or DataLoaders."
+        },
+        {
+          id: "q-tl-7-2",
+          prompt: "Why should a checkout confirmation redirect query the Primary database rather than an asynchronous Read Replica?",
+          options: [
+            "Asynchronous replication lag might cause the replica to not yet have the newly committed enrollment row.",
+            "Read Replicas do not support SELECT statements.",
+            "Primary databases are only for CSS files.",
+            "Replicas cannot store JSONB."
+          ],
+          correctIndex: 0,
+          explanation: "Eventual consistency on read replicas can cause missing-data flashes right after a write."
+        },
+        {
+          id: "q-tl-7-3",
+          prompt: "What is the trade-off of adding too many database indexes to a write-heavy table?",
+          options: [
+            "Every INSERT, UPDATE, and DELETE becomes slower and consumes extra storage because all indexes must be maintained.",
+            "SELECT queries stop working.",
+            "The database drops foreign keys.",
+            "Tables automatically convert to NoSQL."
+          ],
+          correctIndex: 0,
+          explanation: "Index only columns that meaningfully accelerate real query patterns."
+        },
+        {
+          id: "q-tl-7-4",
+          prompt: "What does PostgreSQL Row Level Security (RLS) enforce?",
+          options: [
+            "Per-row read/write access policies directly inside the database engine based on `auth.uid()` or role.",
+            "Automatic HTML escaping in React.",
+            "DNS load balancing.",
+            "Docker image compression."
+          ],
+          correctIndex: 0,
+          explanation: "RLS enforces authorization at the database layer as defense-in-depth."
+        },
+        {
+          id: "q-tl-7-5",
+          prompt: "Which command shows the actual execution plan, index scans vs sequential scans, and timing of a PostgreSQL query?",
+          options: [
+            "EXPLAIN ANALYZE <query>",
+            "SHOW TABLES",
+            "DROP INDEX",
+            "VACUUM FULL"
+          ],
+          correctIndex: 0,
+          explanation: "`EXPLAIN ANALYZE` executes the query and reports actual row counts, scan types, and latency."
+        }
+      ]
+    ),
+
+    // Module 8: DevOps, Cloud and Deployment
+    createModule(
+      "track-technical-lead",
+      8,
+      "DevOps, Cloud and Deployment",
+      "Lead Git branching strategies, automated CI/CD pipelines, Docker containerization, cloud environments, blue-green/canary rollouts, monitoring, and fast rollbacks.",
+      50,
+      [
+        {
+          type: "text",
+          heading: "Lesson 8.1: Git Workflows, CI/CD Pipelines & Docker Containerization",
+          body: "**Learning Objectives:** Standardize Git branching, automated quality gates, and reproducible Docker environments.\\n\\nChoose **Trunk-Based Development** or **GitHub Flow** over long-lived feature branches that cause painful merge conflicts. Every Pull Request should automatically run CI gates: `tsc --noEmit`, linter, unit/integration tests, and security scans. Package backend services in **multi-stage Dockerfiles** with non-root users (`USER 10001`) so staging and production run identical artifacts."
+        },
+        {
+          type: "text",
+          heading: "Lesson 8.2: Deployment Strategies, Environments, Monitoring & Rollbacks",
+          body: "**Learning Objectives:** Execute safe deployments (Rolling, Blue-Green, Canary) and design instant rollback plans.\\n\\nKeep `dev`, `staging`, and `production` environments strictly isolated with separate databases and secrets. Use **Blue-Green** or **Canary** deployments (routing 5% of traffic to the new release while watching 5xx error rates and p99 latency) instead of big-bang swaps. Always keep database migrations **backward-compatible** (expand-and-contract) so an instant application **rollback** never crashes against a newly altered schema!"
+        },
+        {
+          type: "callout",
+          calloutType: "architecture",
+          title: "Never Couple Destructive DB Migrations to Code Deployments",
+          message: "If you drop a column in the same deploy as code changes and need to roll back the app, the old code will crash querying the missing column. Use Expand-and-Contract: add new columns first, deploy code, then clean up old columns in a later release."
+        },
+        {
+          type: "code",
+          language: "yaml",
+          filename: ".github/workflows/techlead-ci.yml",
+          explanation: "Automated CI verification gate running typecheck, lint, tests, and production build before any PR can merge.",
+          code: `name: Tech Lead Quality Gate
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npx tsc --noEmit
+      - run: npm run lint
+      - run: npm run build`
+        },
+        {
+          type: "diagram",
+          caption: "Zero-Downtime Release Flow: PR CI Gate -> Canary 5% Traffic -> Error/Latency Check -> 100% Rollout (or Instant Rollback)",
+          svgVariant: "agent-loop"
+        },
+        {
+          type: "keytakeaways",
+          items: [
+            "Automate typecheck, lint, tests, and build on every PR to protect `main`.",
+            "Keep `staging` and `production` secrets and databases strictly isolated.",
+            "Use Canary/Blue-Green deployments with real-time error monitoring.",
+            "Write backward-compatible DB migrations (Expand-and-Contract) so rollbacks remain safe."
+          ]
+        }
+      ],
+      [
+        {
+          id: "q-tl-8-1",
+          prompt: "Why should database schema migrations be backward-compatible with the currently running application version?",
+          options: [
+            "So rolling back a faulty application release does not crash against missing or renamed columns.",
+            "Because SQL does not support ALTER TABLE.",
+            "To skip running CI tests.",
+            "To store secrets in Git."
+          ],
+          correctIndex: 0,
+          explanation: "Expand-and-Contract migrations ensure both old and new app versions work during rollout and rollback."
+        },
+        {
+          id: "q-tl-8-2",
+          prompt: "What is a Canary deployment?",
+          options: [
+            "Releasing a new version to a small subset of users/traffic (e.g. 5%) to verify error rates and latency before full rollout.",
+            "Deleting the staging environment.",
+            "Deploying directly from a developer's laptop via FTP.",
+            "Turning off all monitoring alerts during release."
+          ],
+          correctIndex: 0,
+          explanation: "Canary releases limit blast radius by validating production behavior on a small traffic slice first."
+        },
+        {
+          id: "q-tl-8-3",
+          prompt: "Why do Trunk-Based Development and short-lived feature branches outperform months-long branches?",
+          options: [
+            "Small, frequent merges reduce merge conflicts, speed up code reviews, and surface integration bugs early.",
+            "They eliminate the need for Git.",
+            "They prevent TypeScript compilation.",
+            "They disable Pull Requests."
+          ],
+          correctIndex: 0,
+          explanation: "Continuous integration on small branches keeps velocity high and merge risk low."
+        },
+        {
+          id: "q-tl-8-4",
+          prompt: "What is the main risk of sharing one database between Staging and Production?",
+          options: [
+            "Test data or destructive staging experiments can corrupt or leak real customer data.",
+            "Queries become slightly faster.",
+            "Docker containers stop building.",
+            "CSS variables stop loading."
+          ],
+          correctIndex: 0,
+          explanation: "Strict environment isolation protects production integrity and customer privacy."
+        },
+        {
+          id: "q-tl-8-5",
+          prompt: "Which metric spike during a rollout should trigger an immediate automated or manual rollback?",
+          options: [
+            "A sharp rise in HTTP 5xx errors or p99 latency compared to baseline.",
+            "A decrease in CPU temperature.",
+            "A successful cache hit.",
+            "Zero 404 errors."
+          ],
+          correctIndex: 0,
+          explanation: "Monitoring RED metrics (Rate, Errors, Duration) immediately flags broken releases."
+        }
+      ]
+    ),
+
+    // Module 9: Code Review, Testing and Quality Assurance
+    createModule(
+      "track-technical-lead",
+      9,
+      "Code Review, Testing and Quality Assurance",
+      "Establish high-signal code review practices, PR standards, the Testing Pyramid (Unit, Integration, E2E), TDD, security/performance testing, and tech debt tracking.",
+      50,
+      [
+        {
+          type: "text",
+          heading: "Lesson 9.1: Professional Code Reviews & PR Management",
+          body: "**Learning Objectives:** Conduct constructive, high-signal code reviews and keep PRs small and reviewable.\\n\\nA great Tech Lead reviews PRs for **correctness, security, architecture boundaries, edge cases, and maintainability** — leaving formatting nitpicks to automated Prettier/ESLint checks. Distinguish blocking issues (`[Blocker] Missing auth check`) from optional suggestions (`[Nit] Consider renaming`). Keep PRs under ~300–400 lines so reviewers catch real bugs instead of rubber-stamping 2,000-line diffs."
+        },
+        {
+          type: "text",
+          heading: "Lesson 9.2: The Testing Pyramid, TDD, Security & Technical Debt",
+          body: "**Learning Objectives:** Balance Unit, Integration, and E2E tests; integrate security/load checks and manage technical debt.\\n\\nFollow the **Testing Pyramid**: many fast **Unit Tests** (pure business logic, validators), solid **Integration Tests** (API routes + DB/auth contracts), and targeted **End-to-End (E2E) Tests** (critical signup, checkout, quiz progression flows). Practice **TDD (Red-Green-Refactor)** on complex algorithms or bug fixes (write a failing regression test first!). Track **technical debt** explicitly in your backlog with impact scores so it gets paid down systematically."
+        },
+        {
+          type: "callout",
+          calloutType: "pro-tip",
+          title: "Automate Style Nitpicks; Spend Review Energy on Architecture & Security",
+          message: "Never waste human review cycles arguing about semicolons or import order. Enforce ESLint/Prettier in CI and focus PR reviews on auth checks, error handling, race conditions, and data integrity."
+        },
+        {
+          type: "code",
+          language: "markdown",
+          filename: "tech-lead-pr-checklist.md",
+          explanation: "A battle-tested Pull Request review checklist for Technical Leads.",
+          code: `# Tech Lead Code Review Checklist
+1. [Security] Are auth, authorization, input validation, and rate limits enforced server-side?
+2. [Correctness] Are edge cases (empty, null, concurrent requests, timeouts) handled?
+3. [Data] Are DB queries indexed and free of N+1 loops?
+4. [Tests] Do unit/integration tests cover the new behavior and failure paths?
+5. [Clarity] Is logic modular without duplicated copy-paste blocks?`
+        },
+        {
+          type: "diagram",
+          caption: "Quality Assurance Pyramid: Static Types & Lint -> Fast Unit Tests -> API/DB Integration Tests -> Critical E2E Flows",
+          svgVariant: "rag-pipeline"
+        },
+        {
+          type: "keytakeaways",
+          items: [
+            "Automate formatting/linting in CI; use human code reviews for correctness, security, and design.",
+            "Label PR feedback clearly (Blocker vs Suggestion/Nit) and keep PRs small.",
+            "Write a failing regression test before fixing any production bug.",
+            "Track technical debt visibly with business/reliability impact rather than hiding it."
+          ]
+        }
+      ],
+      [
+        {
+          id: "q-tl-9-1",
+          prompt: "What should a Technical Lead prioritize most during a Pull Request code review?",
+          options: [
+            "Correctness, security/authorization checks, edge cases, architectural fit, and test coverage.",
+            "Manual whitespace and quote-style nitpicks.",
+            "Approving 2,000-line PRs in 10 seconds without reading.",
+            "Rewriting the author's PR from scratch without comments."
+          ],
+          correctIndex: 0,
+          explanation: "Linters handle formatting; senior reviewers catch logic, security, and architecture flaws."
+        },
+        {
+          id: "q-tl-9-2",
+          prompt: "In the Testing Pyramid, why should you have more Unit/Integration tests than full-browser E2E tests?",
+          options: [
+            "Unit and integration tests run in milliseconds with low flakiness, while E2E tests are slower and best reserved for critical user journeys.",
+            "E2E tests cannot test login flows.",
+            "Unit tests replace production monitoring.",
+            "Integration tests don't require assertions."
+          ],
+          correctIndex: 0,
+          explanation: "A balanced pyramid gives fast developer feedback without brittle test suites."
+        },
+        {
+          id: "q-tl-9-3",
+          prompt: "What is the Red-Green-Refactor cycle in Test-Driven Development (TDD)?",
+          options: [
+            "Write a failing test (Red), write minimal code to pass it (Green), then clean up/refactor the design while keeping tests green.",
+            "Deploy to production, wait for errors, then write tests.",
+            "Delete failing tests to make CI green.",
+            "Skip refactoring forever."
+          ],
+          correctIndex: 0,
+          explanation: "TDD ensures every requirement has test coverage and encourages modular design."
+        },
+        {
+          id: "q-tl-9-4",
+          prompt: "Why should PRs generally be kept small and focused on one logical change?",
+          options: [
+            "Small PRs receive faster, deeper reviews, reduce merge conflicts, and are trivial to revert if a bug slips through.",
+            "GitHub rejects PRs larger than 50 lines.",
+            "Small PRs skip CI checks.",
+            "Large PRs cannot be merged."
+          ],
+          correctIndex: 0,
+          explanation: "Review quality drops sharply on huge diffs; small PRs keep velocity and quality high."
+        },
+        {
+          id: "q-tl-9-5",
+          prompt: "What is the best practice immediately after reproducing a production bug?",
+          options: [
+            "Write an automated test that reproduces the bug (fails), apply the fix, and verify the test passes so it never regresses.",
+            "Patch production manually without committing.",
+            "Disable logging so the error disappears.",
+            "Close the ticket without verification."
+          ],
+          correctIndex: 0,
+          explanation: "Regression tests permanently lock in bug fixes."
+        }
+      ]
+    ),
+
+    // Module 10: Engineering Team Leadership
+    createModule(
+      "track-technical-lead",
+      10,
+      "Engineering Team Leadership",
+      "Lead engineering teams effectively: delegating ownership, mentoring junior and senior engineers, facilitating technical debates, resolving conflicts, and building culture.",
+      45,
+      [
+        {
+          type: "text",
+          heading: "Lesson 10.1: Delegation, Mentoring & Supporting All Seniority Levels",
+          body: "**Learning Objectives:** Delegate outcomes rather than micromanaging tasks; tailor mentorship for junior vs senior engineers.\\n\\nEffective delegation assigns **ownership of an outcome** along with context and constraints — not step-by-step micromanagement. For **junior engineers**, provide structured scaffolding, pair programming, and clear starter interfaces. For **senior engineers**, align on architectural goals, challenge assumptions constructively, and give them space to lead sub-projects."
+        },
+        {
+          type: "text",
+          heading: "Lesson 10.2: Technical Discussions, Conflict Resolution & Engineering Culture",
+          body: "**Learning Objectives:** Run productive design discussions, resolve technical disagreements objectively, and foster psychological safety.\\n\\nWhen engineers disagree on a technology or pattern, guide the room from *opinions* to *criteria*: list requirements, compare trade-offs (latency, complexity, team familiarity), and time-box the debate. Build a **blameless engineering culture** where engineers feel safe asking questions, admitting mistakes early, and sharing learnings in brown-bag sessions."
+        },
+        {
+          type: "callout",
+          calloutType: "tip",
+          title: "Disagree and Commit",
+          message: "After hearing all perspectives and evaluating trade-offs transparently, a Tech Lead must sometimes make a tie-breaking call so the team moves forward. Document the decision in an ADR and commit to executing it together."
+        },
+        {
+          type: "code",
+          language: "markdown",
+          filename: "constructive-feedback-sbi.md",
+          explanation: "Using the Situation-Behavior-Impact (SBI) model to give clear, objective technical feedback.",
+          code: `# Situation-Behavior-Impact (SBI) Feedback Example
+- **Situation:** In yesterday's checkout API PR...
+- **Behavior:** ...the payment verification route skipped checking the Razorpay HMAC signature.
+- **Impact:** That would allow forged webhook requests to unlock paid courses.
+- **Next Step:** Let's add \`crypto.timingSafeEqual\` verification and an automated test for invalid signatures.`
+        },
+        {
+          type: "diagram",
+          caption: "Team Multiplier Loop: Clear Outcomes -> Psychological Safety -> Constructive Reviews -> Shared Knowledge",
+          svgVariant: "llm-orchestrator"
+        },
+        {
+          type: "keytakeaways",
+          items: [
+            "Delegate outcomes with clear boundaries; avoid micromanaging implementation details.",
+            "Resolve technical disagreements using objective evaluation criteria and time-boxed RFCs.",
+            "Deliver feedback on code and behavior using concrete Situation-Behavior-Impact framing.",
+            "Foster blameless postmortems and regular knowledge-sharing sessions."
+          ]
+        }
+      ],
+      [
+        {
+          id: "q-tl-10-1",
+          prompt: "How should a Tech Lead resolve a heated technical disagreement between two senior engineers over two valid libraries?",
+          options: [
+            "Define objective decision criteria (maintenance, bundle/perf impact, team expertise, reversibility), compare both options, time-box the discussion, and document the final call.",
+            "Let them argue indefinitely for 3 weeks.",
+            "Pick whichever friend spoke loudest.",
+            "Force the team to use both libraries simultaneously for the same task."
+          ],
+          correctIndex: 0,
+          explanation: "Objective criteria turn subjective debates into clear engineering decisions."
+        },
+        {
+          id: "q-tl-10-2",
+          prompt: "What is the key principle of effective technical delegation?",
+          options: [
+            "Delegate clear ownership of the outcome, constraints, and success criteria while remaining available to unblock.",
+            "Dictate every single variable name and line of code.",
+            "Assign tasks with zero context and blame the engineer if requirements were unclear.",
+            "Only delegate trivial typo fixes."
+          ],
+          correctIndex: 0,
+          explanation: "Delegating outcomes builds autonomy, ownership, and senior-level judgment."
+        },
+        {
+          id: "q-tl-10-3",
+          prompt: "Why is 'psychological safety' critical in an engineering team?",
+          options: [
+            "Engineers surface bugs, security concerns, and design flaws early instead of hiding mistakes out of fear.",
+            "It eliminates the need for automated testing.",
+            "It prevents servers from running out of memory.",
+            "It removes code reviews."
+          ],
+          correctIndex: 0,
+          explanation: "Blameless environments surface risks early before they become production incidents."
+        },
+        {
+          id: "q-tl-10-4",
+          prompt: "How should mentorship differ between a junior developer and a senior developer?",
+          options: [
+            "Juniors benefit from structured scaffolding, pairing, and clear examples; seniors benefit from architectural autonomy, strategic context, and leadership opportunities.",
+            "Both need identical step-by-step line-by-line instructions.",
+            "Seniors never need feedback or context.",
+            "Juniors should never receive code reviews."
+          ],
+          correctIndex: 0,
+          explanation: "Situational leadership adapts support to each engineer's growth stage."
+        },
+        {
+          id: "q-tl-10-5",
+          prompt: "What makes feedback in a 1:1 or PR review truly constructive?",
+          options: [
+            "Being specific, focusing on observable behavior and system impact, and suggesting actionable improvements.",
+            "Making vague personal generalizations.",
+            "Waiting 6 months until annual review.",
+            "Using sarcasm."
+          ],
+          correctIndex: 0,
+          explanation: "Actionable, impact-focused feedback helps engineers improve immediately without defensiveness."
+        }
+      ]
+    ),
+
+    // Module 11: Project Management and Agile Methodologies
+    createModule(
+      "track-technical-lead",
+      11,
+      "Project Management and Agile Methodologies",
+      "Navigate the SDLC, requirement analysis, Agile/Scrum execution, sprint planning, technical estimation, dependency & risk management, and stakeholder delivery.",
+      45,
+      [
+        {
+          type: "text",
+          heading: "Lesson 11.1: SDLC, Requirement Analysis, Agile & Scrum Execution",
+          body: "**Learning Objectives:** Break ambiguous product specs into actionable technical milestones and run effective Agile sprints.\\n\\nBefore writing code, lead **requirement analysis**: identify happy paths, edge cases, data volume, security constraints, and third-party dependencies. Break large epics into **vertical slices** (end-to-end deliverable increments) rather than isolated horizontal layers that sit unintegrated for weeks. In **Scrum/Agile**, partner with Product during **Sprint Planning** to ensure realistic capacity (accounting for PR reviews, bugs, and on-call work)."
+        },
+        {
+          type: "text",
+          heading: "Lesson 11.2: Estimation, Dependencies, Risk Management & Delivery",
+          body: "**Learning Objectives:** Estimate work realistically, surface critical-path risks early, and deliver reliably.\\n\\nAvoid single-point wishful estimates; use **relative sizing / ranges** and include testing, migration, and deployment buffers. Map **dependencies** (e.g., API contract must be frozen before frontend/mobile work proceeds in parallel using mock schemas). When scope threatens a deadline, communicate early with options: *cut non-critical scope, add time, or phase delivery* — never silently burn out the team or ship untested code."
+        },
+        {
+          type: "callout",
+          calloutType: "pro-tip",
+          title: "Deliver in Vertical Slices, Not Unintegrated Horizontal Layers",
+          message: "Instead of spending 3 weeks building 'all database tables' then 3 weeks building 'all UI', ship thin vertical slices (e.g. end-to-end Course Detail -> Enroll -> Module 1) so you validate integration and get feedback early."
+        },
+        {
+          type: "code",
+          language: "markdown",
+          filename: "technical-milestone-plan.md",
+          explanation: "A structured engineering breakdown mapping dependencies, risk mitigations, and vertical delivery slices.",
+          code: `# Feature Plan: Course Assignment Submission
+- **Slice 1 (Day 1–2):** Supabase \`assignment_submissions\` schema + RLS + \`POST /api/assignments\` contract.
+- **Slice 2 (Day 3–4):** \`ModulePracticePanel\` UI + authenticated submission + validation.
+- **Risk Mitigation:** Freeze API JSON contract on Day 1 so UI & backend test independently.
+- **Definition of Done:** Typecheck + build pass, RLS verified, responsive at 375px & 1280px.`
+        },
+        {
+          type: "diagram",
+          caption: "Agile Technical Delivery: Requirement Analysis -> Contract Freeze -> Vertical Slices -> CI/QA -> Incremental Release",
+          svgVariant: "microservices"
+        },
+        {
+          type: "keytakeaways",
+          items: [
+            "Clarify edge cases, SLAs, and security constraints during requirement analysis before coding.",
+            "Freeze API contracts early so frontend and backend engineers can work in parallel.",
+            "Deliver thin vertical slices to expose integration issues early.",
+            "Flag timeline risks proactively with clear scope/schedule trade-off options."
+          ]
+        }
+      ],
+      [
+        {
+          id: "q-tl-11-1",
+          prompt: "Why are 'vertical slices' preferred over 'horizontal layers' in Agile software delivery?",
+          options: [
+            "Vertical slices deliver working end-to-end user value early and uncover integration issues immediately.",
+            "Vertical slices skip database design.",
+            "Horizontal layers require less SQL.",
+            "Vertical slices eliminate testing."
+          ],
+          correctIndex: 0,
+          explanation: "End-to-end slices de-risk integration and give stakeholders tangible progress every sprint."
+        },
+        {
+          id: "q-tl-11-2",
+          prompt: "How can frontend and backend teams work in parallel without blocking each other on a new feature?",
+          options: [
+            "Agree on and freeze the API request/response JSON contract first so frontend can build against typed mocks while backend implements.",
+            "Wait until backend finishes 100% of the code before starting frontend.",
+            "Skip API contracts and guess field names.",
+            "Put database credentials in React components."
+          ],
+          correctIndex: 0,
+          explanation: "Contract-first development unlocks parallel velocity and clean integration."
+        },
+        {
+          id: "q-tl-11-3",
+          prompt: "When a critical third-party dependency slips and threatens a sprint deadline, what should the Tech Lead do?",
+          options: [
+            "Communicate early to stakeholders with concrete trade-off options (phased launch, scope reduction, or revised date).",
+            "Hide the delay until launch day.",
+            "Skip all code reviews and tests to rush it out.",
+            "Blame another team publicly."
+          ],
+          correctIndex: 0,
+          explanation: "Early transparency with options builds stakeholder trust and protects quality."
+        },
+        {
+          id: "q-tl-11-4",
+          prompt: "What should 'Definition of Done' (DoD) include for a production engineering ticket?",
+          options: [
+            "Code reviewed, automated tests passing, typecheck/build clean, responsive/accessible UI verified, and deployed/documented.",
+            "It works on the developer's local machine only.",
+            "Code is pushed to a local branch.",
+            "Only the CSS is written."
+          ],
+          correctIndex: 0,
+          explanation: "A strict DoD prevents half-finished '90% done' work from piling up."
+        },
+        {
+          id: "q-tl-11-5",
+          prompt: "Why do sprint capacity plans fail when teams estimate 100% of a 40-hour week for coding?",
+          options: [
+            "It ignores essential engineering time spent on PR reviews, meetings, bug triage, debugging, and deployments.",
+            "Engineers only work on Tuesdays.",
+            "Git commits take 4 hours each.",
+            "TypeScript slows down typing speed."
+          ],
+          correctIndex: 0,
+          explanation: "Realistic capacity reserves 20–30% for reviews, support, and operational overhead."
+        }
+      ]
+    ),
+
+    // Module 12: Technical Decision-Making and Engineering Strategy
+    createModule(
+      "track-technical-lead",
+      12,
+      "Technical Decision-Making and Engineering Strategy",
+      "Make high-leverage architectural decisions, evaluate frameworks, navigate Build vs Buy, manage technical debt, optimize cloud costs, and align long-term strategy.",
+      45,
+      [
+        {
+          type: "text",
+          heading: "Lesson 12.1: Technology Selection, Build vs Buy & Cost/Security Trade-Offs",
+          body: "**Learning Objectives:** Evaluate frameworks objectively, decide when to build vs buy, and balance cost, speed, and security.\\n\\nWhen evaluating a new library or framework, assess **ecosystem maturity, bundle/perf cost, security track record, hiring/team learning curve, and exit cost**. Apply **Build vs Buy**: *buy* (or use managed services like Supabase, Razorpay, Cloudflare) for commodity infrastructure that is not your core differentiator; *build* only where custom business logic creates competitive advantage.\\n\\nFactor in **Total Cost of Ownership (TCO)** — a 'free' self-hosted tool that costs 15 hours/week of SRE maintenance is far more expensive than a ₹2,000/month managed service."
+        },
+        {
+          type: "text",
+          heading: "Lesson 12.2: Managing Technical Debt & Long-Term Engineering Strategy",
+          body: "**Learning Objectives:** Categorize technical debt deliberately and align technical roadmaps with business growth.\\n\\nNot all technical debt is bad: **deliberate, prudent debt** (shipping an MVP cleanly with a documented plan to scale caching later) accelerates learning. **Inadvertent, reckless debt** (no tests, hardcoded secrets, tight coupling) slows everything down. Reserve ~15–20% of engineering capacity for strategic refactoring, security upgrades, and observability improvements."
+        },
+        {
+          type: "callout",
+          calloutType: "architecture",
+          title: "Optimize for Total Cost of Ownership (TCO), Not Just License Price",
+          message: "Self-hosting auth, payment infrastructure, or bot protection from scratch carries massive security liability and maintenance burden. Use battle-tested managed platforms for commodity infrastructure and focus your engineers on core product value."
+        },
+        {
+          type: "code",
+          language: "markdown",
+          filename: "build-vs-buy-matrix.md",
+          explanation: "A weighted decision matrix for evaluating Build vs Buy choices with stakeholders.",
+          code: `# Build vs Buy Evaluation Matrix (Example: Auth & Bot Protection)
+| Criterion            | Custom In-House | Managed (Supabase + Cloudflare) |
+|----------------------|-----------------|----------------------------------|
+| Time to Production   | 4–6 weeks       | 1–2 days                         |
+| Security Liability   | High (self-owned)| Low (battle-tested, patched)    |
+| Ongoing Maintenance  | High SRE hours  | Minimal                          |
+| Core Differentiator? | No              | No                               |
+-> Decision: BUY / Adopt Managed Platform.`
+        },
+        {
+          type: "diagram",
+          caption: "Strategic Decision Framework: Core Differentiator? -> TCO & Security Risk -> Build vs Buy -> Documented ADR",
+          svgVariant: "llm-orchestrator"
+        },
+        {
+          type: "keytakeaways",
+          items: [
+            "Build custom systems for core product differentiation; buy/adopt managed platforms for commodity infrastructure.",
+            "Evaluate Total Cost of Ownership including maintenance, security patching, and engineer hours.",
+            "Distinguish deliberate strategic shortcuts from reckless technical debt.",
+            "Dedicate consistent sprint capacity to paying down high-interest technical debt."
+          ]
+        }
+      ],
+      [
+        {
+          id: "q-tl-12-1",
+          prompt: "When should an engineering team generally choose 'Buy' (a managed service like Razorpay, Supabase, or Cloudflare) over 'Build'?",
+          options: [
+            "When the capability is commodity infrastructure (payments, auth, bot protection) rather than your company's unique competitive differentiator.",
+            "Only when the engineering team has zero budget.",
+            "Never — teams should always build their own payment gateway and auth from scratch.",
+            "Only for CSS button styles."
+          ],
+          correctIndex: 0,
+          explanation: "Managed platforms reduce security risk and let engineers focus on core product features."
+        },
+        {
+          id: "q-tl-12-2",
+          prompt: "What does Total Cost of Ownership (TCO) include beyond initial software licensing?",
+          options: [
+            "Ongoing engineering maintenance, security patching, infrastructure hosting, on-call burden, and opportunity cost.",
+            "Only the domain name registration fee.",
+            "Only the developer's monitor cost.",
+            "Only the CSS file size."
+          ],
+          correctIndex: 0,
+          explanation: "TCO accounts for long-term operational and engineering time, not just upfront price."
+        },
+        {
+          id: "q-tl-12-3",
+          prompt: "What characterizes 'deliberate, prudent' technical debt?",
+          options: [
+            "Taking a conscious, documented shortcut to hit a launch milestone with a scheduled plan to refactor before scale breaks it.",
+            "Never writing any tests or input validation.",
+            "Hardcoding production secrets in client code.",
+            "Ignoring TypeScript errors with `@ts-ignore` everywhere."
+          ],
+          correctIndex: 0,
+          explanation: "Prudent debt is intentional, localized, and tracked for repayment."
+        },
+        {
+          id: "q-tl-12-4",
+          prompt: "Which factor is most important when adopting a third-party open-source library?",
+          options: [
+            "Active maintenance, security track record, bundle/runtime impact, and license compatibility.",
+            "How colorful the GitHub README logo is.",
+            "Whether it was released 2 hours ago.",
+            "Whether it has zero documentation."
+          ],
+          correctIndex: 0,
+          explanation: "Unmaintained or bloated dependencies introduce long-term security and performance risks."
+        },
+        {
+          id: "q-tl-12-5",
+          prompt: "How should a Tech Lead balance feature velocity with long-term maintainability?",
+          options: [
+            "Reserve a consistent slice (e.g. 15–20%) of sprint capacity for targeted refactoring, testing, and reliability upgrades.",
+            "Stop all feature development for 6 months every year.",
+            "Ignore maintainability completely until the app becomes unbuildable.",
+            "Delete old features randomly."
+          ],
+          correctIndex: 0,
+          explanation: "Continuous incremental investment keeps velocity sustainable over years."
+        }
+      ]
+    ),
+
+    // Module 13: Production Engineering and Real-World Problem Solving
+    createModule(
+      "track-technical-lead",
+      13,
+      "Production Engineering and Real-World Problem Solving",
+      "Lead incident response, blameless Root Cause Analysis (RCA), bottleneck profiling, disaster recovery, and solve 5 real-world production crisis case studies.",
+      60,
+      [
+        {
+          type: "text",
+          heading: "Lesson 13.1: Incident Response, Monitoring, Disaster Recovery & Blameless RCA",
+          body: "**Learning Objectives:** Triage live outages calmly, restore service first, and write blameless Root Cause Analyses (RCAs).\\n\\nDuring a P0/P1 outage, follow the golden rule: **Mitigate First, Debug Second**. Assign an **Incident Commander (IC)**, stabilize service immediately (rollback bad deploy, scale replicas, flip feature flag, or enable circuit breaker), and communicate status clearly. Afterward, run a **Blameless Postmortem / RCA** using the **5 Whys** to uncover systemic gaps (missing timeout, missing alert, unindexed query) and create tracked prevention action items."
+        },
+        {
+          type: "text",
+          heading: "Lesson 13.2: Five Real-World Production Case Studies",
+          body: "**Learning Objectives:** Diagnose and resolve slow apps, database outages, API spikes, failed deployments, and scaling bottlenecks.\\n\\n1. **Slow Production App**: Profile with APM/Chrome DevTools -> spot N+1 DB queries + unoptimized 5MB images -> add composite index + Redis cache + Next.js image optimization.\\n2. **Database Outage / Connection Exhaustion**: Serverless spikes exhaust Postgres `max_connections` -> route through **PgBouncer connection pooler**, kill idle-in-transaction locks, and failover to standby if needed.\\n3. **API Performance Degradation**: Downstream third-party API hangs -> add strict `AbortSignal.timeout(5000)` + circuit breaker + fallback response.\\n4. **Failed Deployment**: New build causes 500s -> instant rollback to previous immutable build/SHA, then reproduce in staging.\\n5. **Traffic Spike / Scalability Crisis**: Enable CDN caching, rate-limit abusive bots at Cloudflare edge, and horizontally scale stateless workers."
+        },
+        {
+          type: "callout",
+          calloutType: "warning",
+          title: "Mitigate Customer Pain Before Deep-Diving Root Cause",
+          message: "Never spend 45 minutes reading logs while checkout is down if a 30-second rollback to the previous release restores service. Capture a snapshot/logs, roll back immediately, and investigate safely offline."
+        },
+        {
+          type: "code",
+          language: "markdown",
+          filename: "incident-rca-template.md",
+          explanation: "A production-grade Blameless Postmortem / Root Cause Analysis (RCA) template.",
+          code: `# Incident RCA: INC-2026-042 — Course Progression API Latency Spike
+- **Severity:** SEV-2 | **Duration:** 18 minutes | **Impact:** 12% of quiz submissions timed out
+- **Timeline:** 14:02 Deploy v2.4 -> 14:05 Alertmanager p99 > 4s -> 14:09 Rollback to v2.3 -> 14:20 Resolved
+- **Root Cause (5 Whys):** New query lacked an index on \`(user_id, track_id)\`, causing sequential scans under load.
+- **Action Items:**
+  1. Add \`EXPLAIN ANALYZE\` check to DB migration review checklist (Owner: Tech Lead)
+  2. Add composite index via \`CREATE INDEX CONCURRENTLY\` (Owner: Backend)`
+        },
+        {
+          type: "diagram",
+          caption: "Incident Lifecycle: Detection (Alerts) -> Triage & Mitigate (Rollback/Circuit Breaker) -> Recovery -> Blameless RCA -> Prevention",
+          svgVariant: "agent-loop"
+        },
+        {
+          type: "keytakeaways",
+          items: [
+            "During outages, restore service first (rollback, feature flag, scale) before deep debugging.",
+            "Use connection pooling (PgBouncer) so serverless traffic spikes don't exhaust Postgres connections.",
+            "Enforce timeouts and circuit breakers on every external API dependency.",
+            "Conduct blameless RCAs focused on systemic fixes and automated guardrails."
+          ]
+        }
+      ],
+      [
+        {
+          id: "q-tl-13-1",
+          prompt: "A deployment 5 minutes ago caused HTTP 500 errors for 40% of users. What should the Technical Lead do FIRST?",
+          options: [
+            "Trigger an immediate rollback to the previous known-good release to restore service, then investigate logs offline.",
+            "Ask everyone to debug live in production for 2 hours while users fail.",
+            "Delete the production database.",
+            "Turn off error monitoring."
+          ],
+          correctIndex: 0,
+          explanation: "Mitigating customer impact immediately via rollback is priority #1 during an incident."
+        },
+        {
+          id: "q-tl-13-2",
+          prompt: "Why do serverless Next.js/Node functions frequently cause 'too many clients' errors in PostgreSQL under traffic spikes, and how do you fix it?",
+          options: [
+            "Each serverless invocation opens new DB connections; fix it with a connection pooler like PgBouncer/Supavisor.",
+            "PostgreSQL only accepts 1 connection per day.",
+            "Switch all SQL queries to CSS.",
+            "Disable HTTPS."
+          ],
+          correctIndex: 0,
+          explanation: "Connection poolers multiplex thousands of short-lived serverless connections over a bounded pool of DB connections."
+        },
+        {
+          id: "q-tl-13-3",
+          prompt: "Why should a PostgreSQL index on a busy live production table be created with `CREATE INDEX CONCURRENTLY`?",
+          options: [
+            "It builds the index without locking out concurrent production writes (INSERT/UPDATE/DELETE).",
+            "It deletes duplicate user rows.",
+            "It skips disk storage.",
+            "It disables Row Level Security."
+          ],
+          correctIndex: 0,
+          explanation: "Standard `CREATE INDEX` acquires a write lock that can stall production traffic; `CONCURRENTLY` avoids blocking writes."
+        },
+        {
+          id: "q-tl-13-4",
+          prompt: "What is the primary goal of a 'Blameless Postmortem / RCA'?",
+          options: [
+            "To identify systemic process, tooling, or architectural gaps that allowed the failure and implement preventive safeguards.",
+            "To publicly shame the engineer who pushed the commit.",
+            "To hide the incident from stakeholders.",
+            "To remove all unit tests."
+          ],
+          correctIndex: 0,
+          explanation: "Blameless RCAs improve systems and guardrails rather than punishing individuals."
+        },
+        {
+          id: "q-tl-13-5",
+          prompt: "How does a Circuit Breaker protect your application when a downstream third-party API goes down?",
+          options: [
+            "After repeated failures/timeouts, it fails fast locally for a cooldown period instead of letting hanging requests exhaust your app's threads.",
+            "It physically reboots the third party's datacenter.",
+            "It retries infinitely with zero delay.",
+            "It exposes your API keys in the browser."
+          ],
+          correctIndex: 0,
+          explanation: "Circuit breakers prevent cascading failure across your own services when a dependency is unhealthy."
+        }
+      ]
+    ),
+
+    // Module 14: Technical Lead Capstone Project and Career Preparation
+    createModule(
+      "track-technical-lead",
+      14,
+      "Technical Lead Capstone Project and Career Preparation",
+      "Deliver an end-to-end Technical Lead Capstone (requirements, HLD/LLD, DB, API, security, CI/CD, ADRs) and master System Design, Architecture & Leadership interviews.",
+      70,
+      [
+        {
+          type: "text",
+          heading: "Lesson 14.1: Technical Lead Capstone Project Specification",
+          body: "**Learning Objectives:** Synthesize every skill in the program into a complete, production-ready Technical Lead Architecture & Delivery Package.\\n\\nDesign and architect a complete real-world platform (e.g., *Multi-Tenant Learning & Certification Platform* or *Scalable SaaS Order & Notification Engine*) covering all **14 Capstone Deliverables**:\\n1. Requirement Analysis (Functional + Non-Functional SLOs)\\n2. Technical Plan & Vertical Slice Milestones\\n3. High-Level System Architecture Diagram\\n4. PostgreSQL Database Schema + Indexes + RLS\\n5. REST API Contracts & Error Envelopes\\n6. Technology Selection & Build-vs-Buy Rationale\\n7. Git Branching & PR Workflow\\n8. Code Quality & Linting Standards\\n9. Testing Strategy (Unit, Integration, E2E)\\n10. Security Architecture (Auth, RBAC, Rate Limits, Turnstile/WAF)\\n11. CI/CD & Rollback Plan\\n12. Engineering Documentation & Runbooks\\n13. Architecture Decision Records (ADRs)\\n14. Executive Technical Presentation Summary."
+        },
+        {
+          type: "text",
+          heading: "Lesson 14.2: Technical Lead Interview & Decision-Making Mastery",
+          body: "**Learning Objectives:** Ace System Design, Architecture, Code Review, and Behavioral Leadership interviews.\\n\\nExpect four interview pillars for Technical Lead roles:\\n- **System Design**: Drive the conversation — clarify scale & SLOs first, propose clean HLD, dive into DB schema/caching/bottlenecks, and discuss failure modes.\\n- **Code Review Simulation**: Spot security holes (IDOR, XSS, unvalidated uploads), N+1 queries, race conditions, and missing cleanups while giving respectful, actionable feedback.\\n- **Technical Decision Scenarios**: Explain trade-offs clearly (*why Modular Monolith now, why Redis Cache-Aside, why Expand-and-Contract migrations*).\\n- **Leadership & Behavioral (STAR)**: Prepare concrete stories about mentoring a struggling engineer, resolving an architectural conflict, and leading a high-pressure production incident."
+        },
+        {
+          type: "callout",
+          calloutType: "architecture",
+          title: "What Separates Great Tech Lead Candidates in Interviews",
+          message: "Junior candidates jump straight to tools ('I'll use Kafka and Kubernetes!'). Strong Technical Leads start with constraints, quantify trade-offs, design the simplest reliable system that meets SLOs, and explain how their team will test, monitor, and operate it."
+        },
+        {
+          type: "code",
+          language: "markdown",
+          filename: "capstone-submission-outline.md",
+          explanation: "Complete 14-point Technical Lead Capstone blueprint ready to populate and submit via the Assignment panel below.",
+          code: `# Technical Lead Capstone Blueprint
+## 1. Requirements & SLOs (99.9% uptime, p99 < 250ms)
+## 2. HLD & Data Flow (CDN -> Next.js/API -> Redis -> Postgres Primary/Replica)
+## 3. Database Schema, Indexes & RLS Policies
+## 4. API Endpoints, AuthZ, Rate Limiting & Idempotency
+## 5. Testing Pyramid, CI/CD Canary & Rollback Strategy
+## 6. ADRs (2+ key decisions) & Incident Runbook`
+        },
+        {
+          type: "diagram",
+          caption: "Technical Lead Mastery Journey: System Design + Clean Code + Team Leadership + Production Reliability -> Verifiable Certificate",
+          svgVariant: "llm-orchestrator"
+        },
+        {
+          type: "keytakeaways",
+          items: [
+            "Every Capstone design must justify choices against real SLOs, security threats, and team constraints.",
+            "In System Design interviews, always drive requirements, trade-offs, and failure modes proactively.",
+            "Prepare STAR stories covering conflict resolution, mentorship, technical strategy, and incident command.",
+            "Submit your Capstone Plan below and pass this Final Assessment (≥80%) to earn your Technical Lead certificate."
+          ]
+        }
+      ],
+      [
+        {
+          id: "q-tl-14-1",
+          prompt: "In a Technical Lead System Design interview, what is the strongest way to begin after receiving an open-ended prompt like 'Design a scalable learning platform'?",
+          options: [
+            "Clarify functional scope, expected traffic/read-write ratios, latency/availability SLOs, and data consistency requirements before choosing components.",
+            "Immediately install 15 microservices and Kubernetes without asking any questions.",
+            "Spend 30 minutes designing button colors.",
+            "Say 'it depends' and stop talking."
+          ],
+          correctIndex: 0,
+          explanation: "Clarifying constraints and non-functional requirements anchors every architectural trade-off."
+        },
+        {
+          id: "q-tl-14-2",
+          prompt: "During a live Code Review interview exercise, you spot a route that takes `userId` from `req.body` and skips input validation. How should you respond?",
+          options: [
+            "Flag both as blocking security issues (IDOR + injection/validation risk), explain the exploit impact, and propose deriving `userId` from the verified session token plus strict schema validation.",
+            "Ignore them and comment only on variable camelCase.",
+            "Approve the PR immediately.",
+            "Rewrite the CSS."
+          ],
+          correctIndex: 0,
+          explanation: "Senior/Lead reviewers prioritize security boundaries and explain clear remediations."
+        },
+        {
+          id: "q-tl-14-3",
+          prompt: "In a Behavioral Leadership interview using the STAR framework, what does STAR stand for?",
+          options: [
+            "Situation, Task, Action, Result",
+            "Server, Token, API, Response",
+            "State, Type, Array, Reducer",
+            "Schema, Table, Auth, Role"
+          ],
+          correctIndex: 0,
+          explanation: "STAR structures leadership stories clearly around context, your specific actions, and measurable outcomes."
+        },
+        {
+          id: "q-tl-14-4",
+          prompt: "Which combination best demonstrates Technical Lead readiness in your Capstone submission?",
+          options: [
+            "Cohesive requirements, justified HLD/DB/API design, security & testing strategy, rollback plan, and clear ADRs.",
+            "A single screenshot with no documentation or trade-off analysis.",
+            "Copy-pasted boilerplate with hardcoded secrets.",
+            "Skipping database indexing and error handling."
+          ],
+          correctIndex: 0,
+          explanation: "A Tech Lead owns the full lifecycle from requirements and architecture to security, testing, and operations."
+        },
+        {
+          id: "q-tl-14-5",
+          prompt: "What happens when you complete all 14 modules in the Technical Lead Development Program with ≥80% on every assessment?",
+          options: [
+            "EduVoxPro automatically issues your verifiable Technical Lead & Systems Architect certificate with a unique Verification ID saved in Supabase.",
+            "Your progress resets to zero.",
+            "You lose access to completed modules.",
+            "Only Module 1 is marked complete."
+          ],
+          correctIndex: 0,
+          explanation: "Completing all 14 modules unlocks your official verifiable credential in `/dashboard` and `/certificate/[certificateId]`."
+        }
+      ]
+    )
+  ],
+  "professional-content-writing-masterclass": CONTENT_WRITING_MODULES
 };

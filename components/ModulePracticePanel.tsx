@@ -11,6 +11,8 @@ import {
   AlertCircle,
 } from "lucide-react";
 import { FRONTEND_MODULE_EXTRAS, type DownloadableResource } from "@/data/frontendExtras";
+import { TECH_LEAD_MODULE_EXTRAS } from "@/data/techLeadExtras";
+import { CONTENT_WRITING_MODULE_EXTRAS } from "@/data/contentWritingExtras";
 import { CodeBlock } from "@/components/CodeBlock";
 import { supabase } from "@/lib/supabase";
 
@@ -31,7 +33,10 @@ export const ModulePracticePanel: React.FC<ModulePracticePanelProps> = ({
   trackId,
   moduleId,
 }) => {
-  const extras = FRONTEND_MODULE_EXTRAS[moduleId];
+  const extras =
+    FRONTEND_MODULE_EXTRAS[moduleId] ||
+    TECH_LEAD_MODULE_EXTRAS[moduleId] ||
+    CONTENT_WRITING_MODULE_EXTRAS[moduleId];
   const [checkedItems, setCheckedItems] = useState<Record<number, boolean>>({});
   const [submissionUrl, setSubmissionUrl] = useState("");
   const [notes, setNotes] = useState("");

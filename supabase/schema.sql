@@ -366,6 +366,36 @@ VALUES
   '["Web Architecture, HTTP & Browser DevTools", "Semantic HTML5, Forms & Accessibility (ARIA)", "CSS3: Box Model, Flexbox, Grid & Responsive Design", "JavaScript ES6+, DOM Manipulation & Async Fetch", "APIs, JSON, Web Storage & Performance/SEO", "React.js: Components, Hooks, Router & Context API", "Clean Code, Git Branching & Vercel/Netlify Deployment", "6 Real-World Projects & Frontend Interview Readiness"]'::jsonb,
   9,
   'Beginners, students, aspiring frontend developers, and individuals preparing for software development careers.'
+),
+(
+  'track-technical-lead',
+  'technical-lead-development-program',
+  'Technical Lead Development Program',
+  'Technical Lead & Systems Architect',
+  'Advanced',
+  84,
+  99,
+  FALSE,
+  'Master software architecture, system design, engineering decision-making, code quality, DevOps, team leadership, and production reliability.',
+  'A comprehensive 14-module leadership and architecture program preparing software engineers to step into Technical Lead roles. Cover SOLID & design patterns, distributed system design, backend/frontend/database architecture, CI/CD & cloud rollbacks, code review & QA, agile delivery, incident response, and a full Technical Lead capstone.',
+  '["Technical Leadership & Architectural Ownership", "SOLID, Design Patterns & Clean Refactoring", "Distributed System Design & Scalability", "Backend API Security, Auth & Rate Limiting", "Frontend & Database Architecture (SQL/NoSQL)", "DevOps, CI/CD, Docker & Rollback Strategies", "Code Reviews, Testing & Technical Debt Strategy", "Agile Delivery, Incident RCA & Capstone Execution"]'::jsonb,
+  14,
+  'Software Developers, Full-Stack Developers, Frontend/Backend Engineers, and Senior Engineers transitioning into Technical Lead and Architecture roles.'
+),
+(
+  'track-professional-content-writing',
+  'professional-content-writing-masterclass',
+  'Professional Content Writing Masterclass',
+  'Professional Content Writer',
+  'Intermediate',
+  68,
+  99,
+  FALSE,
+  'Research, write, optimize, edit, and publish content that serves audiences and business goals.',
+  'A complete, portfolio-driven content writing certification covering grammar, research, SEO, web and landing page copy, persuasion, social media, email, storytelling, AI-assisted workflows, freelancing, and a real-world capstone.',
+  '["Audience Research & Search Intent", "SEO Articles & On-Page Optimization", "Website, Landing Page & Product Copy", "Persuasive Marketing & Brand Storytelling", "Social, Email & Professional Writing", "Editing, Portfolio & Freelance Project Management"]'::jsonb,
+  12,
+  'Beginners, students, aspiring freelance writers, bloggers, marketers, entrepreneurs, and professionals who want practical writing skills.'
 )
 ON CONFLICT (id) DO NOTHING;
 
