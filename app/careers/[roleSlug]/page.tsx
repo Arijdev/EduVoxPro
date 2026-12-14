@@ -43,7 +43,7 @@ function buildJobPostingJsonLd(role: CareerRole) {
       .map((r) => `• ${r}`)
       .join("\n")}\n\nRequired Qualifications:\n${role.requirements
       .map((r) => `• ${r}`)
-      .join("\n")}\n\nPreferred Certification:\n${role.preferredCertification} is an added advantage in hiring. It is not mandatory.`,
+      .join("\n")}\n\nPreferred Certificate:\nA certificate from EduVoxPro in ${role.preferredCertification} is an added advantage in hiring. It is not mandatory.`,
     identifier: {
       "@type": "PropertyValue",
       name: "EduVoxPro",

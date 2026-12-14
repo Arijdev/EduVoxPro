@@ -64,7 +64,7 @@ export default function CareersPage() {
                   {role.summary}
                 </p>
                 <p className="text-xs leading-relaxed text-accent">
-                  <strong>Preferred Certification:</strong> {role.preferredCertification} is an added advantage in hiring.
+                  <strong>Preferred Certificate:</strong> A certificate from EduVoxPro in {role.preferredCertification} is an added advantage in hiring.
                 </p>
               </div>
 

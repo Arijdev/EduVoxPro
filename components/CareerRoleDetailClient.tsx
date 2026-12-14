@@ -87,7 +87,7 @@ export function CareerRoleDetailClient({ role, jobPostingJsonLd }: CareerRoleDet
             </div>
 
             <p className="mt-4 text-xs sm:text-sm leading-relaxed text-accent bg-accent-soft/50 border-l-2 border-accent px-3 py-2.5">
-              <strong>Preferred Certification:</strong> {role.preferredCertification} from EduVoxPro is an added advantage in hiring.
+              <strong>Preferred Certificate:</strong> A certificate from EduVoxPro in {role.preferredCertification} is an added advantage in hiring.
             </p>
 
             <div className="p-6 sm:p-8 space-y-6">
@@ -218,7 +218,7 @@ export function CareerRoleDetailClient({ role, jobPostingJsonLd }: CareerRoleDet
             </p>
 
             <p className="mt-4 text-xs sm:text-sm leading-relaxed text-accent bg-accent-soft/50 border-l-2 border-accent px-3 py-2.5">
-              <strong>Preferred Certification:</strong> {role.preferredCertification} is an added advantage in hiring.
+              <strong>Preferred Certificate:</strong> A certificate from EduVoxPro in {role.preferredCertification} is an added advantage in hiring.
             </p>
           </div>
 
