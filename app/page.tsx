@@ -92,17 +92,17 @@ export default function HomePage() {
   };
 
   return (
-    <div className="pb-20">
+    <div className="home-page pb-20">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdData) }}
       />
 
       {/* ─── Hero (asymmetric 60/40) ─── */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 lg:pt-16 pb-20 sm:pb-24 lg:pb-28">
+      <section className="home-hero max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 lg:pt-16 pb-20 sm:pb-24 lg:pb-28">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           {/* Left: 60% copy */}
-          <div className="lg:col-span-7 space-y-8">
+          <div className="home-copy lg:col-span-7 space-y-8">
             <div className="inline-flex items-center border border-border bg-surface px-3 py-1.5">
               <span className="text-[11px] font-mono uppercase tracking-[0.14em] text-ink-muted">
                 Verified Engineering Tracks • Self-Paced
@@ -154,7 +154,7 @@ export default function HomePage() {
           </div>
 
           {/* Right: 40% visual proof — proper certificate format (proportionally scaled) */}
-          <div className="lg:col-span-5">
+          <div className="home-proof lg:col-span-5">
             <div className="border border-border bg-surface p-3 sm:p-4">
               <div className="flex items-center justify-between mb-3 px-1">
                 <span className="text-[11px] font-mono uppercase tracking-[0.14em] text-ink-subtle">Credential Preview</span>

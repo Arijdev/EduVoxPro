@@ -7,7 +7,7 @@ import { ShieldCheck, Gift, CheckCircle2 } from "lucide-react";
 
 export const Footer: React.FC = () => {
   return (
-    <footer className="border-t border-border bg-surface text-ink-muted py-12 px-4 sm:px-6 lg:px-8 text-sm">
+    <footer className="site-footer border-t border-border bg-surface text-ink-muted py-12 px-4 sm:px-6 lg:px-8 text-sm">
       <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8 mb-10">
         <div className="space-y-3 md:col-span-1">
           <div className="flex items-center gap-2.5">

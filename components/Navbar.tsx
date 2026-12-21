@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
@@ -14,6 +14,8 @@ import {
   Info,
   Mail,
   Briefcase,
+  Moon,
+  Sun,
 } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { useData } from "@/context/DataContext";
@@ -23,8 +25,37 @@ export const Navbar: React.FC = () => {
   const { user, logout, openAuthModal } = useAuth();
   const { enrollments } = useData();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [isDark, setIsDark] = useState(false);
+
+  useEffect(() => {
+    const savedTheme = window.localStorage.getItem("eduvoxpro-theme");
+    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    const dark = savedTheme === "dark" || (savedTheme !== "light" && prefersDark);
+    document.documentElement.dataset.theme = dark ? "dark" : "academic";
+    document.documentElement.style.colorScheme = dark ? "dark" : "light";
+    setIsDark(dark);
+  }, []);
+
+  const toggleTheme = () => {
+    const nextIsDark = !isDark;
+    document.documentElement.dataset.theme = nextIsDark ? "dark" : "academic";
+    document.documentElement.style.colorScheme = nextIsDark ? "dark" : "light";
+    window.localStorage.setItem("eduvoxpro-theme", nextIsDark ? "dark" : "light");
+    setIsDark(nextIsDark);
+  };
 
   const isActive = (path: string) => pathname === path;
+  const themeToggle = (
+    <button
+      type="button"
+      onClick={toggleTheme}
+      className="theme-toggle"
+      aria-label={`Switch to ${isDark ? "light" : "dark"} mode`}
+      title={`Switch to ${isDark ? "light" : "dark"} mode`}
+    >
+      {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+    </button>
+  );
 
   const linkClass = (active: boolean) =>
     `px-3 py-2 text-sm transition-colors inline-flex items-center gap-2 border-b-2 ${
@@ -34,7 +65,7 @@ export const Navbar: React.FC = () => {
     }`;
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-border bg-surface/95 backdrop-blur-sm">
+    <header className="site-header sticky top-0 z-40 w-full border-b border-border bg-surface/95 backdrop-blur-sm">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
         <Link href="/" className="flex items-center gap-2.5" aria-label="EduVoxPro home">
           <Image
@@ -54,12 +85,12 @@ export const Navbar: React.FC = () => {
         </Link>
 
         <nav className="hidden md:flex items-center gap-1">
-          <Link href="/" className={linkClass(isActive("/"))}>
+          <Link href="/" aria-current={isActive("/") ? "page" : undefined} className={linkClass(isActive("/"))}>
             <Home className="w-4 h-4" /> Home
           </Link>
 
           {user && (
-            <Link href="/dashboard" className={linkClass(isActive("/dashboard"))}>
+            <Link href="/dashboard" aria-current={isActive("/dashboard") ? "page" : undefined} className={linkClass(isActive("/dashboard"))}>
               <LayoutDashboard className="w-4 h-4" /> Dashboard
               {enrollments.length > 0 && (
                 <span className="font-mono text-[11px] text-ink-subtle">({enrollments.length})</span>
@@ -67,21 +98,22 @@ export const Navbar: React.FC = () => {
             </Link>
           )}
 
-          <Link href="/courses" className={linkClass(isActive("/courses"))}>
+          <Link href="/courses" aria-current={isActive("/courses") ? "page" : undefined} className={linkClass(isActive("/courses"))}>
             <BookOpen className="w-4 h-4" /> Courses
           </Link>
-          <Link href="/about" className={linkClass(isActive("/about"))}>
+          <Link href="/about" aria-current={isActive("/about") ? "page" : undefined} className={linkClass(isActive("/about"))}>
             <Info className="w-4 h-4" /> About
           </Link>
-          <Link href="/careers" className={linkClass(isActive("/careers"))}>
+          <Link href="/careers" aria-current={isActive("/careers") ? "page" : undefined} className={linkClass(isActive("/careers"))}>
             <Briefcase className="w-4 h-4" /> Careers
           </Link>
-          <Link href="/contact" className={linkClass(isActive("/contact"))}>
+          <Link href="/contact" aria-current={isActive("/contact") ? "page" : undefined} className={linkClass(isActive("/contact"))}>
             <Mail className="w-4 h-4" /> Contact
           </Link>
         </nav>
 
         <div className="hidden md:flex items-center gap-3">
+          {themeToggle}
           {user ? (
             <div className="flex items-center gap-3">
               <div className="flex items-center gap-2 px-3 py-1.5 border border-border bg-surface-alt">
@@ -123,7 +155,8 @@ export const Navbar: React.FC = () => {
           )}
         </div>
 
-        <div className="md:hidden flex items-center">
+        <div className="md:hidden flex items-center gap-2">
+          {themeToggle}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             className="p-2 border border-border text-ink hover:border-border-strong"
@@ -135,7 +168,7 @@ export const Navbar: React.FC = () => {
       </div>
 
       {mobileMenuOpen && (
-        <div className="md:hidden border-t border-border bg-surface px-4 py-4 space-y-1">
+        <div className="mobile-menu md:hidden border-t border-border bg-surface px-4 py-4 space-y-1">
           <Link href="/" onClick={() => setMobileMenuOpen(false)} className="block px-3 py-2 text-sm text-ink hover:bg-surface-alt">Home</Link>
           {user && <Link href="/dashboard" onClick={() => setMobileMenuOpen(false)} className="block px-3 py-2 text-sm text-ink hover:bg-surface-alt">Dashboard</Link>}
           <Link href="/courses" onClick={() => setMobileMenuOpen(false)} className="block px-3 py-2 text-sm text-ink hover:bg-surface-alt">Courses</Link>

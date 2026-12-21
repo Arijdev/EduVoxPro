@@ -121,7 +121,7 @@ export default function RootLayout({
         />
         <AuthProvider>
           <Navbar />
-          <main className="flex-1 print:block">
+          <main className="site-main flex-1 print:block">
             <DataProvider>
               {children}
               <CheckoutModal />
