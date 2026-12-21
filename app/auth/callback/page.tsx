@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
+import { LoaderCircle, ShieldCheck } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 
 export const dynamic = "force-dynamic";
@@ -33,5 +34,16 @@ export default function AuthCallback() {
     });
   }, [router]);
 
-  return null;
+  return (
+    <div className="callback-page" role="status" aria-live="polite">
+      <div className="callback-card">
+        <span className="callback-mark" aria-hidden="true">
+          <ShieldCheck className="h-6 w-6" />
+        </span>
+        <LoaderCircle className="callback-spinner h-5 w-5" aria-hidden="true" />
+        <h1>Securing your sign-in</h1>
+        <p>Finishing account verification and preparing your learning space.</p>
+      </div>
+    </div>
+  );
 }

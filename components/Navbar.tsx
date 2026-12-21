@@ -29,8 +29,7 @@ export const Navbar: React.FC = () => {
 
   useEffect(() => {
     const savedTheme = window.localStorage.getItem("eduvoxpro-theme");
-    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    const dark = savedTheme === "dark" || (savedTheme !== "light" && prefersDark);
+    const dark = savedTheme === "dark";
     document.documentElement.dataset.theme = dark ? "dark" : "academic";
     document.documentElement.style.colorScheme = dark ? "dark" : "light";
     setIsDark(dark);
@@ -44,7 +43,8 @@ export const Navbar: React.FC = () => {
     setIsDark(nextIsDark);
   };
 
-  const isActive = (path: string) => pathname === path;
+  const isActive = (path: string) =>
+    pathname === path || (path !== "/" && pathname.startsWith(`${path}/`));
   const themeToggle = (
     <button
       type="button"

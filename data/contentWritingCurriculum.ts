@@ -40,7 +40,7 @@ function question(
   return { id, prompt, options, correctIndex, explanation };
 }
 
-function module(
+function createContentModule(
   orderIndex: number,
   title: string,
   summary: string,
@@ -68,7 +68,7 @@ function module(
 }
 
 export const CONTENT_WRITING_MODULES: Module[] = [
-  module(1, "Introduction to Professional Content Writing",
+  createContentModule(1, "Introduction to Professional Content Writing",
     "Understand the content industry, core writing formats, writer responsibilities, career paths, and the difference between content writing and copywriting.",
     95,
     [
@@ -86,7 +86,7 @@ export const CONTENT_WRITING_MODULES: Module[] = [
       question("q-cw-1-5","Which item belongs in a professional writer's final QA process?",["Fact-check every critical claim","Remove all examples","Add unsupported superlatives","Use as many headings as possible"],0,"Final QA should verify accuracy, source attribution, links, clarity, formatting, and the requested call to action.")
     ]
   ),
-  module(2, "English Writing Fundamentals and Grammar",
+  createContentModule(2, "English Writing Fundamentals and Grammar",
     "Build clear sentences, correct paragraphs, accurate grammar, useful vocabulary, and an appropriate professional tone.",
     110,
     [
@@ -104,7 +104,7 @@ export const CONTENT_WRITING_MODULES: Module[] = [
       question("q-cw-2-5","Why should drafts be edited in separate passes?",["It prevents all mistakes without reading","Each pass can focus attention on grammar, structure, facts, and style","It makes editing longer by design","It eliminates the need for proofreading"],1,"Focused passes reduce cognitive overload and reveal different categories of error.")
     ]
   ),
-  module(3, "Research, Topic Selection and Audience Understanding",
+  createContentModule(3, "Research, Topic Selection and Audience Understanding",
     "Choose useful topics, analyze search intent and competitors, build audience personas, verify sources, and organize research ethically.",
     120,
     [
@@ -122,7 +122,7 @@ export const CONTENT_WRITING_MODULES: Module[] = [
       question("q-cw-3-5","Which is a valid fact-checking practice?",["Use an AI summary as the sole source","Triangulate key claims with independent primary sources","Delete uncertain sentences only","Assume older sources are always better"],1,"Important facts should be supported by credible, independent evidence.")
     ]
   ),
-  module(4, "Blog Writing and Article Writing",
+  createContentModule(4, "Blog Writing and Article Writing",
     "Structure articles, open with useful hooks, develop arguments, add evidence, write conclusions, and edit long-form posts.",
     130,
     [
@@ -140,7 +140,7 @@ export const CONTENT_WRITING_MODULES: Module[] = [
       question("q-cw-4-5","Why should subheadings be descriptive?",["They help search engines index every word","They help readers predict and locate useful information","They remove the need for an introduction","They guarantee high rankings"],1,"Clear headings improve navigation and comprehension.")
     ]
   ),
-  module(5, "SEO Content Writing",
+  createContentModule(5, "SEO Content Writing",
     "Understand search engines, keywords, on-page optimization, meta elements, linking, readability, and ethical optimization.",
     125,
     [
@@ -158,7 +158,7 @@ export const CONTENT_WRITING_MODULES: Module[] = [
       question("q-cw-5-5","What is a sign of keyword stuffing?",["Natural mention in a heading","Repeated awkward exact phrases that reduce readability","One relevant secondary term","A source-linked factual claim"],1,"Forced repetition harms readability and can weaken the content's usefulness.")
     ]
   ),
-  module(6, "Website Content and Landing Page Writing",
+  createContentModule(6, "Website Content and Landing Page Writing",
     "Create conversion-aware homepage, service, product, about, and landing page copy with a consistent brand voice.",
     125,
     [
@@ -176,7 +176,7 @@ export const CONTENT_WRITING_MODULES: Module[] = [
       question("q-cw-6-5","Which website claim is more responsible?",["Guaranteed success in seven days","Results vary; a 20-minute setup review identifies the right starting plan","We are the only valid solution","Everyone will save 50 percent"],1,"It is specific and avoids unsupported guarantees.")
     ]
   ),
-  module(7, "Copywriting and Persuasive Writing",
+  createContentModule(7, "Copywriting and Persuasive Writing",
     "Use ethical persuasion frameworks, audience psychology, benefits, objections, and sales-oriented copy without manipulation.",
     130,
     [
@@ -194,7 +194,7 @@ export const CONTENT_WRITING_MODULES: Module[] = [
       question("q-cw-7-5","How should objections be handled?",["By hiding limitations","With specific evidence and honest qualifications","By repeating the headline","By creating false fear"],1,"Responsible objections are answered with useful facts and transparent terms.")
     ]
   ),
-  module(8, "Social Media Content Writing",
+  createContentModule(8, "Social Media Content Writing",
     "Plan platform-specific posts, hooks, calls to action, calendars, brand consistency, and sustainable engagement.",
     115,
     [
@@ -212,7 +212,7 @@ export const CONTENT_WRITING_MODULES: Module[] = [
       question("q-cw-8-5","Which is a meaningful social media metric?",["Only follower count","Qualified visits or useful actions aligned with the post goal","Every like as revenue","Number of hashtags"],1,"Metrics should relate to the communication objective.")
     ]
   ),
-  module(9, "Email, Business and Professional Communication",
+  createContentModule(9, "Email, Business and Professional Communication",
     "Write clear email, newsletters, proposals, reports, client updates, and formal workplace instructions.",
     125,
     [
@@ -230,7 +230,7 @@ export const CONTENT_WRITING_MODULES: Module[] = [
       question("q-cw-9-5","Why are newsletter consent and unsubscribe controls important?",["They make emails longer","They respect user choice and applicable rules","They guarantee revenue","They remove the need for useful content"],1,"Respecting consent supports trust and compliance.")
     ]
   ),
-  module(10, "Storytelling and Creative Writing",
+  createContentModule(10, "Storytelling and Creative Writing",
     "Use narrative structure, vivid detail, authentic voice, brand stories, and ethical emotional engagement.",
     120,
     [
@@ -248,7 +248,7 @@ export const CONTENT_WRITING_MODULES: Module[] = [
       question("q-cw-10-5","Why should emotional detail be used carefully?",["Emotion is never useful","It can build relevance, but must not exploit or fabricate hardship","It guarantees engagement","It replaces evidence"],1,"Ethical storytelling uses emotion with context and truth.")
     ]
   ),
-  module(11, "AI Tools for Modern Content Writers",
+  createContentModule(11, "AI Tools for Modern Content Writers",
     "Use AI responsibly for ideation and drafting, while preserving research, originality, fact-checking, and editorial judgment.",
     125,
     [
@@ -266,7 +266,7 @@ export const CONTENT_WRITING_MODULES: Module[] = [
       question("q-cw-11-5","Who is accountable for the final published article?",["The language model","The human author and editor under organizational policy","No one","The reader"],1,"Publication responsibility remains with accountable people.")
     ]
   ),
-  module(12, "Freelancing, Portfolio Building and Capstone",
+  createContentModule(12, "Freelancing, Portfolio Building and Capstone",
     "Build a professional profile and portfolio, manage proposals and revisions, price work, communicate with clients, and complete a final content strategy.",
     150,
     [

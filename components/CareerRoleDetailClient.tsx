@@ -31,7 +31,7 @@ export function CareerRoleDetailClient({ role, jobPostingJsonLd }: CareerRoleDet
 
   if (hasApplied && existingApplication) {
     return (
-      <div className="bg-canvas text-ink pb-20">
+      <div className="career-detail-page bg-canvas text-ink pb-20">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jobPostingJsonLd) }}
@@ -153,7 +153,7 @@ export function CareerRoleDetailClient({ role, jobPostingJsonLd }: CareerRoleDet
   }
 
   return (
-    <div className="bg-canvas text-ink pb-20">
+    <div className="career-detail-page bg-canvas text-ink pb-20">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jobPostingJsonLd) }}

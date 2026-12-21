@@ -35,7 +35,7 @@ export const metadata: Metadata = {
 
 export default function CareersPage() {
   return (
-    <div className="bg-canvas text-ink pb-20">
+    <div className="careers-page bg-canvas text-ink pb-20">
       {/* ─── Open Positions ─── */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-border pb-4">
@@ -56,7 +56,7 @@ export default function CareersPage() {
           {CAREER_ROLES.map((role) => (
             <article
               key={role.id}
-              className="border border-border bg-surface hover:border-border-strong p-6 flex flex-col justify-between gap-6 transition-colors"
+              className="career-opening border border-border bg-surface hover:border-border-strong p-6 flex flex-col justify-between gap-6 transition-colors"
             >
               <div className="space-y-3">
                 <h2 className="text-xl font-bold text-ink">{role.title}</h2>

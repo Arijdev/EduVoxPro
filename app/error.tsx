@@ -10,7 +10,7 @@ export default function Error({
   reset: () => void;
 }) {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-slate-50 px-4">
+    <div className="error-page min-h-screen flex items-center justify-center bg-slate-50 px-4">
       <div className="max-w-xl text-center space-y-6">
         <div className="w-12 h-12 rounded-2xl bg-red-50 flex items-center justify-center mx-auto">
           <svg className="w-6 h-6 text-red-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">

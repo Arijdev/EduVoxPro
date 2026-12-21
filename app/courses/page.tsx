@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { TRACKS } from "@/data/curriculum";
 import { TrackCard } from "@/components/TrackCard";
@@ -8,125 +8,227 @@ import {
   Award,
   ArrowRight,
   Gift,
-  BookOpen,
   Filter,
   Layers,
   CheckCircle2,
-  Clock,
   Sparkles,
+  Search,
+  SlidersHorizontal,
+  ChevronDown,
+  X,
 } from "lucide-react";
 
+type CatalogFilter = "all" | "free" | "paid";
+type DifficultyFilter = "all" | "Beginner" | "Intermediate" | "Advanced";
+type CatalogSort = "recommended" | "shortest" | "modules" | "price-low" | "price-high";
+
 export default function CoursesPage() {
-  const [selectedFilter, setSelectedFilter] = useState<"all" | "free" | "paid">("all");
+  const [selectedFilter, setSelectedFilter] = useState<CatalogFilter>("all");
+  const [selectedDifficulty, setSelectedDifficulty] = useState<DifficultyFilter>("all");
+  const [searchQuery, setSearchQuery] = useState("");
+  const [sortBy, setSortBy] = useState<CatalogSort>("recommended");
 
-  const filteredTracks = TRACKS.filter((track) => {
-    if (selectedFilter === "free") return track.isFree;
-    if (selectedFilter === "paid") return !track.isFree;
-    return true;
+  const normalizedQuery = searchQuery.trim().toLowerCase();
+  const matchingTracks = TRACKS.filter((track) => {
+    const matchesDifficulty =
+      selectedDifficulty === "all" || track.difficulty === selectedDifficulty;
+    const searchableContent = [
+      track.title,
+      track.roleBadge,
+      track.tagline,
+      track.difficulty,
+      ...track.skillsCovered,
+    ]
+      .join(" ")
+      .toLowerCase();
+    const matchesSearch =
+      !normalizedQuery || searchableContent.includes(normalizedQuery);
+
+    return matchesDifficulty && matchesSearch;
   });
+  const filteredTracks = matchingTracks
+    .filter((track) => {
+      if (selectedFilter === "free") return track.isFree;
+      if (selectedFilter === "paid") return !track.isFree;
+      return true;
+    })
+    .sort((a, b) => {
+      if (sortBy === "shortest") return a.estimatedHours - b.estimatedHours;
+      if (sortBy === "modules") return b.modulesCount - a.modulesCount;
+      if (sortBy === "price-low") return a.priceINR - b.priceINR;
+      if (sortBy === "price-high") return b.priceINR - a.priceINR;
+      return 0;
+    });
 
-  const freeCount = TRACKS.filter((t) => t.isFree).length;
-  const paidCount = TRACKS.filter((t) => !t.isFree).length;
-  const totalModules = TRACKS.reduce((sum, t) => sum + t.modulesCount, 0);
+  const freeCount = matchingTracks.filter((track) => track.isFree).length;
+  const paidCount = matchingTracks.length - freeCount;
+  const freeTrackTotal = TRACKS.filter((track) => track.isFree).length;
+  const hasActiveFilters =
+    selectedFilter !== "all" ||
+    selectedDifficulty !== "all" ||
+    searchQuery.trim().length > 0;
+
+  const clearFilters = () => {
+    setSelectedFilter("all");
+    setSelectedDifficulty("all");
+    setSearchQuery("");
+    setSortBy("recommended");
+  };
 
   return (
-    <div className="space-y-12 sm:space-y-16 pb-16 sm:pb-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full overflow-x-clip">
-      {/* ─── Page Header ─── */}
-      <section className="relative pt-8 sm:pt-14 pb-6 sm:pb-8 text-center overflow-hidden">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-[500px] h-[280px] bg-gradient-to-tr from-indigo-100/30 via-sky-50/20 to-emerald-100/10 blur-[100px] rounded-full pointer-events-none -z-10" />
-
-        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-emerald-300 bg-emerald-50 text-emerald-700 text-xs font-mono font-bold mb-5 sm:mb-6">
-          <BookOpen className="w-3.5 h-3.5 shrink-0" />
-          <span>Certification Course Catalog</span>
+    <div className="courses-page space-y-8 sm:space-y-10 pb-16 sm:pb-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full overflow-x-clip">
+      <section className="catalog-page-title" aria-labelledby="courses-heading">
+        <div>
+          <span className="catalog-overline">Certification catalog</span>
+          <h1 id="courses-heading">Courses</h1>
         </div>
-
-        <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-slate-900 max-w-3xl mx-auto leading-[1.1] mb-4 break-words">
-          Choose Your Certification Track
-        </h1>
-
-        <p className="mt-3 text-sm sm:text-base text-slate-600 max-w-xl mx-auto leading-relaxed">
-          Comprehensive 7–10 module engineering curricula. Zero video fluff. High-density
-          documentation, architectural schematics, and an 80% MCQ gate to unlock every module.
+        <p>
+          <span>{TRACKS.length} tracks</span>
+          <span aria-hidden="true">·</span>
+          <span>{freeTrackTotal} free to start</span>
         </p>
+      </section>
 
-        {/* Quick stat line */}
-        <div className="mt-6 sm:mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-mono text-slate-500">
-          <span className="flex items-center gap-1.5">
-            <Layers className="w-3.5 h-3.5 text-slate-500" />
-            {TRACKS.length} Tracks
-          </span>
-          <span className="flex items-center gap-1.5">
-            <CheckCircle2 className="w-3.5 h-3.5 text-slate-500" />
-            {totalModules} Modules
-          </span>
-          <span className="flex items-center gap-1.5">
-            <Clock className="w-3.5 h-3.5 text-slate-500" />
-            80% MCQ Gate
-          </span>
+      <section className="catalog-controls" aria-label="Find a certification track">
+        <div className="catalog-control-row">
+          <label className="catalog-search">
+            <span className="sr-only">Search tracks by role or skill</span>
+            <Search className="catalog-search-icon" aria-hidden="true" />
+            <input
+              type="search"
+              value={searchQuery}
+              onChange={(event) => setSearchQuery(event.target.value)}
+              placeholder="Search a role, skill, or technology"
+              aria-controls="course-results"
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                className="catalog-clear-search"
+                onClick={() => setSearchQuery("")}
+                aria-label="Clear search"
+              >
+                <X aria-hidden="true" />
+              </button>
+            )}
+          </label>
+
+          <label className="catalog-select">
+            <SlidersHorizontal aria-hidden="true" />
+            <span className="sr-only">Sort tracks</span>
+            <select
+              value={sortBy}
+              onChange={(event) => setSortBy(event.target.value as CatalogSort)}
+              aria-label="Sort tracks"
+            >
+              <option value="recommended">Recommended</option>
+              <option value="shortest">Shortest first</option>
+              <option value="modules">Most modules</option>
+              <option value="price-low">Price: low to high</option>
+              <option value="price-high">Price: high to low</option>
+            </select>
+            <ChevronDown className="catalog-select-chevron" aria-hidden="true" />
+          </label>
+        </div>
+
+        <div className="catalog-control-row catalog-filter-row">
+          <div className="catalog-filter-group" role="group" aria-label="Filter by price">
+            <button
+              type="button"
+              onClick={() => setSelectedFilter("all")}
+              className="catalog-filter-button"
+              data-filter="all"
+              aria-pressed={selectedFilter === "all"}
+            >
+              <Filter aria-hidden="true" />
+              All <span>{matchingTracks.length}</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setSelectedFilter("free")}
+              className="catalog-filter-button"
+              data-filter="free"
+              aria-pressed={selectedFilter === "free"}
+            >
+              <Gift aria-hidden="true" />
+              Free <span>{freeCount}</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setSelectedFilter("paid")}
+              className="catalog-filter-button"
+              data-filter="paid"
+              aria-pressed={selectedFilter === "paid"}
+            >
+              <Award aria-hidden="true" />
+              Professional <span>{paidCount}</span>
+            </button>
+          </div>
+
+          <label className="catalog-select catalog-level-select">
+            <span className="catalog-select-caption">Level</span>
+            <span className="sr-only">Filter by difficulty level</span>
+            <select
+              value={selectedDifficulty}
+              onChange={(event) =>
+                setSelectedDifficulty(event.target.value as DifficultyFilter)
+              }
+              aria-label="Filter by difficulty level"
+            >
+              <option value="all">All levels</option>
+              <option value="Beginner">Beginner</option>
+              <option value="Intermediate">Intermediate</option>
+              <option value="Advanced">Advanced</option>
+            </select>
+            <ChevronDown className="catalog-select-chevron" aria-hidden="true" />
+          </label>
         </div>
       </section>
 
-      {/* ─── Filter Bar ─── */}
-      <section className="max-w-4xl mx-auto flex justify-center">
-        <div className="flex flex-wrap sm:inline-flex items-center justify-center gap-1.5 sm:gap-2 p-1.5 rounded-xl bg-slate-100 border border-slate-200 shadow-sm w-full sm:w-auto">
-          <button
-            type="button"
-            onClick={() => setSelectedFilter("all")}
-            className={`flex-1 sm:flex-initial justify-center px-4 py-2 sm:py-1.5 rounded-lg transition-all flex items-center gap-1.5 text-xs sm:text-sm font-semibold ${
-              selectedFilter === "all"
-                ? "bg-white text-slate-900 shadow-sm border border-slate-200"
-                : "text-slate-500 hover:text-slate-800 hover:bg-slate-200"
-            }`}
-          >
-            <Filter className="w-3.5 h-3.5 shrink-0" />
-            <span>All ({TRACKS.length})</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => setSelectedFilter("free")}
-            className={`flex-1 sm:flex-initial justify-center px-4 py-2 sm:py-1.5 rounded-lg transition-all flex items-center gap-1.5 text-xs sm:text-sm font-semibold ${
-              selectedFilter === "free"
-                ? "bg-emerald-50 text-emerald-800 border border-emerald-300 shadow-sm"
-                : "text-slate-500 hover:text-emerald-700 hover:bg-emerald-100"
-            }`}
-          >
-            <Gift className="w-3.5 h-3.5 shrink-0" />
-            <span>Free ({freeCount})</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => setSelectedFilter("paid")}
-            className={`flex-1 sm:flex-initial justify-center px-4 py-2 sm:py-1.5 rounded-lg transition-all flex items-center gap-1.5 text-xs sm:text-sm font-semibold ${
-              selectedFilter === "paid"
-                ? "bg-white text-slate-900 shadow-sm border border-slate-200"
-                : "text-slate-500 hover:text-slate-800 hover:bg-slate-200"
-            }`}
-          >
-            <Award className="w-3.5 h-3.5 shrink-0" />
-            <span>Paid ({paidCount})</span>
-          </button>
+      <section className="catalog-results" aria-labelledby="catalog-results-heading">
+        <div className="catalog-results-heading">
+          <div>
+            <span className="catalog-overline">The catalog</span>
+            <h2 id="catalog-results-heading">Explore all tracks</h2>
+          </div>
+          <div className="catalog-results-meta" aria-live="polite">
+            <strong>{filteredTracks.length}</strong>
+            <span>{filteredTracks.length === 1 ? "track" : "tracks"} to explore</span>
+            {hasActiveFilters && (
+              <button type="button" className="catalog-inline-reset" onClick={clearFilters}>
+                Reset
+              </button>
+            )}
+          </div>
         </div>
-      </section>
 
-      {/* ─── Tracks Grid ─── */}
-      <section className="max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-          {filteredTracks.map((track) => (
-            <TrackCard key={track.id} track={track} />
+        <div
+          id="course-results"
+          className="catalog-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6"
+        >
+          {filteredTracks.map((track, index) => (
+            <div
+              key={track.id}
+              className="catalog-card-wrap"
+              style={{ animationDelay: `${Math.min(index, 8) * 45}ms` }}
+            >
+              <TrackCard track={track} showCurriculumLink />
+            </div>
           ))}
         </div>
+
         {filteredTracks.length === 0 && (
-          <div className="rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-12 text-center">
-            <div className="w-14 h-14 mx-auto rounded-full bg-slate-200 flex items-center justify-center text-slate-400 mb-4">
-              <BookOpen className="w-7 h-7" />
-            </div>
-            <h3 className="text-lg font-bold text-slate-900 mb-1">No tracks found</h3>
-            <p className="text-sm text-slate-500">Try adjusting your filter selection.</p>
+          <div className="catalog-empty">
+            <div className="catalog-empty-icon"><Search aria-hidden="true" /></div>
+            <h3>No tracks match those filters</h3>
+            <p>Try another skill or level, or reset the catalog to see every track.</p>
+            <button type="button" className="catalog-reset-button" onClick={clearFilters}>
+              Clear filters
+            </button>
           </div>
         )}
       </section>
 
-      {/* ─── Track Structure Highlights ─── */}
       <section className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
         {[
           {
@@ -161,7 +263,6 @@ export default function CoursesPage() {
         })}
       </section>
 
-      {/* ─── Free Tracks Spotlight ─── */}
       <section className="rounded-2xl sm:rounded-3xl border border-emerald-200 bg-gradient-to-r from-emerald-50 via-white to-white p-5 sm:p-8 lg:p-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 sm:gap-8 shadow-card">
         <div className="space-y-3 max-w-xl">
           <span className="inline-block text-[11px] font-mono uppercase font-bold tracking-wider px-2.5 py-1 rounded-md bg-emerald-100 border border-emerald-300 text-emerald-800">

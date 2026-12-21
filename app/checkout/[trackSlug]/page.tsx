@@ -105,7 +105,7 @@ export default function CheckoutPage() {
 
   if (!track) {
     return (
-      <div className="max-w-2xl mx-auto px-4 py-20 text-center space-y-4">
+      <div className="checkout-state-page max-w-2xl mx-auto px-4 py-20 text-center space-y-4">
         <h1 className="text-2xl font-bold text-slate-900">Track not found</h1>
         <p className="text-slate-600">The checkout link is invalid or the track is unavailable.</p>
         <Link href="/courses" className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-accent-indigo text-white font-semibold">
@@ -117,7 +117,7 @@ export default function CheckoutPage() {
 
   if (track.isFree || track.priceINR === 0) {
     return (
-      <div className="max-w-2xl mx-auto px-4 py-20 text-center space-y-4">
+      <div className="checkout-state-page max-w-2xl mx-auto px-4 py-20 text-center space-y-4">
         <h1 className="text-2xl font-bold text-slate-900">This track is free</h1>
         <p className="text-slate-600">No payment is required. You can enroll directly from the course page.</p>
         <Link href={`/learn/${track.slug}`} className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-accent-indigo text-white font-semibold">
@@ -257,7 +257,7 @@ const handlePay = async () => {
   };
 
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+    <div className="checkout-page max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
       <div className="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <Link href={`/learn/${track.slug}`} className="inline-flex items-center gap-1.5 text-sm text-slate-600 hover:text-accent-indigo font-medium">
           <ArrowLeft className="w-4 h-4" /> Back to course

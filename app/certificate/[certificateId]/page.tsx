@@ -177,7 +177,7 @@ export default function CertificatePage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-background">
+      <div className="certificate-state-page min-h-screen flex items-center justify-center bg-background">
         <div className="flex items-center gap-2 text-ink-muted text-sm">
           <Loader2 className="w-4 h-4 animate-spin" />
           <span>Verifying credential…</span>
@@ -188,7 +188,7 @@ export default function CertificatePage() {
 
   if (notFound || !certificate) {
     return (
-      <div className="min-h-screen py-16 px-4 bg-background">
+      <div className="certificate-state-page min-h-screen py-16 px-4 bg-background">
         <div className="max-w-xl mx-auto border border-border bg-surface p-8 text-center space-y-4">
           <div className="w-12 h-12 mx-auto rounded-full border border-red-200 bg-red-50 flex items-center justify-center">
             <ShieldAlert className="w-6 h-6 text-red-600" />
@@ -224,7 +224,7 @@ export default function CertificatePage() {
   const qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=${encodeURIComponent(verifyUrl)}`;
 
   return (
-    <div className="min-h-screen py-8 px-4 sm:px-6 lg:px-8 space-y-6 bg-background print:min-h-0 print:p-0 print:space-y-0 print:bg-white">
+    <div className="certificate-page min-h-screen py-8 px-4 sm:px-6 lg:px-8 space-y-6 bg-background print:min-h-0 print:p-0 print:space-y-0 print:bg-white">
       {credentialJsonLd && (
         <script
           type="application/ld+json"

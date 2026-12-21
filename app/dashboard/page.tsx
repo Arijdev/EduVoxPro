@@ -49,7 +49,7 @@ export default function DashboardPage() {
 
   if (!user) {
     return (
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div className="dashboard-page max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
         <p className="text-center text-slate-700">Please sign in to view your dashboard.</p>
         <div className="flex justify-center mt-4">
           <button
@@ -72,7 +72,7 @@ export default function DashboardPage() {
   }, 0);
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8 bg-background min-h-screen">
+    <div className="dashboard-page max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8 bg-background min-h-screen">
       
       {/* ─── Profile / Stats Banner ─── */}
       <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-8 flex flex-col md:flex-row md:items-start md:justify-between gap-6 shadow-card relative overflow-hidden">
