@@ -279,7 +279,7 @@ export default function CertificatePage() {
           className="certificate-scale-wrapper relative w-full aspect-[1.414/1] overflow-hidden bg-[#FFFEFA] border border-[#D6C48A]"
         >
           <div
-            className="certificate-canvas bg-[#FFFEFA] text-[#1C1917]"
+            className="certificate-canvas bg-[#FFFEFA] text-[#1D2C25]"
             style={{
               width: "800px",
               height: "566px",
@@ -302,24 +302,24 @@ export default function CertificatePage() {
                         className="w-11 h-11 shrink-0"
                       />
                       <div className="leading-tight">
-                        <div className="text-[18px] font-semibold tracking-tight text-[#0F172A]">
-                          EduVox<span className="text-[#1D4ED8]">Pro</span>
+                        <div className="text-[18px] font-semibold tracking-tight text-[#1D2C25]">
+                          EduVox<span className="text-[#A8432B]">Pro</span>
                         </div>
-                        <div className="text-[9px] font-mono uppercase tracking-[0.14em] text-[#64748B] mt-1">
+                        <div className="text-[9px] font-mono uppercase tracking-[0.14em] text-[#56675D] mt-1">
                           Institute of Technical Mastery
                         </div>
                       </div>
                     </div>
-                    <span className="text-[9px] font-mono uppercase tracking-[0.12em] text-[#334155] border border-[#CBD5E1] bg-white/70 px-3 py-2 leading-none shrink-0">
+                    <span className="text-[9px] font-mono uppercase tracking-[0.12em] text-[#3F5146] border border-[#D8CCB9] bg-white/70 px-3 py-2 leading-none shrink-0">
                       Verifiable Credential
                     </span>
                   </div>
 
                   <div className="flex flex-col items-center gap-2 pt-1">
-                    <h1 className="text-[32px] font-semibold tracking-[0.16em] uppercase text-[#0F172A] leading-tight">
+                    <h1 className="text-[32px] font-semibold tracking-[0.16em] uppercase text-[#1D2C25] leading-tight">
                       Certificate of Mastery
                     </h1>
-                    <p className="text-[12px] uppercase tracking-[0.14em] text-[#64748B] leading-tight">
+                    <p className="text-[12px] uppercase tracking-[0.14em] text-[#56675D] leading-tight">
                       This is to certify that
                     </p>
                   </div>
@@ -327,25 +327,25 @@ export default function CertificatePage() {
 
                 {/* Middle: certification statement */}
                 <div className="flex flex-1 flex-col items-center justify-center gap-2.5 py-2">
-                  <p className="text-[46px] font-semibold tracking-tight text-[#0F172A] underline decoration-[#C7D2FE] underline-offset-[8px] decoration-[2px] leading-tight max-w-[700px]">
+                  <p className="text-[46px] font-semibold tracking-tight text-[#1D2C25] underline decoration-[#E5B49D] underline-offset-[8px] decoration-[2px] leading-tight max-w-[700px]">
                     {certificate.studentName}
                   </p>
-                  <p className="text-[13px] text-[#475569] leading-[1.7] max-w-[580px]">
+                  <p className="text-[13px] text-[#3F5146] leading-[1.7] max-w-[580px]">
                     has successfully completed the curriculum and met the 80% assessment requirement for
                   </p>
-                  <p className="text-[18px] font-semibold text-[#0F172A] border border-[#E2E8F0] bg-white/70 px-6 py-2.5 leading-snug max-w-[640px]">
+                  <p className="text-[18px] font-semibold text-[#1D2C25] border border-[#D8CCB9] bg-white/70 px-6 py-2.5 leading-snug max-w-[640px]">
                     {certificate.trackTitle}
                   </p>
-                  <p className="text-[11px] text-[#64748B] font-mono leading-tight pt-1">
+                  <p className="text-[11px] text-[#56675D] font-mono leading-tight pt-1">
                     Modules: {track?.modulesCount ?? "—"}&nbsp;&nbsp;•&nbsp;&nbsp;Score:{" "}
                     {certificate.scoreAverage}%&nbsp;&nbsp;•&nbsp;&nbsp;Issued: {certificate.issueDate}
                   </p>
                 </div>
 
                 {/* Bottom: signatures, seal, verification */}
-                <div className="grid grid-cols-3 items-end gap-6 pt-3 border-t border-[#E2E8F0]">
+                <div className="grid grid-cols-3 items-end gap-6 pt-3 border-t border-[#D8CCB9]">
                   <div className="flex flex-col items-start text-left gap-1">
-                    <div className="w-[160px] border-b border-[#CBD5E1] pb-1 mb-1">
+                    <div className="w-[160px] border-b border-[#D8CCB9] pb-1 mb-1">
                       <Image
                         src="/signature-arij.svg"
                         alt="Arij Chowdhury signature"
@@ -354,29 +354,29 @@ export default function CertificatePage() {
                         className="h-[28px] w-auto"
                       />
                     </div>
-                    <div className="text-[10px] font-mono uppercase tracking-[0.06em] text-[#334155] leading-snug">
+                    <div className="text-[10px] font-mono uppercase tracking-[0.06em] text-[#3F5146] leading-snug">
                       Arij Chowdhury
                     </div>
-                    <div className="text-[9px] text-[#64748B] leading-snug">
+                    <div className="text-[9px] text-[#56675D] leading-snug">
                       Founder &amp; Program Director
                     </div>
-                    <div className="text-[8px] text-[#64748B] leading-snug">EduVoxPro</div>
+                    <div className="text-[8px] text-[#56675D] leading-snug">EduVoxPro</div>
                   </div>
 
                   <div className="flex flex-col items-center justify-end gap-1.5 pb-1">
                     <div className="w-12 h-12 rounded-full border border-[#D6C48A] bg-[#FFFDF5] flex items-center justify-center">
-                      <ShieldCheck className="w-6 h-6 text-[#1D4ED8]" />
+                      <ShieldCheck className="w-6 h-6 text-[#A8432B]" />
                     </div>
-                    <div className="text-[9px] font-mono uppercase tracking-[0.1em] text-[#64748B] leading-none">
+                    <div className="text-[9px] font-mono uppercase tracking-[0.1em] text-[#56675D] leading-none">
                       Verified
                     </div>
                   </div>
 
                   <div className="flex flex-col items-end justify-end text-right gap-1.5 pb-1">
-                    <div className="p-1 bg-white border border-[#E2E8F0]">
+                    <div className="p-1 bg-white border border-[#D8CCB9]">
                       <img src={qrSrc} alt="Verification QR code" className="w-[64px] h-[64px] block" />
                     </div>
-                    <div className="text-[9px] font-mono text-[#334155] leading-snug max-w-[180px] break-all">
+                    <div className="text-[9px] font-mono text-[#3F5146] leading-snug max-w-[180px] break-all">
                       ID: {certificate.verificationId}
                     </div>
                   </div>

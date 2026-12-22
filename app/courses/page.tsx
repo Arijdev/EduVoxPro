@@ -5,17 +5,11 @@ import Link from "next/link";
 import { TRACKS } from "@/data/curriculum";
 import { TrackCard } from "@/components/TrackCard";
 import {
-  Award,
-  ArrowRight,
-  Gift,
-  Filter,
-  Layers,
-  CheckCircle2,
-  Sparkles,
   Search,
   SlidersHorizontal,
-  ChevronDown,
   X,
+  BookOpen,
+  RotateCcw,
 } from "lucide-react";
 
 type CatalogFilter = "all" | "free" | "paid";
@@ -46,6 +40,7 @@ export default function CoursesPage() {
 
     return matchesDifficulty && matchesSearch;
   });
+
   const filteredTracks = matchingTracks
     .filter((track) => {
       if (selectedFilter === "free") return track.isFree;
@@ -76,231 +71,155 @@ export default function CoursesPage() {
   };
 
   return (
-    <div className="courses-page space-y-8 sm:space-y-10 pb-16 sm:pb-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full overflow-x-clip">
-      <section className="catalog-page-title" aria-labelledby="courses-heading">
-        <div>
-          <span className="catalog-overline">Certification catalog</span>
-          <h1 id="courses-heading">Courses</h1>
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-10 pb-20 space-y-8">
+      {/* Compact Header — straight to the courses */}
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-border pb-6">
+        <div className="space-y-2">
+          <span className="gloss-badge-blue px-3 py-1 text-[11px] font-mono font-bold uppercase tracking-[0.1em]">
+            <BookOpen className="w-3.5 h-3.5" /> Certification Catalog
+          </span>
+          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-ink">
+            All Certification Tracks
+          </h1>
         </div>
-        <p>
-          <span>{TRACKS.length} tracks</span>
-          <span aria-hidden="true">·</span>
-          <span>{freeTrackTotal} free to start</span>
-        </p>
-      </section>
+        <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-ink-muted">
+          <span className="gloss-badge px-3 py-1.5 font-mono text-ink">{TRACKS.length} tracks</span>
+          <span className="gloss-badge-green px-3 py-1.5 font-mono">{freeTrackTotal} free to start</span>
+        </div>
+      </div>
 
-      <section className="catalog-controls" aria-label="Find a certification track">
-        <div className="catalog-control-row">
-          <label className="catalog-search">
-            <span className="sr-only">Search tracks by role or skill</span>
-            <Search className="catalog-search-icon" aria-hidden="true" />
+      {/* Glossy Search & Filter Controls */}
+      <section className="gloss-panel p-4 sm:p-5 space-y-4" aria-label="Find a certification track">
+        <div className="flex flex-col md:flex-row gap-3">
+          <div className="relative flex-1">
+            <Search className="w-4 h-4 text-ink-subtle absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true" />
             <input
               type="search"
               value={searchQuery}
               onChange={(event) => setSearchQuery(event.target.value)}
-              placeholder="Search a role, skill, or technology"
+              placeholder="Search by role, skill, or technology (e.g. AI, React, Writing)..."
               aria-controls="course-results"
+              className="gloss-input pl-10 pr-10 py-2.5 text-sm font-medium"
             />
             {searchQuery && (
               <button
                 type="button"
-                className="catalog-clear-search"
                 onClick={() => setSearchQuery("")}
                 aria-label="Clear search"
+                className="absolute right-3 top-1/2 -translate-y-1/2 p-1 rounded-full text-ink-subtle hover:text-ink hover:bg-surface-alt"
               >
-                <X aria-hidden="true" />
+                <X className="w-4 h-4" />
               </button>
             )}
-          </label>
+          </div>
 
-          <label className="catalog-select">
-            <SlidersHorizontal aria-hidden="true" />
-            <span className="sr-only">Sort tracks</span>
+          <div className="relative md:w-56 shrink-0">
+            <SlidersHorizontal className="w-4 h-4 text-ink-subtle absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true" />
             <select
               value={sortBy}
               onChange={(event) => setSortBy(event.target.value as CatalogSort)}
               aria-label="Sort tracks"
+              className="gloss-input pl-10 pr-4 py-2.5 text-sm font-semibold cursor-pointer"
             >
-              <option value="recommended">Recommended</option>
-              <option value="shortest">Shortest first</option>
-              <option value="modules">Most modules</option>
-              <option value="price-low">Price: low to high</option>
-              <option value="price-high">Price: high to low</option>
+              <option value="recommended">Sort: Recommended</option>
+              <option value="shortest">Shortest First</option>
+              <option value="modules">Most Modules</option>
+              <option value="price-low">Price: Low to High</option>
+              <option value="price-high">Price: High to Low</option>
             </select>
-            <ChevronDown className="catalog-select-chevron" aria-hidden="true" />
-          </label>
+          </div>
         </div>
 
-        <div className="catalog-control-row catalog-filter-row">
-          <div className="catalog-filter-group" role="group" aria-label="Filter by price">
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+          {/* Fee Type Pills */}
+          <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
               onClick={() => setSelectedFilter("all")}
-              className="catalog-filter-button"
-              data-filter="all"
-              aria-pressed={selectedFilter === "all"}
+              className={`px-3.5 py-1.5 text-xs sm:text-sm font-bold rounded-xl ${
+                selectedFilter === "all" ? "gloss-btn-primary" : "gloss-btn-secondary"
+              }`}
             >
-              <Filter aria-hidden="true" />
-              All <span>{matchingTracks.length}</span>
+              All ({matchingTracks.length})
             </button>
             <button
               type="button"
               onClick={() => setSelectedFilter("free")}
-              className="catalog-filter-button"
-              data-filter="free"
-              aria-pressed={selectedFilter === "free"}
+              className={`px-3.5 py-1.5 text-xs sm:text-sm font-bold rounded-xl ${
+                selectedFilter === "free" ? "gloss-btn-success" : "gloss-btn-secondary"
+              }`}
             >
-              <Gift aria-hidden="true" />
-              Free <span>{freeCount}</span>
+              Free ({freeCount})
             </button>
             <button
               type="button"
               onClick={() => setSelectedFilter("paid")}
-              className="catalog-filter-button"
-              data-filter="paid"
-              aria-pressed={selectedFilter === "paid"}
+              className={`px-3.5 py-1.5 text-xs sm:text-sm font-bold rounded-xl ${
+                selectedFilter === "paid" ? "gloss-btn-primary" : "gloss-btn-secondary"
+              }`}
             >
-              <Award aria-hidden="true" />
-              Professional <span>{paidCount}</span>
+              Professional ({paidCount})
             </button>
           </div>
 
-          <label className="catalog-select catalog-level-select">
-            <span className="catalog-select-caption">Level</span>
-            <span className="sr-only">Filter by difficulty level</span>
-            <select
-              value={selectedDifficulty}
-              onChange={(event) =>
-                setSelectedDifficulty(event.target.value as DifficultyFilter)
-              }
-              aria-label="Filter by difficulty level"
-            >
-              <option value="all">All levels</option>
-              <option value="Beginner">Beginner</option>
-              <option value="Intermediate">Intermediate</option>
-              <option value="Advanced">Advanced</option>
-            </select>
-            <ChevronDown className="catalog-select-chevron" aria-hidden="true" />
-          </label>
-        </div>
-      </section>
+          {/* Difficulty Pills */}
+          <div className="flex flex-wrap items-center gap-1.5">
+            {(["all", "Beginner", "Intermediate", "Advanced"] as DifficultyFilter[]).map((level) => (
+              <button
+                key={level}
+                type="button"
+                onClick={() => setSelectedDifficulty(level)}
+                className={`px-3 py-1.5 text-xs font-bold rounded-xl transition-all ${
+                  selectedDifficulty === level
+                    ? "bg-accent-soft text-accent border border-accent/40 shadow-sm"
+                    : "text-ink-muted hover:text-ink border border-transparent hover:bg-surface-alt"
+                }`}
+              >
+                {level === "all" ? "All Levels" : level}
+              </button>
+            ))}
 
-      <section className="catalog-results" aria-labelledby="catalog-results-heading">
-        <div className="catalog-results-heading">
-          <div>
-            <span className="catalog-overline">The catalog</span>
-            <h2 id="catalog-results-heading">Explore all tracks</h2>
-          </div>
-          <div className="catalog-results-meta" aria-live="polite">
-            <strong>{filteredTracks.length}</strong>
-            <span>{filteredTracks.length === 1 ? "track" : "tracks"} to explore</span>
             {hasActiveFilters && (
-              <button type="button" className="catalog-inline-reset" onClick={clearFilters}>
-                Reset
+              <button
+                type="button"
+                onClick={clearFilters}
+                className="ml-1 inline-flex items-center gap-1 px-3 py-1.5 text-xs font-bold text-ink-muted hover:text-accent transition-colors"
+              >
+                <RotateCcw className="w-3.5 h-3.5" /> Reset
               </button>
             )}
           </div>
         </div>
+      </section>
 
-        <div
-          id="course-results"
-          className="catalog-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6"
-        >
-          {filteredTracks.map((track, index) => (
-            <div
-              key={track.id}
-              className="catalog-card-wrap"
-              style={{ animationDelay: `${Math.min(index, 8) * 45}ms` }}
-            >
-              <TrackCard track={track} showCurriculumLink />
-            </div>
-          ))}
-        </div>
-
-        {filteredTracks.length === 0 && (
-          <div className="catalog-empty">
-            <div className="catalog-empty-icon"><Search aria-hidden="true" /></div>
-            <h3>No tracks match those filters</h3>
-            <p>Try another skill or level, or reset the catalog to see every track.</p>
-            <button type="button" className="catalog-reset-button" onClick={clearFilters}>
-              Clear filters
+      {/* Results Grid */}
+      <section id="course-results" aria-live="polite">
+        {filteredTracks.length === 0 ? (
+          <div className="gloss-panel p-12 text-center space-y-4">
+            <h2 className="text-xl font-extrabold text-ink">No matching tracks found</h2>
+            <p className="text-sm text-ink-muted max-w-md mx-auto">
+              Try adjusting your search keywords or clearing your active filters to view all available certification tracks.
+            </p>
+            <button onClick={clearFilters} className="gloss-btn-primary px-5 py-2.5 text-sm">
+              Show All Tracks
             </button>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {filteredTracks.map((track) => (
+              <TrackCard key={track.id} track={track} showCurriculumLink />
+            ))}
           </div>
         )}
       </section>
 
-      <section className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
-        {[
-          {
-            title: "7–10 Modules",
-            icon: Layers,
-            color: "bg-indigo-50 border-indigo-200 text-accent-indigo",
-            body: "Every track is broken into focused modules with reading, code, and a mastery quiz.",
-          },
-          {
-            title: "5 MCQs Per Module",
-            icon: CheckCircle2,
-            color: "bg-emerald-50 border-emerald-200 text-accent-emerald",
-            body: "Five deep questions per module. Score 80%+ to unlock the next chapter.",
-          },
-          {
-            title: "Verifiable Certificate",
-            icon: Award,
-            color: "bg-sky-50 border-sky-200 text-accent-cyan",
-            body: "Earn a print-ready diploma with a unique Verification ID and QR code.",
-          },
-        ].map(({ title, icon: Icon, color, body }) => {
-          const [bgCls, borderCls, textCls] = color.split(" ");
-          return (
-            <div key={title} className={`rounded-2xl border p-6 bg-white shadow-sm ${bgCls} ${borderCls}`}>
-              <div className={`w-10 h-10 rounded-xl flex items-center justify-center mb-4 ${bgCls} ${textCls}`}>
-                <Icon className="w-5 h-5" />
-              </div>
-              <h4 className="text-lg font-bold text-slate-900 mb-2">{title}</h4>
-              <p className="text-sm text-slate-600 leading-relaxed">{body}</p>
-            </div>
-          );
-        })}
-      </section>
-
-      <section className="rounded-2xl sm:rounded-3xl border border-emerald-200 bg-gradient-to-r from-emerald-50 via-white to-white p-5 sm:p-8 lg:p-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 sm:gap-8 shadow-card">
-        <div className="space-y-3 max-w-xl">
-          <span className="inline-block text-[11px] font-mono uppercase font-bold tracking-wider px-2.5 py-1 rounded-md bg-emerald-100 border border-emerald-300 text-emerald-800">
-            START FOR FREE
-          </span>
-          <h3 className="text-xl sm:text-3xl font-black text-slate-900 break-words">
-            100% Free Coursework. 100% Free Certificates.
-          </h3>
-          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            Foundations of Modern Web Technologies and AI Prompt Engineering & Ethics bypass payment
-            entirely and issue permanent verifiable certificates upon passing the 80% threshold.
-          </p>
-        </div>
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full md:w-auto shrink-0">
-          <Link
-            href="/learn/foundations-of-modern-web-technologies"
-            className="py-3 px-5 rounded-xl bg-gradient-to-r from-accent-emerald to-teal-500 text-white font-bold text-xs sm:text-sm hover:scale-105 transition-all shadow-lg shadow-emerald-200 inline-flex items-center justify-center gap-2"
-          >
-            <Gift className="w-3.5 h-3.5 shrink-0" />
-            <span>Web Technologies</span>
-          </Link>
-          <Link
-            href="/learn/ai-prompt-engineering-ethics"
-            className="py-3 px-5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-bold text-xs sm:text-sm transition-colors inline-flex items-center justify-center gap-2"
-          >
-            <Sparkles className="w-3.5 h-3.5 shrink-0" />
-            <span>AI Ethics</span>
-          </Link>
-        </div>
-      </section>
-
-      <div className="text-center mt-12">
-        <Link
-          href="/"
-          className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-bold text-sm transition-colors"
-        >
-          <ArrowRight className="w-4 h-4 rotate-180" />
-          <span>Return to Home</span>
+      {/* Subtle Bottom Helper */}
+      <div className="gloss-panel p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <p className="text-sm text-ink-muted">
+          <strong className="text-ink">Not sure where to start?</strong> Begin with our free Modern Web Technologies or AI Prompt Engineering tracks—no card required.
+        </p>
+        <Link href="/contact" className="gloss-btn-secondary px-4 py-2 text-xs sm:text-sm shrink-0">
+          Ask Our Team
         </Link>
       </div>
     </div>

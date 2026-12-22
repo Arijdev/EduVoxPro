@@ -235,7 +235,7 @@ const handlePay = async () => {
           trackId: track.id,
           userId: user.id,
         },
-        theme: { color: "#4F46E5" },
+        theme: { color: "#A8432B" },
         modal: {
           ondismiss: () => {
             setIsProcessing(false);

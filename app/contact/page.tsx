@@ -182,7 +182,7 @@ export default function ContactPage() {
     <div className="contact-page max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 pb-12">
       {/* ─── Page Header ─── */}
       <section className="relative text-center mb-6 sm:mb-8">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[420px] h-[180px] bg-gradient-to-tr from-indigo-100/40 via-sky-50/30 to-emerald-100/20 blur-[100px] rounded-full pointer-events-none -z-10" />
+        <div className="contact-page-glow absolute top-0 left-1/2 -translate-x-1/2 w-[420px] h-[180px] bg-gradient-to-tr from-indigo-100/40 via-sky-50/30 to-emerald-100/20 blur-[100px] rounded-full pointer-events-none -z-10" />
 
         <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-emerald-300 bg-emerald-50 text-emerald-700 text-xs font-mono font-bold mb-3">
           <Mail className="w-3.5 h-3.5" />

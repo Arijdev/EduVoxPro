@@ -190,7 +190,7 @@ const handleRazorpayPay = async () => {
           email: currentUser?.email || "",
         },
         theme: {
-          color: "#4F46E5",
+          color: "#A8432B",
         },
         modal: {
           ondismiss: () => {

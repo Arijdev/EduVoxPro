@@ -17,8 +17,8 @@ export default function OpengraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "72px 84px",
-          background: "#0B1220",
-          color: "#F8FAFC",
+          background: "linear-gradient(135deg, #F5F1E8, #ECE6DA)",
+          color: "#1D2C25",
           fontFamily: "sans-serif",
         }}
       >
@@ -28,7 +28,7 @@ export default function OpengraphImage() {
               width: 56,
               height: 56,
               borderRadius: 14,
-              background: "#2563EB",
+              background: "#1D2C25",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
@@ -39,7 +39,7 @@ export default function OpengraphImage() {
             E
           </div>
           <div style={{ fontSize: 34, fontWeight: 700, letterSpacing: "-0.02em" }}>
-            EduVoxPro
+            EduVox<span style={{ color: "#A8432B" }}>Pro</span>
           </div>
         </div>
 
@@ -47,8 +47,8 @@ export default function OpengraphImage() {
           <div style={{ fontSize: 62, fontWeight: 800, lineHeight: 1.05, maxWidth: 900 }}>
             Engineering Certifications &amp; Verifiable Credentials
           </div>
-          <div style={{ fontSize: 28, color: "#94A3B8", maxWidth: 880 }}>
-            Structured 7–10 module tracks, rigorous 80% assessments, and
+          <div style={{ fontSize: 28, color: "#3F5146", maxWidth: 880 }}>
+            Structured 7–14 module tracks, rigorous 80% assessments, and
             instantly verifiable certificates.
           </div>
         </div>
@@ -58,14 +58,14 @@ export default function OpengraphImage() {
             style={{
               padding: "10px 22px",
               borderRadius: 999,
-              background: "#2563EB",
+              background: "#A8432B",
               fontSize: 22,
               fontWeight: 600,
             }}
           >
             Start free
           </div>
-          <div style={{ fontSize: 24, color: "#CBD5E1" }}>www.eduvoxpro.in</div>
+          <div style={{ fontSize: 24, color: "#56675D" }}>www.eduvoxpro.in</div>
         </div>
       </div>
     ),

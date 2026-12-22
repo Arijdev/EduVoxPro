@@ -9,7 +9,7 @@
   <path d="M32 10v6M32 48v6M10 32h6M48 32h6" stroke="#334155" stroke-width="2" stroke-linecap="round"/>
   <g transform="translate(78,20)">
     <text x="0" y="18" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" fill="#0F172A" letter-spacing="-0.4">EduVox</text>
-    <text x="85" y="18" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" fill="#1D4ED8" letter-spacing="-0.4">Pro</text>
-    <text x="0" y="36" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9.5" font-weight="500" fill="#64748B" letter-spacing="1.6">ENGINEERING CERTIFICATIONS</text>
+    <text x="85" y="18" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" fill="#0284C7" letter-spacing="-0.4">Pro</text>
+    <text x="0" y="36" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9.5" font-weight="500" fill="#475569" letter-spacing="1.6">ENGINEERING CERTIFICATIONS</text>
   </g>
 </svg>

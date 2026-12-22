@@ -1,14 +1,15 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { X, Mail, Lock, User, Terminal, ArrowRight, ShieldCheck } from "lucide-react";
+import Image from "next/image";
+import { X, Mail, Lock, User, ArrowRight, ShieldCheck } from "lucide-react";
 import { Turnstile, type TurnstileInstance } from "@marsidev/react-turnstile";
 import { useAuth } from "@/context/AuthContext";
 
 const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
 
 export const AuthModal: React.FC = () => {
-  const { isAuthModalOpen, closeAuthModal, authModalMode, redirectTo, login, signup, loginWithGoogle } = useAuth();
+  const { isAuthModalOpen, closeAuthModal, authModalMode, login, signup, loginWithGoogle } = useAuth();
   const [mode, setMode] = useState<"login" | "signup">(authModalMode || "login");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -48,7 +49,6 @@ export const AuthModal: React.FC = () => {
       } else {
         await signup(email, password, fullName, turnstileToken);
       }
-      // Do NOT close modal here; redirect happens via onAuthStateChange in AuthContext
     } catch (err: any) {
       setError(err?.message || "Authentication failed. Please check credentials.");
       setTurnstileToken(null);
@@ -71,31 +71,37 @@ export const AuthModal: React.FC = () => {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="relative w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-2xl text-slate-900">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
+      <div className="gloss-card relative w-full max-w-md p-6 sm:p-8 text-ink">
         <button
           onClick={closeAuthModal}
-          className="absolute top-4 right-4 p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors"
+          className="theme-toggle !w-8 !h-8 !rounded-lg absolute top-4 right-4"
           aria-label="Close"
         >
-          <X className="w-5 h-5" />
+          <X className="w-4 h-4" />
         </button>
 
-        <div className="text-center space-y-2 mb-6">
-          <div className="w-12 h-12 mx-auto rounded-xl bg-gradient-to-tr from-accent-indigo to-accent-cyan flex items-center justify-center shadow-md shadow-accent-indigo/20">
-            <Terminal className="w-6 h-6 text-white" />
+        <div className="text-center space-y-2 mb-5">
+          <div className="inline-flex rounded-2xl p-[2.5px] bg-gradient-to-br from-sky-400 via-cyan-300 to-emerald-400 shadow-gloss-md">
+            <Image
+              src="/eduvoxpro-mark.svg"
+              alt="EduVoxPro Logo"
+              width={44}
+              height={44}
+              className="w-11 h-11 rounded-[13px] block"
+            />
           </div>
-          <h2 className="text-2xl font-black text-slate-900 tracking-tight">
-            {mode === "login" ? "Welcome Back, Engineer" : "Join EduVoxPro"}
+          <h2 className="text-2xl font-extrabold text-ink tracking-tight">
+            {mode === "login" ? "Welcome Back" : "Join EduVoxPro"}
           </h2>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-ink-muted">
             {mode === "login"
-              ? "Access your active courses, progression checkpoints, and certificates."
-              : "Includes 2 completely free tracks. Instant access to deep curricula."}
+              ? "Access your active courses, checkpoints, and certificates."
+              : "Includes 2 completely free tracks with instant access."}
           </p>
         </div>
 
-        <div className="flex rounded-xl bg-slate-100 p-1 mb-6 border border-slate-200">
+        <div className="grid grid-cols-2 rounded-xl bg-surface-alt p-1 mb-5 border border-border">
           <button
             type="button"
             onClick={() => {
@@ -104,8 +110,10 @@ export const AuthModal: React.FC = () => {
               setTurnstileToken(null);
               turnstileRef.current?.reset();
             }}
-            className={`flex-1 py-1.5 text-xs font-bold rounded-lg transition-all ${
-              mode === "login" ? "bg-white text-slate-900 shadow-sm" : "text-slate-500 hover:text-slate-800"
+            className={`py-2 text-xs font-bold rounded-lg transition-all ${
+              mode === "login"
+                ? "bg-surface text-ink shadow-gloss-sm border border-border"
+                : "text-ink-muted hover:text-ink"
             }`}
           >
             Sign In
@@ -118,8 +126,10 @@ export const AuthModal: React.FC = () => {
               setTurnstileToken(null);
               turnstileRef.current?.reset();
             }}
-            className={`flex-1 py-1.5 text-xs font-bold rounded-lg transition-all ${
-              mode === "signup" ? "bg-white text-slate-900 shadow-sm" : "text-slate-500 hover:text-slate-800"
+            className={`py-2 text-xs font-bold rounded-lg transition-all ${
+              mode === "signup"
+                ? "bg-surface text-ink shadow-gloss-sm border border-border"
+                : "text-ink-muted hover:text-ink"
             }`}
           >
             Create Account
@@ -130,9 +140,9 @@ export const AuthModal: React.FC = () => {
           type="button"
           onClick={handleGoogleOAuth}
           disabled={loading}
-          className="w-full py-2.5 px-4 mb-4 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-800 font-semibold text-xs sm:text-sm flex items-center justify-center gap-2.5 transition-colors active:scale-98 disabled:opacity-60"
+          className="gloss-btn-secondary w-full py-2.5 px-4 mb-4 text-xs sm:text-sm"
         >
-          <svg className="w-4 h-4" viewBox="0 0 24 24" aria-hidden="true">
+          <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
             <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
             <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
             <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" />
@@ -142,19 +152,19 @@ export const AuthModal: React.FC = () => {
         </button>
 
         <div className="flex items-center gap-3 my-4">
-          <div className="h-[1px] flex-1 bg-slate-200" />
-          <span className="text-[11px] font-mono uppercase text-slate-400 font-bold">or email</span>
-          <div className="h-[1px] flex-1 bg-slate-200" />
+          <div className="h-[1px] flex-1 bg-border" />
+          <span className="text-[11px] font-mono uppercase text-ink-subtle font-bold">or email</span>
+          <div className="h-[1px] flex-1 bg-border" />
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-3.5">
           {mode === "signup" && (
             <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1">
+              <label className="block text-xs font-bold text-ink mb-1">
                 Full Name (Printed on Certificate)
               </label>
               <div className="relative">
-                <User className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                <User className="w-4 h-4 text-ink-subtle absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="text"
                   required
@@ -162,16 +172,16 @@ export const AuthModal: React.FC = () => {
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
                   autoComplete="name"
-                  className="w-full pl-9 pr-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-accent-indigo transition-colors"
+                  className="gloss-input pl-9 pr-3 py-2 text-sm"
                 />
               </div>
             </div>
           )}
 
           <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1">Email Address</label>
+            <label className="block text-xs font-bold text-ink mb-1">Email Address</label>
             <div className="relative">
-              <Mail className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+              <Mail className="w-4 h-4 text-ink-subtle absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="email"
                 required
@@ -179,15 +189,15 @@ export const AuthModal: React.FC = () => {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 autoComplete="email"
-                className="w-full pl-9 pr-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-accent-indigo transition-colors"
+                className="gloss-input pl-9 pr-3 py-2 text-sm"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1">Password</label>
+            <label className="block text-xs font-bold text-ink mb-1">Password</label>
             <div className="relative">
-              <Lock className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+              <Lock className="w-4 h-4 text-ink-subtle absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="password"
                 required
@@ -195,7 +205,7 @@ export const AuthModal: React.FC = () => {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 autoComplete={mode === "login" ? "current-password" : "new-password"}
-                className="w-full pl-9 pr-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-accent-indigo transition-colors"
+                className="gloss-input pl-9 pr-3 py-2 text-sm"
               />
             </div>
           </div>
@@ -212,13 +222,13 @@ export const AuthModal: React.FC = () => {
               />
             </div>
           ) : (
-            <div className="p-2.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 text-xs">
+            <div className="p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs">
               Security verification is not configured. Set <code className="font-mono">NEXT_PUBLIC_TURNSTILE_SITE_KEY</code>.
             </div>
           )}
 
           {error && (
-            <div className="p-2.5 rounded-lg bg-red-50 border border-red-200 text-red-700 text-xs font-medium">
+            <div className="p-2.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-semibold">
               {error}
             </div>
           )}
@@ -226,11 +236,11 @@ export const AuthModal: React.FC = () => {
           <button
             type="submit"
             disabled={loading || !turnstileToken || !TURNSTILE_SITE_KEY}
-            className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-accent-indigo to-indigo-600 hover:from-indigo-500 hover:to-indigo-700 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md shadow-accent-indigo/25 transition-all active:scale-98 disabled:opacity-50 disabled:cursor-not-allowed"
+            className="gloss-btn-primary w-full py-2.5 px-4 text-sm"
           >
             {loading ? (
               <span className="flex items-center gap-2">
-                <span className="w-3.5 h-3.5 border-2 border-white/20 border-t-white rounded-full animate-spin" />
+                <span className="w-3.5 h-3.5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
                 Verifying...
               </span>
             ) : (
@@ -242,12 +252,11 @@ export const AuthModal: React.FC = () => {
           </button>
         </form>
 
-        <div className="mt-5 pt-4 border-t border-slate-200 flex items-center justify-center gap-1.5 text-[11px] text-slate-500 font-mono">
-          <ShieldCheck className="w-3.5 h-3.5 text-accent-emerald" />
-          <span>Protected by verification & rate limiting</span>
+        <div className="mt-5 pt-4 border-t border-border flex items-center justify-center gap-1.5 text-[11px] text-ink-subtle font-mono">
+          <ShieldCheck className="w-3.5 h-3.5 text-success" />
+          <span>Protected by verification &amp; rate limiting</span>
         </div>
       </div>
     </div>
   );
 };
-

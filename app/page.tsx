@@ -10,15 +10,22 @@ import {
   ShieldCheck,
   BookOpen,
   FileCheck,
-  Building2,
-  BadgeCheck,
-  Brain,
-  ClipboardCheck,
-  Target,
+  Award,
+  CheckCircle2,
+  Briefcase,
+  Sparkles,
+  GraduationCap,
+  Zap,
 } from "lucide-react";
 
 export default function HomePage() {
   const [selectedFilter, setSelectedFilter] = useState<"all" | "free" | "paid">("all");
+  const totalModules = TRACKS.reduce((sum, track) => sum + track.modulesCount, 0);
+  const freeTrackCount = TRACKS.filter((track) => track.isFree).length;
+  const paidTrackCount = TRACKS.length - freeTrackCount;
+  const moduleCounts = TRACKS.map((track) => track.modulesCount);
+  const minModulesPerTrack = Math.min(...moduleCounts);
+  const maxModulesPerTrack = Math.max(...moduleCounts);
 
   const heroCertRef = useRef<HTMLDivElement | null>(null);
   const [heroCertWidth, setHeroCertWidth] = useState(800);
@@ -92,83 +99,112 @@ export default function HomePage() {
   };
 
   return (
-    <div className="home-page pb-20">
+    <div className="pb-16">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdData) }}
       />
 
-      {/* ─── Hero (asymmetric 60/40) ─── */}
-      <section className="home-hero max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 lg:pt-16 pb-20 sm:pb-24 lg:pb-28">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          {/* Left: 60% copy */}
-          <div className="home-copy lg:col-span-7 space-y-8">
-            <div className="inline-flex items-center border border-border bg-surface px-3 py-1.5">
-              <span className="text-[11px] font-mono uppercase tracking-[0.14em] text-ink-muted">
-                Verified Engineering Tracks • Self-Paced
-              </span>
+      {/* ─── Compact Academic Trust Strip ─── */}
+      <div className="bg-gradient-to-r from-sky-600 via-teal-600 to-emerald-600 text-white py-2 px-4 text-center text-xs sm:text-sm font-semibold shadow-sm">
+        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
+          <span className="inline-flex items-center gap-1.5">
+            <Sparkles className="w-3.5 h-3.5 text-sky-100" />
+            <span>{freeTrackCount} Free Certification Tracks Open Now</span>
+          </span>
+          <span className="hidden sm:inline opacity-60">•</span>
+          <Link
+            href="/courses"
+            className="underline underline-offset-4 hover:text-sky-100 font-bold"
+          >
+            Browse All {TRACKS.length} Tracks →
+          </Link>
+        </div>
+      </div>
+
+      {/* ─── Authoritative Hero Section ─── */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 pb-12 sm:pb-16">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          {/* Left: High-Contrast Copy & CTAs */}
+          <div className="lg:col-span-6 space-y-6">
+            <div className="gloss-badge-green px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.1em]">
+              <GraduationCap className="w-4 h-4 shrink-0" />
+              <span>Structured Engineering Certifications • Self-Paced</span>
             </div>
 
-            <div className="space-y-5 min-w-0">
-              <h1 className="text-3xl sm:text-4xl lg:text-6xl font-semibold tracking-tight text-ink leading-[1.08] max-w-2xl break-words">
-                Master Production Engineering. Earn Verifiable Credentials.
+            <div className="space-y-4">
+              <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-ink leading-[1.08]">
+                Master Real Skills.{" "}
+                <span className="text-brand-gradient">Earn Verified Credentials.</span>
               </h1>
               <p className="text-base sm:text-lg text-ink-muted leading-relaxed max-w-xl">
-                Structured 7–10 module curricula with high-density documentation and architectural patterns.
-                Progress is earned through rigorous 80%+ MCQ assessments—no video fluff.
+                Clear, role-aligned engineering tracks built around focused technical modules and an 80% mastery assessment—no endless video fluff. Start free and graduate with a QR-verifiable certificate.
               </p>
             </div>
 
-            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3">
+            <div className="flex flex-wrap items-center gap-3 pt-1">
               <button
                 onClick={() => scrollToCatalog("all")}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-accent text-accent-contrast text-sm font-semibold border border-accent hover:bg-accent-hover hover:border-accent-hover transition-colors"
+                className="gloss-btn-primary px-6 py-3.5 text-sm sm:text-base"
               >
-                Explore Certification Tracks
+                <span>Explore All Tracks</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
               <button
                 onClick={() => scrollToCatalog("free")}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-surface text-ink text-sm font-semibold border border-border hover:border-border-strong transition-colors"
+                className="gloss-btn-success px-6 py-3.5 text-sm sm:text-base"
               >
-                Try a Free Track
+                <span>Start Free Track</span>
               </button>
             </div>
 
-            <div className="pt-2 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-ink-muted border-t border-border">
-              <div className="flex items-center gap-2 pt-5">
-                <BookOpen className="w-4 h-4 text-ink-subtle" />
-                <span><span className="font-mono text-ink">44</span> Structured Modules</span>
+            {/* Crisp Key Trust Metrics */}
+            <div className="grid grid-cols-3 gap-3 pt-4">
+              <div className="gloss-panel p-3 sm:p-4 text-center">
+                <div className="text-xl sm:text-2xl font-extrabold font-mono text-accent">
+                  {totalModules}+
+                </div>
+                <div className="text-[11px] sm:text-xs font-semibold text-ink-muted mt-0.5">
+                  Modules
+                </div>
               </div>
-              <div className="hidden sm:block h-4 w-px bg-border mt-5" aria-hidden />
-              <div className="flex items-center gap-2 pt-5">
-                <FileCheck className="w-4 h-4 text-ink-subtle" />
-                <span><span className="font-mono text-ink">80%</span> Pass Threshold</span>
+              <div className="gloss-panel p-3 sm:p-4 text-center">
+                <div className="text-xl sm:text-2xl font-extrabold font-mono text-success">
+                  80%
+                </div>
+                <div className="text-[11px] sm:text-xs font-semibold text-ink-muted mt-0.5">
+                  Pass Gate
+                </div>
               </div>
-              <div className="hidden sm:block h-4 w-px bg-border mt-5" aria-hidden />
-              <div className="flex items-center gap-2 pt-5">
-                <ShieldCheck className="w-4 h-4 text-ink-subtle" />
-                <span>Instant Cryptographic Verification</span>
+              <div className="gloss-panel p-3 sm:p-4 text-center">
+                <div className="text-xl sm:text-2xl font-extrabold font-mono text-accent">
+                  {freeTrackCount}
+                </div>
+                <div className="text-[11px] sm:text-xs font-semibold text-ink-muted mt-0.5">
+                  Free Tracks
+                </div>
               </div>
             </div>
           </div>
 
-          {/* Right: 40% visual proof — proper certificate format (proportionally scaled) */}
-          <div className="home-proof lg:col-span-5">
-            <div className="border border-border bg-surface p-3 sm:p-4">
-              <div className="flex items-center justify-between mb-3 px-1">
-                <span className="text-[11px] font-mono uppercase tracking-[0.14em] text-ink-subtle">Credential Preview</span>
-                <span className="inline-flex items-center gap-1.5 text-[11px] font-mono text-success border border-success/30 bg-success-soft px-2 py-0.5">
-                  <ShieldCheck className="w-3 h-3" /> Verified
+          {/* Right: Glossy Molded Credential Preview */}
+          <div className="lg:col-span-6">
+            <div className="gloss-card p-3 sm:p-5">
+              <div className="flex items-center justify-between gap-2 mb-3 px-1">
+                <span className="text-[11px] font-mono font-bold uppercase tracking-[0.12em] text-ink-subtle">
+                  Official Credential Preview
+                </span>
+                <span className="gloss-badge-green text-[11px] font-bold px-2.5 py-1">
+                  <ShieldCheck className="w-3.5 h-3.5" /> QR Verified
                 </span>
               </div>
 
               <div
                 ref={heroCertRef}
-                className="relative w-full aspect-[1.414/1] overflow-hidden bg-[#FFFEFA] border border-[#D6C48A]"
+                className="certificate-paper relative w-full aspect-[1.414/1] overflow-hidden rounded-xl bg-white border-2 border-sky-200 shadow-inner"
               >
                 <div
-                  className="bg-[#FFFEFA] text-[#1C1917]"
+                  className="bg-white text-[#0B2233]"
                   style={{
                     width: "800px",
                     height: "566px",
@@ -176,64 +212,63 @@ export default function HomePage() {
                     transformOrigin: "top left",
                   }}
                 >
-                  {/* Fixed 800x566 layout: normal flow only, no absolutely positioned text */}
-                  <div className="flex h-full w-full flex-col justify-between border border-[#E7D9A8] p-3 box-border">
-                    <div className="flex h-full w-full flex-col justify-between border border-dashed border-[#EADFAF] px-10 py-8 box-border text-center">
-                      {/* Top: header + title */}
+                  <div className="flex h-full w-full flex-col justify-between border-[3px] border-sky-500/30 p-3 box-border">
+                    <div className="flex h-full w-full flex-col justify-between border border-dashed border-emerald-500/40 px-10 py-8 box-border text-center bg-gradient-to-br from-white via-[#F7FCFC] to-[#F2FBF6]">
+                      {/* Header */}
                       <div className="flex flex-col gap-3">
                         <div className="flex items-start justify-between gap-4">
                           <div className="flex items-center gap-3 text-left">
                             <Image
                               src="/eduvoxpro-mark.svg"
-                              alt="EduVoxPro"
+                              alt="EduVoxPro Logo"
                               width={44}
                               height={44}
-                              className="w-11 h-11 shrink-0"
+                              className="w-11 h-11 shrink-0 rounded-lg"
                             />
                             <div className="leading-tight">
-                              <div className="text-[18px] font-semibold tracking-tight text-[#0F172A]">
-                                EduVox<span className="text-[#1D4ED8]">Pro</span>
+                              <div className="text-[18px] font-extrabold tracking-tight text-[#0B2233]">
+                                EduVox<span className="text-[#0284C7]">Pro</span>
                               </div>
-                              <div className="text-[9px] font-mono uppercase tracking-[0.14em] text-[#64748B] mt-1">
+                              <div className="text-[9px] font-mono uppercase tracking-[0.14em] text-[#475569] mt-1">
                                 Institute of Technical Mastery
                               </div>
                             </div>
                           </div>
-                          <span className="text-[9px] font-mono uppercase tracking-[0.12em] text-[#334155] border border-[#CBD5E1] bg-white/70 px-3 py-2 leading-none shrink-0">
+                          <span className="text-[9px] font-mono font-bold uppercase tracking-[0.12em] text-[#047857] border border-emerald-300 bg-emerald-50 px-3 py-1.5 rounded-full leading-none shrink-0">
                             Verifiable Credential
                           </span>
                         </div>
 
-                        <div className="flex flex-col items-center gap-2 pt-1">
-<div className="text-[32px] font-semibold tracking-[0.16em] uppercase text-[#0F172A] leading-tight">
-  Certificate of Mastery
-</div>
-                          <p className="text-[12px] uppercase tracking-[0.14em] text-[#64748B] leading-tight">
+                        <div className="flex flex-col items-center gap-1.5 pt-1">
+                          <div className="text-[31px] font-extrabold tracking-[0.14em] uppercase text-[#0B2233] leading-tight">
+                            Certificate of Mastery
+                          </div>
+                          <p className="text-[12px] uppercase tracking-[0.14em] text-[#475569] font-semibold leading-tight">
                             This is to certify that
                           </p>
                         </div>
                       </div>
 
-                      {/* Middle: certification statement */}
+                      {/* Middle */}
                       <div className="flex flex-1 flex-col items-center justify-center gap-2.5 py-2">
-                        <p className="text-[46px] font-semibold tracking-tight text-[#0F172A] underline decoration-[#C7D2FE] underline-offset-[8px] decoration-[2px] leading-tight max-w-[700px]">
+                        <p className="text-[46px] font-extrabold tracking-tight text-[#0B2233] underline decoration-sky-400 underline-offset-[8px] decoration-[3px] leading-tight max-w-[700px]">
                           Alex Rivera
                         </p>
-                        <p className="text-[13px] text-[#475569] leading-[1.7] max-w-[580px]">
+                        <p className="text-[13px] text-[#334155] leading-[1.7] max-w-[580px]">
                           has successfully completed the curriculum and met the 80% assessment requirement for
                         </p>
-                        <p className="text-[18px] font-semibold text-[#0F172A] border border-[#E2E8F0] bg-white/70 px-6 py-2.5 leading-snug max-w-[640px]">
+                        <p className="text-[18px] font-bold text-[#0284C7] border border-sky-200 bg-sky-50 px-6 py-2 rounded-xl leading-snug max-w-[640px]">
                           Agentic AI Systems Architect
                         </p>
-                        <p className="text-[11px] text-[#64748B] font-mono leading-tight pt-1">
-                          Modules: 10/10&nbsp;&nbsp;•&nbsp;&nbsp;Score: 94%&nbsp;&nbsp;•&nbsp;&nbsp;Issued: Nov 16, 2026
+                        <p className="text-[11px] text-[#475569] font-mono font-semibold leading-tight pt-1">
+                          Sample&nbsp;&nbsp;•&nbsp;&nbsp;Modules: 10/10&nbsp;&nbsp;•&nbsp;&nbsp;Score: 94%
                         </p>
                       </div>
 
-                      {/* Bottom: signatures, seal, verification */}
-                      <div className="grid grid-cols-3 items-end gap-6 pt-3 border-t border-[#E2E8F0]">
+                      {/* Bottom */}
+                      <div className="grid grid-cols-3 items-end gap-6 pt-3 border-t border-slate-200">
                         <div className="flex flex-col items-start text-left gap-1">
-                          <div className="w-[160px] border-b border-[#CBD5E1] pb-1 mb-1">
+                          <div className="w-[160px] border-b border-slate-300 pb-1 mb-1">
                             <Image
                               src="/signature-arij.svg"
                               alt="Arij signature"
@@ -242,31 +277,33 @@ export default function HomePage() {
                               className="h-[28px] w-auto"
                             />
                           </div>
-                          <div className="text-[10px] font-mono uppercase tracking-[0.06em] text-[#334155] leading-snug">
+                          <div className="text-[10px] font-mono font-bold uppercase tracking-[0.06em] text-[#0B2233] leading-snug">
                             Arij Chowdhury
                           </div>
-                          <div className="text-[9px] text-[#64748B] leading-snug">Founder &amp; Program Director</div>
-                          <div className="text-[8px] text-[#64748B] leading-snug">EduVoxPro</div>
+                          <div className="text-[9px] text-[#475569] leading-snug">Founder &amp; Program Director</div>
+                          <div className="text-[8px] text-[#475569] leading-snug">EduVoxPro</div>
                         </div>
 
                         <div className="flex flex-col items-center justify-end gap-1.5 pb-1">
-                          <div className="w-12 h-12 rounded-full border border-[#D6C48A] bg-[#FFFDF5] flex items-center justify-center">
-                            <ShieldCheck className="w-6 h-6 text-[#1D4ED8]" />
+                          <div className="w-12 h-12 rounded-full border-2 border-emerald-400 bg-emerald-50 flex items-center justify-center">
+                            <ShieldCheck className="w-6 h-6 text-[#047857]" />
                           </div>
-                          <div className="text-[9px] font-mono uppercase tracking-[0.1em] text-[#64748B] leading-none">
+                          <div className="text-[9px] font-mono font-bold uppercase tracking-[0.1em] text-[#047857] leading-none">
                             Verified
                           </div>
                         </div>
 
                         <div className="flex flex-col items-end justify-end text-right gap-1.5 pb-1">
-                          <div className="p-1 bg-white border border-[#E2E8F0]">
-                              <img
-                                src="https://api.qrserver.com/v1/create-qr-code/?size=40x40&data=https://www.eduvoxpro.in/certificate/EDV-2026-AIA-8F3K2Q"
-                                alt="Sample EduVoxPro credential verification QR code"
-                                className="w-[64px] h-[64px] block"
-                              />
+                          <div className="p-1 bg-white border border-slate-200 rounded">
+                            <img
+                              src="https://api.qrserver.com/v1/create-qr-code/?size=64x64&data=https://www.eduvoxpro.in/certificate/EDV-2026-AIA-8F3K2Q"
+                              alt="Sample EduVoxPro credential verification QR code"
+                              className="w-[60px] h-[60px] block"
+                            />
                           </div>
-                          <div className="text-[9px] font-mono text-[#334155] leading-snug">ID: EDV-2026-AIA-8F3K2Q</div>
+                          <div className="text-[9px] font-mono font-semibold text-[#334155] leading-snug">
+                            ID: EDV-2026-AIA-8F3K2Q
+                          </div>
                         </div>
                       </div>
                     </div>
@@ -278,237 +315,197 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ─── Industry Alignment & Recognition ─── */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 border-t border-border">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
-          <div className="lg:col-span-5 space-y-4">
-            <p className="text-[11px] font-mono uppercase tracking-[0.14em] text-ink-subtle">
-              Industry Alignment & Recognition
-            </p>
-            <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-ink leading-tight">
-              Skills evidence that engineering leaders can verify
-            </h2>
-            <p className="text-sm sm:text-base text-ink-muted leading-relaxed">
-              Modern hiring and internal mobility demand proof of applied capability—not just credentials claimed on a résumé.
-              EduVoxPro issues cryptographically verifiable certificates tied to rigorous, module-level assessments, giving
-              recruiters and engineering leaders a trustworthy signal of what a candidate can actually do.
-            </p>
-            <div className="pt-2 flex flex-wrap gap-2">
-              {["Verifiable by ID/QR", "Assessment-backed", "Role-aligned tracks", "Portable proof"].map((tag) => (
-                <span
-                  key={tag}
-                  className="inline-flex items-center px-2.5 py-1 border border-border bg-surface text-[11px] font-mono uppercase tracking-[0.08em] text-ink-muted"
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-px bg-border border border-border">
-            {[
-              {
-                icon: ShieldCheck,
-                title: "Cryptographic verifiability",
-                body: "Each credential carries a unique verification ID and public validation route, enabling independent confirmation without relying on opaque transcripts.",
-              },
-              {
-                icon: BadgeCheck,
-                title: "Competency over coursework claims",
-                body: "Certificates are earned only after meeting 80%+ MCQ thresholds across modules, signaling demonstrated mastery rather than passive completion.",
-              },
-              {
-                icon: Building2,
-                title: "Recruiter & team confidence",
-                body: "Hiring managers can quickly validate skills aligned to production engineering roles, reducing screening noise compared to unverified degree-only signals.",
-              },
-              {
-                icon: Target,
-                title: "Outcome-aligned curricula",
-                body: "Tracks map to concrete architectural and implementation competencies, making credentials relevant to real delivery expectations in modern engineering orgs.",
-              },
-            ].map(({ icon: Icon, title, body }) => (
-              <div key={title} className="bg-surface p-6 space-y-3">
-                <div className="w-9 h-9 border border-border bg-canvas flex items-center justify-center">
-                  <Icon className="w-4.5 h-4.5 text-accent" />
-                </div>
-                <h3 className="text-base font-semibold text-ink tracking-tight">{title}</h3>
-                <p className="text-sm text-ink-muted leading-relaxed">{body}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ─── Expanded Mastery Framework ─── */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-        <div className="space-y-3 mb-12 max-w-3xl">
-          <p className="text-[11px] font-mono uppercase tracking-[0.14em] text-ink-subtle">
-            Expanded Mastery Framework
-          </p>
-          <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-ink">
-            A pedagogical model built for durable engineering competence
-          </h2>
-          <p className="text-sm sm:text-base text-ink-muted leading-relaxed">
-            EduVoxPro emphasizes depth, retention, and accountable evaluation. Every track combines dense technical material
-            with structured checkpoints so learners build production-relevant understanding—not superficial familiarity.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {[
-            {
-              icon: Brain,
-              step: "01",
-              title: "Active recall",
-              body: "Frequent, module-level questioning forces retrieval and application of concepts, strengthening long-term retention and exposing gaps early in the learning path.",
-              points: [
-                "Concept checks embedded throughout progression",
-                "Retrieval practice over passive reading",
-                "Immediate feedback to correct misconceptions",
-              ],
-            },
-            {
-              icon: BookOpen,
-              step: "02",
-              title: "High-density documentation",
-              body: "Curricula prioritize precise explanations, architectural patterns, and implementation detail—delivering signal-rich material that mirrors real engineering references.",
-              points: [
-                "Structured modules with clear technical scope",
-                "Architecture-first, production-oriented content",
-                "No video fluff; focused, reviewable material",
-              ],
-            },
-            {
-              icon: ClipboardCheck,
-              step: "03",
-              title: "Proctored evaluation design",
-              body: "Assessments are designed as gated evaluations with strict pass thresholds, ensuring progression and certification reflect verified performance under defined standards.",
-              points: [
-                "80%+ MCQ mastery gates per module",
-                "Sequential unlocks to enforce readiness",
-                "Credential issuance tied to demonstrated results",
-              ],
-            },
-          ].map(({ icon: Icon, step, title, body, points }) => (
-            <div key={title} className="border border-border bg-surface p-6 sm:p-7 space-y-4">
-              <div className="flex items-center justify-between">
-                <div className="w-10 h-10 border border-border bg-canvas flex items-center justify-center">
-                  <Icon className="w-5 h-5 text-accent" />
-                </div>
-                <span className="text-[11px] font-mono tracking-[0.14em] text-accent">{step}</span>
-              </div>
-              <div className="space-y-2">
-                <h3 className="text-lg font-semibold text-ink tracking-tight">{title}</h3>
-                <p className="text-sm text-ink-muted leading-relaxed">{body}</p>
-              </div>
-              <ul className="space-y-2 pt-1">
-                {points.map((point) => (
-                  <li key={point} className="flex items-start gap-2 text-sm text-ink-muted">
-                    <FileCheck className="w-4 h-4 text-success shrink-0 mt-0.5" />
-                    <span>{point}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* ─── Track Catalog Section ─── */}
-      <section id="catalog" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 space-y-10">
+      {/* ─── Certification Tracks Catalog ─── */}
+      <section id="catalog" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="space-y-2">
-            <p className="text-[11px] font-mono uppercase tracking-[0.14em] text-ink-subtle">Curriculum Catalog</p>
-            <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-ink">
-              Certification Tracks
+            <span className="gloss-badge-blue px-3 py-1 text-[11px] font-mono font-bold uppercase tracking-[0.1em]">
+              Curriculum Catalog
+            </span>
+            <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-ink">
+              Popular Certification Tracks
             </h2>
             <p className="text-sm sm:text-base text-ink-muted max-w-2xl">
-              7–10 module tracks with mandatory 80% MCQ checkpoints and verifiable certificates on completion.
+              {minModulesPerTrack}–{maxModulesPerTrack} module programs with mandatory 80% MCQ checkpoints and QR-verifiable certificates.
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-2 self-start md:self-auto">
             <button
               onClick={() => setSelectedFilter("all")}
-              className={`px-3.5 py-2 text-sm border transition-colors ${
+              aria-pressed={selectedFilter === "all"}
+              className={`px-4 py-2 text-sm font-bold rounded-xl transition-all ${
                 selectedFilter === "all"
-                  ? "bg-ink text-white border-ink"
-                  : "bg-surface text-ink-muted border-border hover:border-border-strong hover:text-ink"
+                  ? "gloss-btn-primary"
+                  : "gloss-btn-secondary"
               }`}
             >
-              All <span className="font-mono">({TRACKS.length})</span>
+              All ({TRACKS.length})
             </button>
             <button
               onClick={() => setSelectedFilter("free")}
-              className={`px-3.5 py-2 text-sm border transition-colors ${
+              aria-pressed={selectedFilter === "free"}
+              className={`px-4 py-2 text-sm font-bold rounded-xl transition-all ${
                 selectedFilter === "free"
-                  ? "bg-success-soft text-success border-success/30"
-                  : "bg-surface text-ink-muted border-border hover:border-border-strong hover:text-ink"
+                  ? "gloss-btn-success"
+                  : "gloss-btn-secondary"
               }`}
             >
-              Free <span className="font-mono">(2)</span>
+              Free ({freeTrackCount})
             </button>
             <button
               onClick={() => setSelectedFilter("paid")}
-              className={`px-3.5 py-2 text-sm border transition-colors ${
+              aria-pressed={selectedFilter === "paid"}
+              className={`px-4 py-2 text-sm font-bold rounded-xl transition-all ${
                 selectedFilter === "paid"
-                  ? "bg-accent-soft text-accent border-accent/30"
-                  : "bg-surface text-ink-muted border-border hover:border-border-strong hover:text-ink"
+                  ? "gloss-btn-primary"
+                  : "gloss-btn-secondary"
               }`}
             >
-              Professional <span className="font-mono">(3)</span>
+              Professional ({paidTrackCount})
             </button>
           </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredTracks.slice(0, 3).map((track) => (
-            <TrackCard key={track.id} track={track} />
+          {(selectedFilter === "all" ? filteredTracks.slice(0, 6) : filteredTracks).map((track) => (
+            <TrackCard key={track.id} track={track} showCurriculumLink />
           ))}
         </div>
 
         <div className="flex justify-center pt-2">
           <Link
             href="/courses"
-            className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-surface text-ink text-sm font-semibold border border-border hover:border-border-strong transition-colors"
+            className="gloss-btn-secondary px-7 py-3 text-sm sm:text-base"
           >
-            View all tracks
+            <span>View Full Course Catalog</span>
             <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
       </section>
 
-      {/* ─── How It Works ─── */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-        <div className="space-y-3 mb-12">
-          <p className="text-[11px] font-mono uppercase tracking-[0.14em] text-ink-subtle">Process</p>
-          <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-ink">
-            From structured study to verifiable proof
+      {/* ─── How It Works (4-Step Pathway) ─── */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <div className="text-center max-w-2xl mx-auto space-y-3 mb-10">
+          <span className="gloss-badge-green px-3 py-1 text-[11px] font-mono font-bold uppercase tracking-[0.1em]">
+            Structured Pathway
+          </span>
+          <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-ink">
+            How You Earn Your Credential
           </h2>
-          <p className="text-sm sm:text-base text-ink-muted max-w-2xl">
-            A clear progression model designed for working engineers and serious learners.
+          <p className="text-sm sm:text-base text-ink-muted">
+            A disciplined, transparent 4-step journey built for students and working engineers.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-border border border-border">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {[
-            { step: "01", title: "Select a track", body: "Choose a role-aligned curriculum mapped to concrete engineering competencies." },
-            { step: "02", title: "Enroll & study", body: "Start free tracks instantly or enroll in professional tracks with secure checkout." },
-            { step: "03", title: "Pass 80% assessments", body: "Each module requires an 80%+ MCQ score to unlock the next chapter." },
-            { step: "04", title: "Receive credential", body: "Earn a certificate with a unique verification ID for independent validation." },
-          ].map(({ step, title, body }) => (
-            <div key={step} className="bg-surface p-6 sm:p-8 space-y-3">
-              <div className="text-[11px] font-mono tracking-[0.14em] text-accent">{step}</div>
-              <h3 className="text-base font-semibold text-ink tracking-tight">{title}</h3>
+            {
+              step: "01",
+              title: "Choose a Track",
+              body: "Pick a role-aligned curriculum mapped to real engineering competencies.",
+              icon: BookOpen,
+              tone: "accent",
+            },
+            {
+              step: "02",
+              title: "Enroll & Learn",
+              body: "Start free tracks instantly or unlock professional tracks with secure checkout.",
+              icon: Zap,
+              tone: "success",
+            },
+            {
+              step: "03",
+              title: "Pass 80% Checkpoints",
+              body: "Clear focused MCQ assessments after each module to unlock the next chapter.",
+              icon: FileCheck,
+              tone: "accent",
+            },
+            {
+              step: "04",
+              title: "Verify & Share",
+              body: "Download your print-ready certificate with a unique public QR verification ID.",
+              icon: Award,
+              tone: "success",
+            },
+          ].map(({ step, title, body, icon: Icon, tone }) => (
+            <div key={step} className="gloss-card p-6 space-y-4">
+              <div className="flex items-center justify-between">
+                <div
+                  className={`w-11 h-11 rounded-xl flex items-center justify-center border shadow-sm ${
+                    tone === "success"
+                      ? "bg-success-soft text-success border-success/25"
+                      : "bg-accent-soft text-accent border-accent/25"
+                  }`}
+                >
+                  <Icon className="w-5 h-5" />
+                </div>
+                <span className="font-mono font-extrabold text-2xl text-ink-subtle/40">
+                  {step}
+                </span>
+              </div>
+              <h3 className="text-lg font-extrabold text-ink tracking-tight">{title}</h3>
               <p className="text-sm text-ink-muted leading-relaxed">{body}</p>
             </div>
           ))}
         </div>
       </section>
+
+      {/* ─── Why EduVoxPro Trust Grid ─── */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+        <div className="gloss-panel p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className="lg:col-span-5 space-y-3">
+            <span className="gloss-badge-blue px-3 py-1 text-[11px] font-mono font-bold uppercase tracking-[0.1em]">
+              Why Students Trust Us
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-ink tracking-tight">
+              Built for Serious Outcomes, Not Passive Watching
+            </h2>
+            <p className="text-sm sm:text-base text-ink-muted leading-relaxed">
+              Every EduVoxPro track gives you structured documentation, real architectural patterns, and verified proof employers can check in seconds.
+            </p>
+          </div>
+          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {[
+              { title: "Zero-Fluff Reading First", desc: "Learn faster with concise engineering docs, code snippets, and architecture diagrams." },
+              { title: "Strict 80% Mastery Gate", desc: "Every certificate actually means something because learners earn every module unlock." },
+              { title: "Accessible Local Pricing", desc: "2 tracks are completely free; professional tracks use PPP-adjusted regional pricing." },
+              { title: "Instant Public Verification", desc: "Every certificate carries a Supabase-backed ID and QR code recruiters can validate." },
+            ].map((item) => (
+              <div key={item.title} className="gloss-card p-4 sm:p-5 space-y-1.5">
+                <div className="flex items-center gap-2 text-ink font-bold text-sm">
+                  <CheckCircle2 className="w-4 h-4 text-success shrink-0" />
+                  <span>{item.title}</span>
+                </div>
+                <p className="text-xs sm:text-sm text-ink-muted leading-relaxed pl-6">
+                  {item.desc}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ─── Careers CTA Banner ─── */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-8">
+        <div className="gloss-card p-6 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6 border-2 border-sky-200/80 bg-gradient-to-r from-sky-500/10 via-teal-500/10 to-emerald-500/10">
+          <div className="space-y-2 max-w-2xl">
+            <div className="gloss-badge-blue px-3 py-1 text-[11px] font-mono font-bold uppercase tracking-[0.1em]">
+              <Briefcase className="w-3.5 h-3.5" /> We&apos;re Hiring
+            </div>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-ink tracking-tight">
+              Launch Your Career with EduVoxPro
+            </h2>
+            <p className="text-sm sm:text-base text-ink-muted">
+              Explore remote fresher-to-2-year roles in Frontend, Agentic AI, Content Writing, and Technical Leadership (₹6L–₹10L LPA).
+            </p>
+          </div>
+          <Link href="/careers" className="gloss-btn-primary px-6 py-3.5 text-sm sm:text-base shrink-0">
+            <span>View Open Roles</span>
+            <ArrowRight className="w-4 h-4" />
+          </Link>
+        </div>
+      </section>
     </div>
   );
 }
-
-
-

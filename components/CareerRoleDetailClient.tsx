@@ -47,7 +47,8 @@ export function CareerRoleDetailClient({ role, jobPostingJsonLd }: CareerRoleDet
             </Link>
           </div>
 
-          <article className="border border-border bg-surface">
+          <article className="gloss-card overflow-hidden">
+            <div className="h-1.5 w-full bg-gradient-to-r from-sky-500 via-cyan-400 to-emerald-400" />
             <div className="p-6 sm:p-8 border-b border-border bg-surface-alt/60">
               <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                 <div className="space-y-2.5">
@@ -174,7 +175,8 @@ export function CareerRoleDetailClient({ role, jobPostingJsonLd }: CareerRoleDet
           </span>
         </div>
 
-        <article className="border border-border bg-surface">
+        <article className="gloss-card overflow-hidden">
+          <div className="h-1.5 w-full bg-gradient-to-r from-sky-500 via-cyan-400 to-emerald-400" />
           {/* Role Header */}
           <div className="p-6 sm:p-8 border-b border-border bg-surface-alt/60">
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">

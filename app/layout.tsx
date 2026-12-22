@@ -99,6 +99,19 @@ const organizationJsonLd = {
   ],
 };
 
+// Always default to Light Mode for new visitors; respect explicit saved dark preference without flash
+const themeInitScript = `
+  try {
+    var saved = localStorage.getItem('eduvoxpro-theme');
+    var theme = saved === 'dark' ? 'dark' : 'light';
+    document.documentElement.dataset.theme = theme;
+    document.documentElement.style.colorScheme = theme;
+  } catch (e) {
+    document.documentElement.dataset.theme = 'light';
+    document.documentElement.style.colorScheme = 'light';
+  }
+`;
+
 export default function RootLayout({
   children,
 }: {
@@ -107,12 +120,15 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      data-theme="academic"
+      data-theme="light"
       className={`${inter.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body
-        className="bg-canvas text-ink min-h-screen flex flex-col selection:bg-accent/15 selection:text-accent antialiased print:min-h-0 print:block"
+        className="bg-canvas text-ink min-h-screen flex flex-col selection:bg-accent/20 selection:text-ink antialiased print:min-h-0 print:block"
         suppressHydrationWarning
       >
         <script
@@ -135,5 +151,3 @@ export default function RootLayout({
     </html>
   );
 }
-
-

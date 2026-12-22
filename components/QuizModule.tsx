@@ -63,7 +63,7 @@ export const QuizModule: React.FC<QuizModuleProps> = ({
         particleCount: 120,
         spread: 80,
         origin: { y: 0.6 },
-        colors: ["#4F46E5", "#0284C7", "#059669", "#7C3AED"],
+        colors: ["#0284C7", "#38BDF8", "#059669", "#34D399"],
       });
     } catch (e) {
       // safe fallback
@@ -115,12 +115,9 @@ export const QuizModule: React.FC<QuizModuleProps> = ({
   };
 
   return (
-    <div className="my-8 sm:my-10 rounded-2xl border border-slate-200 bg-white p-4 sm:p-8 shadow-card relative overflow-hidden w-full max-w-full">
-      {/* Subtle background accent */}
-      <div className="absolute top-0 right-0 w-72 h-72 bg-indigo-50 rounded-full blur-3xl pointer-events-none opacity-60" />
-
+    <div className="my-8 sm:my-10 gloss-card p-4 sm:p-8 w-full max-w-full">
       {/* ─── Header ─── */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-200">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-border">
         <div>
           <div className="flex items-center gap-2 flex-wrap">
             <span className="text-[10px] font-mono uppercase font-bold tracking-wider px-2 py-0.5 rounded bg-indigo-50 text-accent-indigo border border-indigo-200">
@@ -256,7 +253,7 @@ export const QuizModule: React.FC<QuizModuleProps> = ({
                 <button
                   type="button"
                   onClick={onNextModule}
-                  className="w-full sm:w-auto px-4 py-2 rounded-xl bg-accent-indigo hover:bg-indigo-700 text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors shadow-sm shrink-0"
+                  className="gloss-btn-primary w-full sm:w-auto px-4 py-2 text-xs shrink-0"
                 >
                   <span>Continue to Next Module</span>
                   <ArrowRight className="w-3.5 h-3.5" />
