@@ -139,7 +139,7 @@ export default function LoginPage() {
           </div>
 
           {TURNSTILE_SITE_KEY ? (
-            <div className="flex justify-center">
+            <div className="flex justify-center overflow-x-auto max-w-full">
               <Turnstile
                 ref={turnstileRef}
                 siteKey={TURNSTILE_SITE_KEY}

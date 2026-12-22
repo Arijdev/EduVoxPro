@@ -60,7 +60,7 @@ export const Navbar: React.FC = () => {
   );
 
   const linkClass = (active: boolean) =>
-    `px-3.5 py-2 rounded-xl text-sm font-semibold inline-flex items-center gap-1.5 transition-all duration-200 ${
+    `px-2.5 xl:px-3.5 py-2 rounded-xl text-xs xl:text-sm font-semibold inline-flex items-center gap-1.5 transition-all duration-200 whitespace-nowrap ${
       active
         ? "bg-accent-soft text-accent border border-accent/30 shadow-gloss-sm"
         : "text-ink-muted hover:text-ink hover:bg-surface-alt border border-transparent"

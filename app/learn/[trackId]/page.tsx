@@ -186,7 +186,7 @@ const searchParams = useSearchParams();
           dangerouslySetInnerHTML={{ __html: JSON.stringify(courseJsonLd) }}
         />
 
-        <div className="rounded-3xl border border-slate-200 bg-white p-8 sm:p-12 text-center space-y-6 shadow-card relative overflow-hidden">
+        <div className="rounded-3xl border border-slate-200 bg-white p-5 sm:p-8 lg:p-12 text-center space-y-6 shadow-card relative overflow-hidden">
           <div className="absolute inset-0 bg-gradient-to-br from-indigo-50/40 to-transparent pointer-events-none" />
 
           <div className="w-16 h-16 mx-auto rounded-2xl bg-indigo-50 border border-indigo-200 flex items-center justify-center text-accent-indigo">
