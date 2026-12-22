@@ -232,39 +232,39 @@ export default function CertificatePage() {
         />
       )}
       {/* Top Action Bar (hidden in print) */}
-      <div className="max-w-5xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-4 no-print pb-4 border-b border-border">
+      <div className="max-w-5xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-4 no-print print:hidden pb-4 border-b border-border">
         <Link
           href="/dashboard"
-          className="flex items-center gap-1.5 text-xs sm:text-sm font-medium text-ink-muted hover:text-ink transition-colors"
+          className="flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-ink-muted hover:text-accent transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Back to Dashboard</span>
         </Link>
 
         <div className="flex items-center gap-2.5 flex-wrap justify-center sm:justify-end">
-          <div className="inline-flex items-center gap-1.5 px-3 py-2 border border-success/30 bg-success-soft text-success text-xs font-medium">
+          <div className="gloss-badge-green px-3 py-1.5 text-xs font-bold">
             <ShieldCheck className="w-3.5 h-3.5" />
             <span>Verified on EduVoxPro</span>
           </div>
           <button
             onClick={handleCopyVerificationLink}
-            className="px-3.5 py-2 border border-border bg-surface hover:bg-surface-alt text-ink text-xs font-medium flex items-center gap-1.5 transition-colors"
+            className="gloss-btn-secondary px-3.5 py-2 text-xs"
           >
             {copiedLink ? <Check className="w-3.5 h-3.5 text-success" /> : <Copy className="w-3.5 h-3.5" />}
-            <span>{copiedLink ? "Link copied" : "Copy verification link"}</span>
+            <span>{copiedLink ? "Link copied" : "Copy link"}</span>
           </button>
           <a
             href={linkedInShareUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="px-3.5 py-2 border border-border bg-surface hover:bg-surface-alt text-ink text-xs font-medium flex items-center gap-1.5 transition-colors"
+            className="gloss-btn-secondary px-3.5 py-2 text-xs"
           >
-            <Share2 className="w-3.5 h-3.5" />
+            <Share2 className="w-3.5 h-3.5 text-accent" />
             <span>Share</span>
           </a>
           <button
             onClick={handlePrint}
-            className="px-4 py-2 bg-accent hover:bg-accent-hover text-accent-contrast font-semibold text-xs sm:text-sm flex items-center gap-2 border border-accent transition-colors"
+            className="gloss-btn-primary px-4 py-2 text-xs sm:text-sm"
           >
             <Printer className="w-4 h-4" />
             <span>Download / Print</span>
@@ -388,8 +388,8 @@ export default function CertificatePage() {
       </div>
 
       {/* Verification details (hidden in print) */}
-      <div className="max-w-5xl mx-auto no-print">
-        <div className="border border-border bg-surface p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="max-w-5xl mx-auto no-print print:hidden">
+        <div className="gloss-panel p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-start sm:items-center gap-2 text-xs text-ink-muted">
             <ShieldCheck className="w-4 h-4 text-success shrink-0 mt-0.5 sm:mt-0" />
             <div>

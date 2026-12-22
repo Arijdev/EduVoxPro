@@ -702,23 +702,82 @@ textarea::placeholder {
   }
 }
 
-/* ─── Clean Print Layout for Certificates ─── */
+/* ─── Clean Print Layout for Certificates (Print ONLY the certificate) ─── */
+@page {
+  size: landscape;
+  margin: 10mm;
+}
+
 @media print {
+  html,
   body {
+    width: 100% !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
     background: #FFFFFF !important;
     background-image: none !important;
     color: #000000 !important;
+    overflow: visible !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
   }
+
+  header,
+  footer,
+  nav,
   header.gloss-nav,
   footer.site-footer,
+  .no-print,
   .print\:hidden {
     display: none !important;
   }
+
+  .certificate-page,
+  .certificate-page > div {
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    min-height: 0 !important;
+    max-width: none !important;
+    width: 100% !important;
+    background: #FFFFFF !important;
+  }
+
+  /* Ensure ONLY the certificate wrapper renders on the printed page */
+  .certificate-scale-wrapper {
+    width: 100% !important;
+    max-width: 100% !important;
+    aspect-ratio: 1.414 / 1 !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    overflow: hidden !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: #FFFEFA !important;
+  }
+
+  .certificate-canvas {
+    width: 800px !important;
+    height: 566px !important;
+    transform: scale(1.22) !important;
+    transform-origin: center center !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
   .gloss-card,
   .gloss-panel {
     box-shadow: none !important;
     transform: none !important;
   }
+
   .gloss-card::before,
   .gloss-card::after {
     display: none !important;
