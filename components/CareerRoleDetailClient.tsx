@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { ArrowLeft, CheckCircle2, Clock, MapPin, Code2, Cpu, PenTool, Layers, ShieldCheck } from "lucide-react";
+import { ArrowLeft, CheckCircle2, Clock, MapPin, Code2, Cpu, PenTool, Layers, Briefcase, ShieldCheck } from "lucide-react";
 import type { CareerRole } from "@/data/careers";
 import { RoleApplySection } from "@/components/RoleApplySection";
 import { useData } from "@/context/DataContext";
@@ -15,6 +15,7 @@ const ROLE_ICONS: Record<
   "agentic-ai-development": Cpu,
   "content-writer": PenTool,
   "technical-lead": Layers,
+  "project-manager": Briefcase,
 };
 
 interface CareerRoleDetailClientProps {

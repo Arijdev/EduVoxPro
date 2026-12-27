@@ -3,7 +3,8 @@ export interface CareerRole {
     | "frontend-web-development"
     | "agentic-ai-development"
     | "content-writer"
-    | "technical-lead";
+    | "technical-lead"
+    | "project-manager";
   title: string;
   department: string;
   location: string;
@@ -149,6 +150,39 @@ export const CAREER_ROLES: CareerRole[] = [
       "Prior ownership of a live SaaS, edtech, or open-source project.",
     ],
     techStack: ["Next.js", "TypeScript", "PostgreSQL / Supabase", "Cloudflare", "Docker", "Razorpay"],
+  },
+  {
+    id: "project-manager",
+    title: "Project Manager",
+    department: "Operations & Project Delivery",
+    location: "Remote",
+    employmentType: "Full-Time",
+    experienceLevel: "Fresher – 2 Years",
+    compensationRange: "10% of every approved project",
+    preferredCertification: "Technical Lead Development Program",
+    summary:
+      "Lead planning, client coordination, execution tracking, and on-time delivery for both external client projects and internal EduVoxPro company initiatives.",
+    missionImpact:
+      "Turn ideas and client briefs into clearly scoped, approved, and shipped projects — keeping teams aligned, deadlines met, and quality high.",
+    responsibilities: [
+      "Manage end-to-end delivery of both outside (client) projects and internal EduVoxPro company projects from kickoff to final approval.",
+      "Translate project requirements into clear scopes, milestones, task breakdowns, timelines, and deliverables.",
+      "Coordinate across engineering, AI, design, and content teams to remove blockers and keep progress transparent.",
+      "Act as the primary point of contact for external clients — running status updates, gathering feedback, and driving sign-off and approval.",
+      "Track project budgets, risks, scope changes, and post-delivery documentation to ensure repeat quality.",
+    ],
+    requirements: [
+      "0–2 years of experience (organized freshers with strong project coordination examples welcome) managing software, web, AI, or content projects.",
+      "Clear written and verbal communication skills for both internal team collaboration and external client management.",
+      "Strong sense of ownership, prioritization, deadline discipline, and structured documentation.",
+      "Familiarity with modern project tracking workflows (Notion, Linear, Jira, Trello, or spreadsheets).",
+      "Ability to manage multiple concurrent projects across different stakeholders without losing detail.",
+    ],
+    niceToHave: [
+      "Experience handling client-facing proposals, scopes, or approvals.",
+      "Basic understanding of web development, AI workflows, or SaaS product delivery cycles.",
+    ],
+    techStack: ["Notion", "Linear / Jira", "Agile / Scrum", "Client Management", "Roadmapping", "Google Workspace"],
   },
 ];
 

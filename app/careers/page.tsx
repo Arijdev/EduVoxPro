@@ -7,7 +7,7 @@ import { CAREER_ROLES } from "@/data/careers";
 export const metadata: Metadata = {
   title: "Careers at EduVoxPro | Remote Engineering & Curriculum Roles",
   description:
-    "Explore remote, fresher-to-2-year opportunities at EduVoxPro across Frontend Web Development, Agentic AI Development, Content Writing, and Technical Leadership (₹6L–₹10L LPA).",
+    "Explore remote, fresher-to-2-year opportunities at EduVoxPro across Frontend Web Development, Agentic AI Development, Content Writing, Technical Leadership, and Project Management.",
   keywords: [
     "EduVoxPro careers",
     "remote developer jobs India",
@@ -16,6 +16,7 @@ export const metadata: Metadata = {
     "AI engineer jobs remote",
     "technical content writer jobs",
     "technical lead remote",
+    "project manager remote",
   ],
   alternates: { canonical: "https://www.eduvoxpro.in/careers" },
   openGraph: {
@@ -50,7 +51,7 @@ export default function CareersPage() {
           <div className="flex flex-wrap items-center gap-2 text-xs font-mono font-semibold">
             <span className="gloss-badge px-3 py-1.5 text-ink">Remote</span>
             <span className="gloss-badge px-3 py-1.5 text-ink-muted">Fresher – 2 Years</span>
-            <span className="gloss-badge-green px-3 py-1.5">₹6L – ₹10L LPA</span>
+            <span className="gloss-badge-green px-3 py-1.5">₹6L – ₹10L LPA · 10% Project Share</span>
           </div>
         </div>
 

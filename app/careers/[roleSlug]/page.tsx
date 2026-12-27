@@ -11,6 +11,7 @@ const ROLE_ICONS: Record<
   "agentic-ai-development": Cpu,
   "content-writer": PenTool,
   "technical-lead": Layers,
+  "project-manager": Briefcase,
 };
 
 const EMPLOYMENT_TYPE_MAP: Record<string, string> = {
@@ -130,7 +131,7 @@ export function generateMetadata({
   };
 }
 
-import { Code2, Cpu, PenTool, Layers } from "lucide-react";
+import { Code2, Cpu, PenTool, Layers, Briefcase } from "lucide-react";
 
 export default function CareerRoleDetailPage({
   params,

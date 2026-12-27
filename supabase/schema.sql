@@ -410,7 +410,8 @@ CREATE TABLE IF NOT EXISTS public.career_applications (
       'frontend-web-development',
       'agentic-ai-development',
       'content-writer',
-      'technical-lead'
+      'technical-lead',
+      'project-manager'
     )
   ),
   role_title TEXT NOT NULL,
@@ -490,7 +491,8 @@ CREATE POLICY "Allow career resume uploads"
       'frontend-web-development',
       'agentic-ai-development',
       'content-writer',
-      'technical-lead'
+      'technical-lead',
+      'project-manager'
     )
   );
 
