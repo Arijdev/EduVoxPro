@@ -38,6 +38,7 @@ export async function POST(req: Request) {
 
     const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
     const supabaseAnon = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+        const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
     if (!supabaseUrl || !supabaseAnon) {
       return NextResponse.json(
         { error: "Service is not configured. Please contact support." },
@@ -45,10 +46,23 @@ export async function POST(req: Request) {
       );
     }
 
+        if (!supabaseServiceKey) {
+          return NextResponse.json(
+            { error: "Payment gateway is not configured. Please contact support." },
+            { status: 500 }
+          );
+        }
+
+        // Supabase client for auth operations (with token for user verification)
     const supabase = createClient(supabaseUrl, supabaseAnon, {
       auth: { persistSession: false },
       global: token ? { headers: { Authorization: `Bearer ${token}` } } : undefined,
     });
+
+        // Supabase client with service role key to bypass RLS for enrollment insert
+        const supabaseService = createClient(supabaseUrl, supabaseServiceKey, {
+          auth: { persistSession: false },
+        });
 
     const {
       data: { user },
@@ -136,7 +150,8 @@ export async function POST(req: Request) {
     }
 
     // Insert enrollment server-side (fulfillment). Omit id to let DB default (uuid/text) apply.
-    const { error: enrollError } = await supabase.from("enrollments").insert({
+        // Use service role client to bypass RLS policies that require auth.uid() = user_id
+        const { error: enrollError } = await supabaseService.from("enrollments").insert({
       user_id: user.id,
       track_id: trackId,
       status: "active",
