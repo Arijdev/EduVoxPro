@@ -127,7 +127,7 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5951565701291988"
-          crossorigin="anonymous"></script>
+          crossOrigin="anonymous"></script>
       </head>
       <body
         className="bg-canvas text-ink min-h-screen flex flex-col selection:bg-accent/20 selection:text-ink antialiased print:min-h-0 print:block"
