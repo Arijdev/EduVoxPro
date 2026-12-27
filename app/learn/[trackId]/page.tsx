@@ -17,6 +17,7 @@ import { ArchitectureDiagram } from "@/components/ArchitectureDiagram";
 import { QuizModule } from "@/components/QuizModule";
 import { ModulePracticePanel } from "@/components/ModulePracticePanel";
 import { formatINR } from "@/lib/utils";
+import marked from "marked";
 import { 
   CheckCircle2, 
   Lock, 
@@ -501,9 +502,9 @@ const searchParams = useSearchParams();
                           {section.heading}
                         </h2>
                       )}
-                      <p className="text-sm sm:text-base text-slate-700 leading-relaxed break-words">
-                        {section.body}
-                      </p>
+                      <p className="text-sm sm:text-base text-slate-700 leading-relaxed break-words"
+                        dangerouslySetInnerHTML={{ __html: marked.parse(section.body) }}
+                      />
                     </div>
                   );
                 }
