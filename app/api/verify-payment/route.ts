@@ -161,6 +161,7 @@ export async function POST(req: Request) {
     });
 
     if (enrollError) {
+      console.error("Enrollment insert error:", enrollError);
       // Ignore duplicate enrollment; treat as success if already enrolled
       const msg = String(enrollError.message || "").toLowerCase();
       const code = String((enrollError as any).code || "");
