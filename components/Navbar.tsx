@@ -14,6 +14,7 @@ import {
   Info,
   Mail,
   Briefcase,
+  Layers,
   Moon,
   Sun,
   ArrowRight,
@@ -119,6 +120,9 @@ export const Navbar: React.FC = () => {
           <Link href="/courses" aria-current={isActive("/courses") ? "page" : undefined} className={linkClass(isActive("/courses"))}>
             <BookOpen className="w-4 h-4" /> Courses
           </Link>
+          <Link href="/services" aria-current={isActive("/services") ? "page" : undefined} className={linkClass(isActive("/services"))}>
+            <Layers className="w-4 h-4" /> Services
+          </Link>
           <Link href="/careers" aria-current={isActive("/careers") ? "page" : undefined} className={linkClass(isActive("/careers"))}>
             <Briefcase className="w-4 h-4" /> Careers
           </Link>
@@ -208,6 +212,9 @@ export const Navbar: React.FC = () => {
           )}
           <Link href="/courses" onClick={() => setMobileMenuOpen(false)} className={`flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-sm font-semibold ${isActive("/courses") ? "bg-accent-soft text-accent" : "text-ink hover:bg-surface-alt"}`}>
             <BookOpen className="w-4 h-4" /> Courses
+          </Link>
+          <Link href="/services" onClick={() => setMobileMenuOpen(false)} className={`flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-sm font-semibold ${isActive("/services") ? "bg-accent-soft text-accent" : "text-ink hover:bg-surface-alt"}`}>
+            <Layers className="w-4 h-4" /> Services
           </Link>
           <Link href="/careers" onClick={() => setMobileMenuOpen(false)} className={`flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-sm font-semibold ${isActive("/careers") ? "bg-accent-soft text-accent" : "text-ink hover:bg-surface-alt"}`}>
             <Briefcase className="w-4 h-4" /> Careers

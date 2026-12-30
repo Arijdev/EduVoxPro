@@ -4,6 +4,10 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Track } from "@/data/curriculum";
+import {
+  getLocalizedPricingConfig,
+  formatLocalizedTrackPrice,
+} from "@/lib/localized-pricing-client";
 import { useAuth } from "@/context/AuthContext";
 import { useData } from "@/context/DataContext";
 import { formatCurrency } from "@/lib/currency";
@@ -36,33 +40,29 @@ export const TrackCard: React.FC<TrackCardProps> = ({
     Advanced: "gloss-badge text-ink font-semibold",
   } as const;
 
-  // Fetch localized price on mount (backend logic preserved 100%)
+  // Fetch localized price on mount using shared cached config
   useEffect(() => {
-    const fetchLocalizedPrice = async () => {
-      if (!track || track.isFree) {
-        setLocalizedPrice(null);
-        setIsLoadingPrice(false);
-        return;
+    let active = true;
+    if (!track || track.isFree) {
+      setLocalizedPrice(null);
+      setIsLoadingPrice(false);
+      return;
+    }
+    getLocalizedPricingConfig().then((config) => {
+      if (!active) return;
+      if (config) {
+        const formatted = formatLocalizedTrackPrice(track.priceINR, config);
+        setLocalizedPrice({
+          displayPrice: formatted.displayPrice,
+          currency: formatted.currency,
+          symbol: formatted.symbol,
+        });
       }
-      try {
-        const res = await fetch(`/api/localized-price?trackId=${track.id}`);
-        if (res.ok) {
-          const data = await res.json();
-          if (!data.free) {
-            setLocalizedPrice({
-              displayPrice: data.displayPrice,
-              currency: data.currency,
-              symbol: data.symbol,
-            });
-          }
-        }
-      } catch (err) {
-        console.error("Failed to fetch localized price:", err);
-      } finally {
-        setIsLoadingPrice(false);
-      }
+      setIsLoadingPrice(false);
+    });
+    return () => {
+      active = false;
     };
-    fetchLocalizedPrice();
   }, [track]);
 
   const enrolled = isEnrolled(track.id);

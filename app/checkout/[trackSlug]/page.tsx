@@ -69,7 +69,7 @@ export default function CheckoutPage() {
           });
         }
       } catch (err) {
-        console.error("Failed to fetch localized price:", err);
+        // Ignore localized price lookup failures and fall back to default INR pricing
       } finally {
         setIsLoadingPrice(false);
       }

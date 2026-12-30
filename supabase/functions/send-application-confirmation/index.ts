@@ -4,9 +4,18 @@ const BREVO_API_URL = "https://api.brevo.com/v3/smtp/email";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-webhook-secret",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
 };
+
+function safeEqual(a: string, b: string): boolean {
+  if (a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) {
+    diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  }
+  return diff === 0;
+}
 
 interface CareerApplicationRecord {
   id: string;
@@ -31,7 +40,16 @@ serve(async (req: Request): Promise<Response> => {
     return json({ error: "Method not allowed." }, 405);
   }
 
-  // 1. Load required config
+  // 1. Verify webhook secret if configured
+  const webhookSecret = Deno.env.get("WEBHOOK_SECRET");
+  if (webhookSecret) {
+    const providedSecret = req.headers.get("x-webhook-secret") ?? "";
+    if (!safeEqual(providedSecret, webhookSecret)) {
+      return json({ error: "Unauthorized." }, 401);
+    }
+  }
+
+  // 2. Load required config
   const apiKey = Deno.env.get("BREVO_API_KEY");
   const templateIdRaw = Deno.env.get("BREVO_TEMPLATE_ID");
   const senderEmail = Deno.env.get("SENDER_EMAIL");
@@ -59,15 +77,8 @@ serve(async (req: Request): Promise<Response> => {
     return json({ error: "Missing applicant details in payload." }, 400);
   }
 
-  // 3. Send email via Brevo SendSmtpEmail
+  // 4. Send email via Brevo SendSmtpEmail
   try {
-    console.log("Sending to Brevo:", {
-      sender: { email: senderEmail, name: senderName },
-      to: [{ email: record.email, name: record.full_name }],
-      templateId,
-      params: { FULL_NAME: record.full_name, ROLE_TITLE: record.role_title, APPLICATION_ID: record.id }
-    });
-
     const brevoRes = await fetch(BREVO_API_URL, {
       method: "POST",
       headers: {
@@ -89,18 +100,16 @@ serve(async (req: Request): Promise<Response> => {
     });
 
     if (!brevoRes.ok) {
-      const detail = await brevoRes.text().catch(() => "");
-      console.error("Brevo send failed", brevoRes.status, detail);
+      console.error("Brevo send failed with status", brevoRes.status);
       return json(
-        { error: "Failed to send confirmation email.", status: brevoRes.status, detail },
+        { error: "Failed to send confirmation email." },
         502,
       );
     }
 
-    console.log("Brevo email sent successfully");
     return json({ success: true }, 200);
-  } catch (err) {
-    console.error("Unexpected error sending email", err instanceof Error ? err.message : err);
-    return json({ error: "Unexpected error while sending email.", detail: String(err) }, 500);
+  } catch {
+    console.error("Unexpected error sending confirmation email.");
+    return json({ error: "Unexpected error while sending email." }, 500);
   }
 });

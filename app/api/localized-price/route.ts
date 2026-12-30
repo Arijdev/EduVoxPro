@@ -5,11 +5,22 @@ import { TRACKS } from "@/data/curriculum";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
+function buildDefaultInrResponse(trackPriceINR: number) {
+  return NextResponse.json({
+    currency: "INR",
+    amount: trackPriceINR,
+    displayPrice: `₹${trackPriceINR.toLocaleString("en-IN")}`,
+    symbol: "₹",
+    country: "IN",
+    localizedPrice: 99,
+  });
+}
+
 export async function GET(req: Request) {
   try {
     const { searchParams } = new URL(req.url);
     const trackId = searchParams.get("trackId");
-    const countryCode = req.headers.get("cf-ipcountry") || "US";
+    const countryCode = req.headers.get("cf-ipcountry") || "IN";
 
     if (!trackId) {
       return NextResponse.json({ error: "trackId is required" }, { status: 400 });
@@ -19,41 +30,44 @@ export async function GET(req: Request) {
     const supabaseAnon = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
     const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
-    if (!supabaseUrl || !supabaseAnon || !supabaseServiceKey) {
-      return NextResponse.json(
-        { error: "Service not configured." },
-        { status: 500 }
-      );
+    // Resolve track price in INR (DB if configured, local curriculum fallback)
+    let trackPriceINR: number | null = null;
+    if (supabaseUrl && supabaseAnon) {
+      const { data: dbTrack } = await createClient(supabaseUrl, supabaseAnon, {
+        auth: { persistSession: false },
+      })
+        .from("tracks")
+        .select("price_inr, is_free")
+        .eq("id", trackId)
+        .maybeSingle();
+
+      if (dbTrack) {
+        if (dbTrack.is_free || dbTrack.price_inr <= 0) {
+          return NextResponse.json({ free: true });
+        }
+        trackPriceINR = dbTrack.price_inr;
+      }
     }
 
-    // Use service role to bypass RLS for pricing lookup
-    const supabaseAdmin = createClient(supabaseUrl, process.env.SUPABASE_SERVICE_ROLE_KEY!, {
-      auth: { persistSession: false },
-    });
-
-    // Get track price in INR
-    const { data: dbTrack } = await createClient(
-      process.env.NEXT_PUBLIC_SUPABASE_URL!,
-      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
-    )
-      .from("tracks")
-      .select("price_inr, is_free")
-      .eq("id", trackId)
-      .maybeSingle();
-
-    let trackPriceINR: number | null = null;
-    if (dbTrack) {
-      if (dbTrack.is_free || dbTrack.price_inr <= 0) {
-        return NextResponse.json({ free: true });
-      }
-      trackPriceINR = dbTrack.price_inr;
-    } else {
+    if (trackPriceINR == null) {
       const localTrack = TRACKS.find((t) => t.id === trackId);
-      if (!localTrack || localTrack.isFree || localTrack.priceINR <= 0) {
+      if (!localTrack) {
+        return NextResponse.json({ error: "Track not found" }, { status: 404 });
+      }
+      if (localTrack.isFree || localTrack.priceINR <= 0) {
         return NextResponse.json({ free: true });
       }
       trackPriceINR = localTrack.priceINR;
     }
+
+    if (!supabaseUrl || !supabaseServiceKey || countryCode === "IN") {
+      return buildDefaultInrResponse(trackPriceINR);
+    }
+
+    // Use service role to bypass RLS for pricing lookup
+    const supabaseAdmin = createClient(supabaseUrl, supabaseServiceKey, {
+      auth: { persistSession: false },
+    });
 
     // Get localized pricing from database
     let { data: pricing } = await supabaseAdmin
@@ -74,11 +88,8 @@ export async function GET(req: Request) {
       pricing = fallback;
     }
 
-    if (!pricing || trackPriceINR == null) {
-      return NextResponse.json(
-        { error: "Pricing configuration unavailable." },
-        { status: 500 }
-      );
+    if (!pricing) {
+      return buildDefaultInrResponse(trackPriceINR);
     }
 
     // Calculate localized amount: track_price_inr * (country_final_price / 99)

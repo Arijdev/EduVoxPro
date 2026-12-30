@@ -400,9 +400,8 @@ export async function POST(req: Request) {
       });
 
     if (uploadError) {
-      console.error("Storage upload error:", uploadError);
       return NextResponse.json(
-        { error: "Failed to upload resume to secure storage.", detail: uploadError.message },
+        { error: "Failed to upload resume to secure storage." },
         { status: 502, headers: SECURITY_HEADERS }
       );
     }
@@ -430,11 +429,10 @@ export async function POST(req: Request) {
       .single();
 
     if (dbError) {
-      console.error("Database insert error:", dbError);
       // Clean up orphaned storage object on DB failure
       await supabase.storage.from("career-resumes").remove([safeStoragePath]);
       return NextResponse.json(
-        { error: "Unable to save your application right now.", detail: dbError.message },
+        { error: "Unable to save your application right now." },
         { status: 500, headers: SECURITY_HEADERS }
       );
     }
@@ -455,10 +453,9 @@ export async function POST(req: Request) {
       },
       { status: 201, headers: SECURITY_HEADERS }
     );
-  } catch (err) {
-    console.error("Career application error:", err);
+  } catch {
     return NextResponse.json(
-      { error: "An unexpected error occurred while processing your application.", detail: err instanceof Error ? err.message : String(err) },
+      { error: "An unexpected error occurred while processing your application." },
       { status: 500, headers: SECURITY_HEADERS }
     );
   }
@@ -504,9 +501,9 @@ export async function DELETE(req: Request) {
 
     const { searchParams } = new URL(req.url);
     const applicationId = searchParams.get("id");
-    if (!applicationId) {
+    if (!applicationId || !/^[a-zA-Z0-9_-]{1,64}$/.test(applicationId)) {
       return NextResponse.json(
-        { error: "Application ID is required." },
+        { error: "Valid application ID is required." },
         { status: 400, headers: SECURITY_HEADERS }
       );
     }
@@ -551,7 +548,7 @@ export async function DELETE(req: Request) {
 
     if (deleteError) {
       return NextResponse.json(
-        { error: "Failed to withdraw application.", detail: deleteError.message },
+        { error: "Failed to withdraw application." },
         { status: 500, headers: SECURITY_HEADERS }
       );
     }
@@ -560,10 +557,9 @@ export async function DELETE(req: Request) {
       { success: true, message: "Application withdrawn successfully." },
       { status: 200, headers: SECURITY_HEADERS }
     );
-  } catch (err) {
-    console.error("Withdraw application error:", err);
+  } catch {
     return NextResponse.json(
-      { error: "An unexpected error occurred while withdrawing your application.", detail: err instanceof Error ? err.message : String(err) },
+      { error: "An unexpected error occurred while withdrawing your application." },
       { status: 500, headers: SECURITY_HEADERS }
     );
   }

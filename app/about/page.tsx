@@ -12,10 +12,12 @@ import {
   Gift,
   Download,
   Award,
+  Layers,
 } from "lucide-react";
 
 export default function AboutPage() {
   const totalModules = TRACKS.reduce((sum, track) => sum + track.modulesCount, 0);
+  const freeTrackCount = TRACKS.filter((track) => track.isFree).length;
   const moduleCounts = TRACKS.map((track) => track.modulesCount);
   const minModulesPerTrack = Math.min(...moduleCounts);
   const maxModulesPerTrack = Math.max(...moduleCounts);
@@ -116,9 +118,11 @@ export default function AboutPage() {
           <div className="w-10 h-10 rounded-xl bg-success-soft text-success border border-success/25 flex items-center justify-center">
             <Gift className="w-5 h-5" />
           </div>
-          <h3 className="text-lg font-extrabold text-ink">2 Free Tracks</h3>
+          <h3 className="text-lg font-extrabold text-ink">
+            {freeTrackCount} Free Tracks
+          </h3>
           <p className="text-sm text-ink-muted leading-relaxed">
-            Modern Web Technologies and AI Prompt Engineering &amp; Ethics are 100% free from enrollment to certificate.
+            Foundations of Modern Web Technologies and AI Prompt Engineering &amp; Ethics are 100% free from enrollment to certificate.
           </p>
         </div>
 
@@ -141,6 +145,27 @@ export default function AboutPage() {
             Download clean, high-resolution credentials designed for resumes, portfolios, and LinkedIn sharing.
           </p>
         </div>
+      </section>
+
+      {/* Web & App Development Services */}
+      <section className="gloss-panel p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div className="space-y-2 max-w-2xl">
+          <span className="gloss-badge-blue px-3 py-1 text-[11px] font-mono font-bold uppercase tracking-[0.1em]">
+            <Layers className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>Client Solutions</span>
+          </span>
+          <h2 className="text-2xl font-extrabold text-ink tracking-tight">
+            Web &amp; App Development Services
+          </h2>
+          <p className="text-sm sm:text-base text-ink-muted leading-relaxed">
+            Beyond engineering certifications, EduVoxPro builds responsive landing pages, business websites,
+            e-commerce stores, and custom web and mobile applications with transparent starting prices.
+          </p>
+        </div>
+        <Link href="/services" className="gloss-btn-secondary px-5 py-2.5 text-sm shrink-0 self-start md:self-auto">
+          <span>View Services &amp; Pricing</span>
+          <ArrowRight className="w-4 h-4" aria-hidden="true" />
+        </Link>
       </section>
 
       {/* CTA Banner */}

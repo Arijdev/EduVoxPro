@@ -4,7 +4,11 @@ const isDev = process.env.NODE_ENV !== "production";
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  experimental: {
+    optimizePackageImports: ["lucide-react"],
+  },
   images: {
+    formats: ["image/avif", "image/webp"],
     domains: ["images.unsplash.com", "api.qrserver.com"],
   },
   async headers() {
@@ -19,6 +23,11 @@ const nextConfig = {
       "https://challenges.cloudflare.com",
       "https://static.cloudflareinsights.com",
       "https://va.vercel-scripts.com",
+      "https://pagead2.googlesyndication.com",
+      "https://partner.googleadservices.com",
+      "https://adservice.google.com",
+      "https://www.googletagservices.com",
+      "https://ep2.adtrafficquality.google",
     ];
 
     return [
@@ -31,9 +40,9 @@ const nextConfig = {
               "default-src 'self'",
               `script-src ${scriptSrc.join(" ")}`,
               "style-src 'self' 'unsafe-inline'",
-              "img-src 'self' https://images.unsplash.com https://api.qrserver.com data:",
-              "connect-src 'self' https://*.supabase.co https://*.razorpay.com https://lumberjack.razorpay.com https://*.challenges.cloudflare.com https://*.dnstest.challenges.cloudflare.com https://dnstest.dev https://*.cloudflarecaptcha.com https://cloudflareinsights.com https://*.cloudflareinsights.com https://vitals.vercel-insights.com data:",
-              "frame-src 'self' https://api.razorpay.com https://*.razorpay.com https://*.challenges.cloudflare.com https://*.cloudflare.com data:",
+              "img-src 'self' https://images.unsplash.com https://api.qrserver.com https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net https://tpc.googlesyndication.com data:",
+              "connect-src 'self' https://*.supabase.co https://*.razorpay.com https://lumberjack.razorpay.com https://*.challenges.cloudflare.com https://*.dnstest.challenges.cloudflare.com https://dnstest.dev https://*.cloudflarecaptcha.com https://cloudflareinsights.com https://*.cloudflareinsights.com https://vitals.vercel-insights.com https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net https://ep1.adtrafficquality.google https://ep2.adtrafficquality.google data:",
+              "frame-src 'self' https://api.razorpay.com https://*.razorpay.com https://*.challenges.cloudflare.com https://*.cloudflare.com https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://ep2.adtrafficquality.google https://www.google.com data:",
               "worker-src 'self' blob:",
               "frame-ancestors 'none'",
               "base-uri 'self'",

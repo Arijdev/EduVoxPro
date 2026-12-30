@@ -136,6 +136,7 @@ export const Footer: React.FC = () => {
             </div>
             <div className="pt-3 mt-1 border-t border-border flex flex-wrap items-center gap-x-4 gap-y-2 font-semibold">
               <Link href="/courses" className="text-ink-muted hover:text-accent transition-colors">Courses</Link>
+              <Link href="/services" className="text-ink-muted hover:text-accent transition-colors">Services</Link>
               <Link href="/careers" className="text-accent hover:text-accent-hover transition-colors inline-flex items-center gap-1">
                 Careers <ArrowRight className="w-3 h-3" />
               </Link>
