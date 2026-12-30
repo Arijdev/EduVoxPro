@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import dynamic from "next/dynamic";
-import Script from "next/script";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { AuthProvider } from "@/context/AuthContext";
@@ -135,6 +134,11 @@ export default function RootLayout({
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5951565701291988"
+          crossOrigin="anonymous"
+        />
       </head>
       <body
         className="bg-canvas text-ink min-h-screen flex flex-col selection:bg-accent/20 selection:text-ink antialiased print:min-h-0 print:block"
@@ -155,11 +159,6 @@ export default function RootLayout({
           <Footer />
           <AuthModal />
           <SpeedInsights />
-          <Script
-            src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5951565701291988"
-            strategy="lazyOnload"
-            crossOrigin="anonymous"
-          />
         </AuthProvider>
       </body>
     </html>
